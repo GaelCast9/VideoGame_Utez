@@ -1,0 +1,165 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+/// <summary>
+/// Carga y descarga las salas del edificio SEGÚN DÓNDE ESTÉ EL JUGADOR (ronda 10, 2026-09-23).
+///
+/// Antes cada sala era una escena aditiva que se cargaba al pulsar E en su puerta, y el juego
+/// teletransportaba al jugador dentro. Eso tenía dos problemas que el usuario pidió arreglar:
+/// desde el pasillo se veía NEGRO por la boca del vestíbulo (la escena no estaba cargada) y
+/// había que pulsar E para "entrar" a sitios que en realidad son paso libre.
+///
+/// Ahora: cuando te acercas a menos de `radioCarga` de la puerta (o de la propia sala), la
+/// escena entra en segundo plano; cuando te alejas más de `radioDescarga` y no estás dentro,
+/// se descarga. Level_01 (el pasillo) nunca se descarga: es la escena base.
+///
+/// Las `barreras` son los colliders invisibles que cerraban un paso mientras la sala no
+/// existía (el tope del final del pasillo). Se desactivan solos cuando su escena está cargada.
+/// </summary>
+[DefaultExecutionOrder(-60)]
+public class CargadorSalas : MonoBehaviour
+{
+    [System.Serializable]
+    public class Sala
+    {
+        public string escena;
+        [Tooltip("Punto de referencia: la puerta o la boca por la que se entra.")]
+        public Vector3 puerta;
+        [Tooltip("Caja de la sala, en coordenadas de mundo.")]
+        public Vector3 centro;
+        public Vector3 tam = Vector3.one;
+        public float radioCarga = 11f;
+        public float radioDescarga = 20f;
+        [Tooltip("Collider que tapa el paso mientras la sala no está cargada (opcional).")]
+        public GameObject barrera;
+
+        [System.NonSerialized] public bool pedida;
+    }
+
+    public static CargadorSalas Instancia { get; private set; }
+
+    [SerializeField] List<Sala> salas = new();
+    [SerializeField] float intervalo = 0.3f;
+
+    readonly Queue<string> _cola = new();
+    readonly HashSet<string> _enCurso = new();
+    Transform _jugador;
+    float _t;
+
+    public IReadOnlyList<Sala> Salas => salas;
+
+    /// <summary>La usa la herramienta de editor.</summary>
+    public void Definir(List<Sala> lista) => salas = lista;
+
+    void Awake()
+    {
+        Instancia = this;
+        // que la carga en segundo plano no se coma el frame
+        Application.backgroundLoadingPriority = ThreadPriority.Low;
+    }
+
+    void OnDestroy()
+    {
+        if (Instancia == this) Instancia = null;
+    }
+
+    void Start()
+    {
+        StartCoroutine(Bombear());
+        Revisar(true);
+    }
+
+    public bool Cargada(string escena)
+    {
+        if (string.IsNullOrEmpty(escena)) return true;
+        Scene s = SceneManager.GetSceneByName(escena);
+        return s.IsValid() && s.isLoaded;
+    }
+
+    /// <summary>Pide una sala ya (la puerta la llama antes de abrirse).</summary>
+    public void Pedir(string escena)
+    {
+        if (string.IsNullOrEmpty(escena) || Cargada(escena) || _enCurso.Contains(escena)) return;
+        _enCurso.Add(escena);
+        _cola.Enqueue(escena);
+    }
+
+    IEnumerator Bombear()
+    {
+        var espera = new WaitForSeconds(0.05f);
+        while (true)
+        {
+            if (_cola.Count == 0) { yield return espera; continue; }
+            string escena = _cola.Dequeue();
+            if (Cargada(escena)) { _enCurso.Remove(escena); continue; }
+
+            AsyncOperation op = SceneManager.LoadSceneAsync(escena, LoadSceneMode.Additive);
+            if (op == null) { _enCurso.Remove(escena); continue; }
+            while (!op.isDone) yield return null;
+            _enCurso.Remove(escena);
+            Barreras();
+            yield return espera;      // un respiro entre carga y carga
+        }
+    }
+
+    void Update()
+    {
+        _t -= Time.unscaledDeltaTime;
+        if (_t > 0f) return;
+        _t = intervalo;
+        Revisar(false);
+    }
+
+    void Revisar(bool inmediato)
+    {
+        if (_jugador == null)
+        {
+            var go = GameObject.FindGameObjectWithTag("Player");
+            if (go == null) return;
+            _jugador = go.transform;
+        }
+        Vector3 p = _jugador.position;
+
+        foreach (Sala s in salas)
+        {
+            if (string.IsNullOrEmpty(s.escena)) continue;
+            var caja = new Bounds(s.centro, s.tam);
+            // La distancia se mide a la PUERTA, no a la sala: el pasillo va pegado a las
+            // aulas, así que medir a la caja las cargaba todas a la vez (8 escenas en el
+            // pasillo vacío). La caja solo sirve para no descargarte la sala donde estás.
+            float d = Vector3.Distance(p, s.puerta);
+            bool dentro = caja.Contains(p);
+
+            if (d < s.radioCarga || dentro)
+            {
+                if (!Cargada(s.escena) && !_enCurso.Contains(s.escena))
+                {
+                    if (inmediato)
+                    {
+                        // al arrancar el nivel se carga de golpe lo que ya está pegado
+                        SceneManager.LoadScene(s.escena, LoadSceneMode.Additive);
+                    }
+                    else Pedir(s.escena);
+                }
+            }
+            else if (d > s.radioDescarga && !dentro && Cargada(s.escena) && !_enCurso.Contains(s.escena))
+            {
+                SceneManager.UnloadSceneAsync(s.escena);
+            }
+        }
+        Barreras();
+    }
+
+    /// <summary>El tope invisible solo estorba mientras su sala no está cargada.</summary>
+    void Barreras()
+    {
+        foreach (Sala s in salas)
+        {
+            if (s.barrera == null) continue;
+            bool debeEstorbar = !Cargada(s.escena);
+            if (s.barrera.activeSelf != debeEstorbar) s.barrera.SetActive(debeEstorbar);
+        }
+    }
+}

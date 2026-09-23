@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fefb4988db2d7fe4c9b0c212310f613a, type: 3}
+  m_Name: Item_Lanzable_Matraz
+  m_EditorClassIdentifier: Assembly-CSharp::ItemDefinition
+  id: lanzable_matraz
+  displayName: Matraz de laboratorio
+  itemType: 4
+  description: "Erlenmeyer de 250 ml con un l\xEDquido turbio. Se rompe al caer y hace mucho ruido."
+  batteryRestore: 0
+  stackable: 1
+  maxStack: 5
+  icon: {fileID: 2800000, guid: a14eea4cdfb1eee46baa81cdbd47b13c, type: 3}
+  handModel: {fileID: 358774993402300148, guid: a505fe3db6a92f3428d36fb35faf9893, type: 3}
+  handPosition: {x: 0.19782251, y: -0.26944846, z: 0.32748136}
+  handEuler: {x: 12, y: -32, z: 0}
+  handScale: 1
+  projectile: {fileID: 7969616718885999644, guid: f12041c68bb9a054ab3a5f9f534e57a1, type: 3}

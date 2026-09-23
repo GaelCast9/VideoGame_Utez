@@ -1,0 +1,145 @@
+using UnityEngine;
+
+/// <summary>
+/// Prompt + barras + alertas temporales (objetivo / nivel).
+/// </summary>
+public class GameplayHud : MonoBehaviour
+{
+    [SerializeField] bool showResourceBars = true;
+    [SerializeField] bool takeOverInteractorPrompt = true;
+
+    Interactor _interactor;
+    PlayerMotor _motor;
+    FlashlightController _flashlight;
+
+    string _feedback;
+    float _feedbackUntil;
+    bool _feedbackIsLevelBanner;
+
+    // HUD mínimo (HudMinimo): las barras solo cuando dicen algo
+    float _alfaEstamina = 1f, _alfaBateria = 1f;
+    float _verEstaminaHasta, _verBateriaHasta;
+    float _bateriaAntes = -1f;
+    bool _prendidaAntes;
+
+    void Start()
+    {
+        ResolveRefs();
+        if (takeOverInteractorPrompt && _interactor != null)
+            _interactor.SetShowPrompt(false);
+    }
+
+    void Update()
+    {
+        ResolveRefs();
+        float t = Time.unscaledTime;
+        float dt = Time.unscaledDeltaTime;
+        bool minimo = HudMinimo.Activo;
+
+        // estamina: mientras se gasta o se recupera, y un poco después
+        float estamina = _motor != null ? _motor.CurrentStamina / Mathf.Max(0.01f, _motor.MaxStamina) : 1f;
+        if (estamina < 0.995f) _verEstaminaHasta = t + 1.2f;
+
+        // batería: al prender, apagar o recargar la linterna; siempre si queda poca
+        float bateria = _flashlight != null ? _flashlight.CurrentBattery / Mathf.Max(0.01f, _flashlight.MaxBattery) : 1f;
+        bool prendida = _flashlight != null && _flashlight.IsOn;
+        if (prendida != _prendidaAntes || bateria > _bateriaAntes + 0.005f) _verBateriaHasta = t + 2.5f;
+        if (bateria < 0.2f) _verBateriaHasta = t + 0.5f;
+        _prendidaAntes = prendida;
+        _bateriaAntes = bateria;
+
+        bool verE = !minimo || t < _verEstaminaHasta;
+        bool verB = !minimo || t < _verBateriaHasta;
+        _alfaEstamina = Mathf.MoveTowards(_alfaEstamina, verE ? 1f : 0f, dt * (verE ? 6f : 1.5f));
+        _alfaBateria = Mathf.MoveTowards(_alfaBateria, verB ? 1f : 0f, dt * (verB ? 6f : 1.5f));
+    }
+
+    void ResolveRefs()
+    {
+        if (_interactor == null) _interactor = FindAnyObjectByType<Interactor>();
+        if (_motor == null) _motor = FindAnyObjectByType<PlayerMotor>();
+        if (_flashlight == null) _flashlight = FindAnyObjectByType<FlashlightController>();
+    }
+
+    public void ShowFeedback(string message, float seconds = 2.4f)
+    {
+        _feedback = message;
+        _feedbackUntil = Time.unscaledTime + seconds;
+        _feedbackIsLevelBanner = false;
+    }
+
+    public void ShowLevelBanner(string levelName, float seconds = 2.8f)
+    {
+        _feedback = string.IsNullOrEmpty(levelName) ? "Nivel" : levelName;
+        _feedbackUntil = Time.unscaledTime + seconds;
+        _feedbackIsLevelBanner = true;
+    }
+
+    void OnGUI()
+    {
+        GameManager gm = GameManager.Instance;
+        bool paused = gm != null && gm.IsPaused;
+
+        // Alertas también con timeScale 0 (nivel completo / etc.), pero no en pausa ESC
+        bool showAlert = !paused && !string.IsNullOrEmpty(_feedback) && Time.unscaledTime < _feedbackUntil;
+        if (showAlert)
+            DrawAlert();
+
+        if (paused || Time.timeScale == 0f)
+            return;
+
+        ResolveRefs();
+
+        string prompt = _interactor != null && !InventarioUI.IsOpen ? _interactor.CurrentPrompt : string.Empty;
+        if (!string.IsNullOrEmpty(prompt))
+        {
+            float width = 440f;
+            Rect rect = new Rect((Screen.width - width) * 0.5f, Screen.height * 0.72f, width, 36f);
+            GUI.Box(rect, prompt);
+        }
+
+        if (!showResourceBars)
+            return;
+
+        DrawBar(20f, Screen.height - 54f, 180f, 16f,
+            _motor != null ? _motor.CurrentStamina / Mathf.Max(0.01f, _motor.MaxStamina) : 0f,
+            "Estamina", new Color(0.35f, 0.75f, 0.4f), _alfaEstamina);
+
+        float bateria = _flashlight != null ? _flashlight.CurrentBattery / Mathf.Max(0.01f, _flashlight.MaxBattery) : 0f;
+        // con poca batería la barra late (y la linterna titubea: ver LinternaNervios)
+        float late = bateria < 0.2f ? 0.55f + 0.45f * Mathf.Abs(Mathf.Sin(Time.unscaledTime * 3.2f)) : 1f;
+        DrawBar(20f, Screen.height - 30f, 180f, 16f, bateria, "Batería", new Color(0.85f, 0.75f, 0.25f), _alfaBateria * late);
+    }
+
+    void DrawAlert()
+    {
+        float width = _feedbackIsLevelBanner ? 420f : 480f;
+        float height = _feedbackIsLevelBanner ? 64f : 44f;
+        Rect box = new Rect((Screen.width - width) * 0.5f, Screen.height * 0.16f, width, height);
+        GUI.Box(box, GUIContent.none);
+
+        GUIStyle style = new GUIStyle(GUI.skin.label)
+        {
+            alignment = TextAnchor.MiddleCenter,
+            fontStyle = FontStyle.Bold,
+            fontSize = _feedbackIsLevelBanner ? 22 : 15,
+            wordWrap = true
+        };
+        GUI.Label(new Rect(box.x + 10f, box.y + 6f, box.width - 20f, box.height - 12f), _feedback, style);
+    }
+
+    static void DrawBar(float x, float y, float w, float h, float fill01, string label, Color color, float alfa = 1f)
+    {
+        if (alfa <= 0.001f)
+            return;
+        fill01 = Mathf.Clamp01(fill01);
+        Color prev = GUI.color;
+        GUI.color = new Color(1f, 1f, 1f, alfa);
+        GUI.Box(new Rect(x, y, w, h), string.Empty);
+        GUI.color = new Color(color.r, color.g, color.b, color.a * alfa);
+        GUI.DrawTexture(new Rect(x + 2f, y + 2f, (w - 4f) * fill01, h - 4f), Texture2D.whiteTexture);
+        GUI.color = new Color(1f, 1f, 1f, alfa);
+        GUI.Label(new Rect(x + w + 8f, y - 2f, 120f, 20f), label);
+        GUI.color = prev;
+    }
+}

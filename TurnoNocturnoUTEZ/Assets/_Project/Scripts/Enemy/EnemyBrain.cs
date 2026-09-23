@@ -1,0 +1,545 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.AI;
+
+/// <summary>
+/// FSM del Espectro: Wander → Investigate (ruido) → Chase → Search (escondites) → Catch.
+/// Respeta PlayerHideController.IsHidden (no ve al jugador oculto; Search revisa lockers).
+/// </summary>
+[RequireComponent(typeof(NavMeshAgent))]
+public class EnemyBrain : MonoBehaviour
+{
+    public enum State
+    {
+        Wander,
+        Investigate,
+        Chase,
+        Search,
+        Catch
+    }
+
+    [Header("References")]
+    [SerializeField] Transform player;
+    [SerializeField] Transform[] waypoints;
+
+    [Header("Vision")]
+    [SerializeField] float viewDistance = 12f;
+    [SerializeField] float viewAngle = 70f;
+    [SerializeField] LayerMask visionMask = ~0;
+    [SerializeField] Transform eye;
+
+    [Header("Hearing")]
+    [SerializeField] float hearMultiplier = 1f;
+
+    [Header("Movement")]
+    [SerializeField] float wanderSpeed = 1.55f;
+    [SerializeField] float investigateSpeed = 2.15f;
+    [SerializeField] float chaseSpeed = 2.85f;
+    [SerializeField] float searchSpeed = 2.0f;
+    [SerializeField] float waypointReach = 0.6f;
+    [SerializeField] float investigateWait = 2.6f;
+    [SerializeField] float catchDistance = 1.15f;
+    [Tooltip("Segundos al inicio congelado (sin patrullar, oír ni ver).")]
+    [SerializeField] float activationDelay = 12f;
+
+    [Header("Search (4.6)")]
+    [SerializeField] float searchRadius = 14f;
+    [SerializeField] int maxSearchSpots = 3;
+    [SerializeField] float searchDwellTime = 1.8f;
+
+    [Header("Doors")]
+    [SerializeField] float doorCheckRadius = 1.7f;
+    [SerializeField] float doorCheckForward = 1.15f;
+
+    [Header("Debug")]
+    [SerializeField] bool drawGizmos = true;
+
+    NavMeshAgent _agent;
+    State _state = State.Wander;
+    int _waypointIndex;
+    Vector3 _investigatePoint;
+    float _investigateTimer;
+    PlayerHideController _playerHide;
+    bool _caught;
+    float _spawnTime;
+    Door _waitingDoor;
+
+    readonly List<HideSpot> _searchTargets = new List<HideSpot>();
+    int _searchIndex;
+    bool _waitingAtSearch;
+    float _searchTimer;
+
+    public State CurrentState => _state;
+
+    public void ApplyDifficultyProfile(EnemyDifficultyProfile profile)
+    {
+        if (profile == null)
+            return;
+
+        viewDistance = profile.viewDistance;
+        viewAngle = profile.viewAngle;
+        hearMultiplier = profile.hearMultiplier;
+        wanderSpeed = profile.wanderSpeed;
+        investigateSpeed = profile.investigateSpeed;
+        chaseSpeed = profile.chaseSpeed;
+        searchSpeed = profile.searchSpeed;
+        investigateWait = profile.investigateWait;
+        catchDistance = profile.catchDistance;
+        searchRadius = profile.searchRadius;
+        maxSearchSpots = profile.maxSearchSpots;
+        searchDwellTime = profile.searchDwellTime;
+        activationDelay = profile.activationDelay;
+
+        if (_agent != null && _state != State.Catch && _waitingDoor == null)
+            _agent.speed = SpeedForState(_state);
+
+        Debug.Log($"[EnemyBrain] Perfil aplicado: {profile.displayName}", this);
+    }
+
+    float SpeedForState(State state)
+    {
+        switch (state)
+        {
+            case State.Investigate: return investigateSpeed;
+            case State.Chase: return chaseSpeed;
+            case State.Search: return searchSpeed;
+            default: return wanderSpeed;
+        }
+    }
+
+    void Awake()
+    {
+        _agent = GetComponent<NavMeshAgent>();
+        if (eye == null)
+            eye = transform;
+
+        if (player == null)
+        {
+            GameObject p = GameObject.FindGameObjectWithTag("Player");
+            if (p == null)
+                p = GameObject.Find("Player");
+            if (p != null)
+                player = p.transform;
+        }
+
+        if (player != null)
+            _playerHide = player.GetComponent<PlayerHideController>();
+    }
+
+    void OnEnable()
+    {
+        NoiseBus.OnNoise += HandleNoise;
+    }
+
+    void OnDisable()
+    {
+        NoiseBus.OnNoise -= HandleNoise;
+    }
+
+    void Start()
+    {
+        _spawnTime = Time.time;
+        if (_agent != null)
+        {
+            _agent.isStopped = true;
+            _agent.ResetPath();
+        }
+    }
+
+    bool IsWaitingToActivate()
+    {
+        return Time.time < _spawnTime + activationDelay;
+    }
+
+    void Update()
+    {
+        if (_caught || player == null || !_agent.isOnNavMesh)
+            return;
+
+        if (IsWaitingToActivate())
+        {
+            _agent.isStopped = true;
+            return;
+        }
+
+        if (_agent.isStopped && _state != State.Catch && _waitingDoor == null)
+            _agent.isStopped = false;
+
+        if (HandleDoorBlocking())
+            return;
+
+        if (_state == State.Wander && !_agent.hasPath && !_agent.pathPending)
+            GoToNextWaypoint();
+
+        switch (_state)
+        {
+            case State.Wander:
+                TickWander();
+                if (CanSeePlayer())
+                    SetState(State.Chase);
+                break;
+
+            case State.Investigate:
+                TickInvestigate();
+                if (CanSeePlayer())
+                    SetState(State.Chase);
+                break;
+
+            case State.Chase:
+                TickChase();
+                break;
+
+            case State.Search:
+                TickSearch();
+                if (CanSeePlayer())
+                    SetState(State.Chase);
+                break;
+        }
+    }
+
+    void TickWander()
+    {
+        _agent.speed = wanderSpeed;
+        if (!_agent.pathPending && _agent.remainingDistance <= waypointReach)
+            GoToNextWaypoint();
+    }
+
+    void TickInvestigate()
+    {
+        _agent.speed = investigateSpeed;
+        if (_agent.pathPending)
+            return;
+
+        if (_agent.remainingDistance > waypointReach)
+            return;
+
+        _investigateTimer -= Time.deltaTime;
+        if (_investigateTimer <= 0f)
+            SetState(State.Wander);
+    }
+
+    void TickChase()
+    {
+        if (IsPlayerHidden())
+        {
+            BeginSearch(player.position);
+            return;
+        }
+
+        _agent.speed = chaseSpeed;
+        _agent.SetDestination(player.position);
+
+        float dist = HorizontalDistance(transform.position, player.position);
+        if (dist <= catchDistance)
+            CatchPlayer();
+        else if (!CanSeePlayer() && dist > viewDistance * 1.25f)
+            BeginSearch(player.position);
+    }
+
+    void TickSearch()
+    {
+        _agent.speed = searchSpeed;
+
+        if (_searchTargets.Count == 0 || _searchIndex >= _searchTargets.Count)
+        {
+            SetState(State.Wander);
+            return;
+        }
+
+        HideSpot spot = _searchTargets[_searchIndex];
+        if (spot == null)
+        {
+            AdvanceSearchTarget();
+            return;
+        }
+
+        if (!_waitingAtSearch)
+        {
+            if (_agent.pathPending)
+                return;
+
+            if (_agent.remainingDistance > waypointReach)
+                return;
+
+            _waitingAtSearch = true;
+            _searchTimer = searchDwellTime;
+            TryCatchHiddenIn(spot);
+            Debug.Log($"[EnemyBrain] Search revisa '{spot.name}'.", this);
+            return;
+        }
+
+        TryCatchHiddenIn(spot);
+        _searchTimer -= Time.deltaTime;
+        if (_searchTimer > 0f)
+            return;
+
+        AdvanceSearchTarget();
+    }
+
+    void AdvanceSearchTarget()
+    {
+        _waitingAtSearch = false;
+        _searchIndex++;
+
+        if (_searchIndex >= _searchTargets.Count)
+        {
+            Debug.Log("[EnemyBrain] Search terminado → Wander", this);
+            SetState(State.Wander);
+            return;
+        }
+
+        HideSpot next = _searchTargets[_searchIndex];
+        if (next != null && _agent.isOnNavMesh)
+            _agent.SetDestination(next.SearchPosition);
+    }
+
+    void BeginSearch(Vector3 around)
+    {
+        BuildSearchTargets(around);
+        _searchIndex = 0;
+        _waitingAtSearch = false;
+        _searchTimer = 0f;
+
+        if (_searchTargets.Count == 0)
+        {
+            _investigatePoint = around;
+            _investigateTimer = investigateWait;
+            SetState(State.Investigate);
+            if (_agent.isOnNavMesh)
+                _agent.SetDestination(_investigatePoint);
+            return;
+        }
+
+        SetState(State.Search);
+        if (_agent.isOnNavMesh)
+            _agent.SetDestination(_searchTargets[0].SearchPosition);
+
+        Debug.Log($"[EnemyBrain] Search: {_searchTargets.Count} escondite(s) cerca.", this);
+    }
+
+    void BuildSearchTargets(Vector3 around)
+    {
+        _searchTargets.Clear();
+        HideSpot[] spots = FindObjectsByType<HideSpot>(FindObjectsSortMode.None);
+        List<HideSpot> candidates = new List<HideSpot>();
+
+        for (int i = 0; i < spots.Length; i++)
+        {
+            HideSpot spot = spots[i];
+            if (spot == null || !spot.isActiveAndEnabled)
+                continue;
+
+            // Sellados: el jugador puede esconderse; la IA no los abre.
+            if (spot.IsSealedFromEnemy)
+                continue;
+
+            float dist = Vector3.Distance(around, spot.SearchPosition);
+            if (dist <= searchRadius)
+                candidates.Add(spot);
+        }
+
+        candidates.Sort((a, b) =>
+            Vector3.Distance(around, a.SearchPosition)
+                .CompareTo(Vector3.Distance(around, b.SearchPosition)));
+
+        int take = Mathf.Min(maxSearchSpots, candidates.Count);
+        for (int i = 0; i < take; i++)
+            _searchTargets.Add(candidates[i]);
+    }
+
+    void TryCatchHiddenIn(HideSpot spot)
+    {
+        if (spot != null && spot.ContainsHiddenPlayer())
+            CatchPlayer();
+    }
+
+    bool HandleDoorBlocking()
+    {
+        if (_waitingDoor != null)
+        {
+            if (_waitingDoor.IsFullyOpen)
+            {
+                Debug.Log($"[EnemyBrain] Puerta '{_waitingDoor.name}' abierta. Sigue.", this);
+                _waitingDoor = null;
+                if (_agent != null && _state != State.Catch)
+                    _agent.isStopped = false;
+                return false;
+            }
+
+            if (_agent != null)
+                _agent.isStopped = true;
+            return true;
+        }
+
+        Door door = FindBlockingDoor();
+        if (door == null)
+            return false;
+
+        if (door.IsLocked)
+            return false;
+
+        if (door.IsFullyOpen)
+            return false;
+
+        if (!door.TryOpenForEnemy())
+            return false;
+
+        _waitingDoor = door;
+        if (_agent != null)
+            _agent.isStopped = true;
+        Debug.Log($"[EnemyBrain] Esperando a que abra '{door.name}'...", this);
+        return true;
+    }
+
+    Door FindBlockingDoor()
+    {
+        Vector3 center = transform.position + transform.forward * doorCheckForward + Vector3.up * 1.0f;
+        Collider[] hits = Physics.OverlapSphere(center, doorCheckRadius, ~0, QueryTriggerInteraction.Ignore);
+        Door best = null;
+        float bestDist = float.MaxValue;
+
+        for (int i = 0; i < hits.Length; i++)
+        {
+            Door door = hits[i].GetComponentInParent<Door>();
+            if (door == null || door.IsFullyOpen)
+                continue;
+
+            Vector3 toDoor = door.transform.position - transform.position;
+            toDoor.y = 0f;
+            if (toDoor.sqrMagnitude < 0.01f)
+                continue;
+
+            if (Vector3.Dot(transform.forward, toDoor.normalized) < 0.2f)
+                continue;
+
+            float dist = toDoor.magnitude;
+            if (dist < bestDist)
+            {
+                bestDist = dist;
+                best = door;
+            }
+        }
+
+        return best;
+    }
+
+    void HandleNoise(NoiseEvent noise)
+    {
+        if (_caught || IsWaitingToActivate() || _state == State.Chase || _state == State.Catch)
+            return;
+
+        float dist = Vector3.Distance(transform.position, noise.Position);
+        float hearRange = noise.Range * hearMultiplier;
+        if (dist > hearRange)
+            return;
+
+        // Un ruido fuerte interrumpe Search e Investigate.
+        _investigatePoint = noise.Position;
+        _investigateTimer = investigateWait;
+        SetState(State.Investigate);
+        if (_agent.isOnNavMesh)
+            _agent.SetDestination(_investigatePoint);
+
+        Debug.Log($"[EnemyBrain] Oyó '{noise.Tag}' → Investigate", this);
+    }
+
+    bool CanSeePlayer()
+    {
+        if (player == null || IsPlayerHidden())
+            return false;
+
+        if (IsWaitingToActivate())
+            return false;
+
+        Vector3 origin = eye.position;
+        Vector3 toPlayer = player.position + Vector3.up * 1.0f - origin;
+        float distance = toPlayer.magnitude;
+        if (distance > viewDistance)
+            return false;
+
+        float angle = Vector3.Angle(transform.forward, toPlayer);
+        if (angle > viewAngle * 0.5f)
+            return false;
+
+        if (Physics.Raycast(origin, toPlayer.normalized, out RaycastHit hit, distance, visionMask, QueryTriggerInteraction.Ignore))
+        {
+            if (hit.transform != player && !hit.transform.IsChildOf(player))
+                return false;
+        }
+
+        return true;
+    }
+
+    bool IsPlayerHidden()
+    {
+        return _playerHide != null && _playerHide.IsHidden;
+    }
+
+    static float HorizontalDistance(Vector3 a, Vector3 b)
+    {
+        a.y = 0f;
+        b.y = 0f;
+        return Vector3.Distance(a, b);
+    }
+
+    void CatchPlayer()
+    {
+        if (_caught)
+            return;
+
+        _caught = true;
+        SetState(State.Catch);
+        _agent.isStopped = true;
+        Debug.Log("[EnemyBrain] ¡Jugador atrapado! GAME OVER", this);
+
+        GameOverDirector.TriggerGameOver("La entidad te atrapó.");
+    }
+
+    /// <summary>Cambió de estado (el nuevo): lo usan los sonidos (grito al perseguir, rugido al
+    /// atrapar, música de persecución).</summary>
+    public event System.Action<State> CambioEstado;
+
+    void SetState(State next)
+    {
+        if (_state == next)
+            return;
+
+        _state = next;
+        CambioEstado?.Invoke(next);
+        if (_agent != null && _agent.isOnNavMesh)
+            _agent.isStopped = next == State.Catch;
+
+        if (next == State.Wander)
+            GoToNextWaypoint();
+    }
+
+    void GoToNextWaypoint()
+    {
+        if (waypoints == null || waypoints.Length == 0)
+        {
+            if (NavMesh.SamplePosition(transform.position + Random.insideUnitSphere * 6f, out NavMeshHit hit, 8f, NavMesh.AllAreas))
+                _agent.SetDestination(hit.position);
+            return;
+        }
+
+        _waypointIndex = (_waypointIndex + 1) % waypoints.Length;
+        if (waypoints[_waypointIndex] != null)
+            _agent.SetDestination(waypoints[_waypointIndex].position);
+    }
+
+    void OnDrawGizmosSelected()
+    {
+        if (!drawGizmos)
+            return;
+
+        Gizmos.color = Color.yellow;
+        Vector3 origin = eye != null ? eye.position : transform.position;
+        Gizmos.DrawWireSphere(origin, viewDistance);
+        Gizmos.color = Color.red;
+        Gizmos.DrawRay(origin, Quaternion.Euler(0f, viewAngle * 0.5f, 0f) * transform.forward * viewDistance);
+        Gizmos.DrawRay(origin, Quaternion.Euler(0f, -viewAngle * 0.5f, 0f) * transform.forward * viewDistance);
+
+        Gizmos.color = new Color(0.3f, 0.8f, 1f, 0.35f);
+        Gizmos.DrawWireSphere(origin, searchRadius);
+    }
+}

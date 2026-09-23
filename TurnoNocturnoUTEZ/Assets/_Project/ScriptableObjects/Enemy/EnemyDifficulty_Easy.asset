@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8cee4dcbd9570042b602a2b1954398a, type: 3}
+  m_Name: EnemyDifficulty_Easy
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyDifficultyProfile
+  tier: 0
+  displayName: "F\xE1cil"
+  alertMessage: "La entidad patrulla lento. A\xFAn tienes margen."
+  viewDistance: 10
+  viewAngle: 60
+  hearMultiplier: 0.8
+  wanderSpeed: 1.35
+  investigateSpeed: 1.85
+  chaseSpeed: 2.35
+  searchSpeed: 1.7
+  investigateWait: 2.9
+  catchDistance: 1.15
+  searchRadius: 11
+  maxSearchSpots: 2
+  searchDwellTime: 1.5
+  activationDelay: 12

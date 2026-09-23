@@ -1,0 +1,128 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cfe4a267daf2c74b8d24c63fffce671, type: 3}
+  m_Name: BancoSonidos
+  m_EditorClassIdentifier: Assembly-CSharp::BancoSonidos
+  pasos:
+  - {fileID: 8300000, guid: 8036bbac2482b79419ffbce23620a9b0, type: 3}
+  - {fileID: 8300000, guid: 61c312ebe58e02846b20c9e1fe22801d, type: 3}
+  - {fileID: 8300000, guid: c96c3092573a97f4ca29c35caadf7d21, type: 3}
+  - {fileID: 8300000, guid: 949cfe1a69ec75846979e8488dddecdb, type: 3}
+  - {fileID: 8300000, guid: efc4fd7dbe1a30147a84df6f0ce83b4d, type: 3}
+  latido:
+  - {fileID: 8300000, guid: a874f38ab6dcde449b6d402505b2c70a, type: 3}
+  - {fileID: 8300000, guid: 1326bcf305c606c40b405fbaf737c1b9, type: 3}
+  latidoFuerte: {fileID: 8300000, guid: 380f7b18abbee144e8506fce9bd64182, type: 3}
+  respiracion: {fileID: 8300000, guid: 5f053b8a3d8c38d4aa0e709cf59d4c10, type: 3}
+  linterna:
+  - {fileID: 8300000, guid: 6a42e84e2ec76a747b7acbb545a1f48a, type: 3}
+  - {fileID: 8300000, guid: 1e875acc470487843b18278a1f423f50, type: 3}
+  bateria: {fileID: 8300000, guid: 5e4165b64f7609945aa54f276f0a08c2, type: 3}
+  lanzar:
+  - {fileID: 8300000, guid: 075b00caeafa6c54a85efea58bc3296f, type: 3}
+  - {fileID: 8300000, guid: c7ff076e4c938344da95c8cefc71ac6d, type: 3}
+  recoger:
+  - {fileID: 8300000, guid: 272276b105aebf9438810619efbb8937, type: 3}
+  - {fileID: 8300000, guid: f61b454ce51db8148a7da186afdb5807, type: 3}
+  - {fileID: 8300000, guid: 7f3dc2bf42d4fd9489d361385c6f26de, type: 3}
+  - {fileID: 8300000, guid: 2bc1f0f4c70c50c46a60275903ddd0d7, type: 3}
+  - {fileID: 8300000, guid: cb0d135bedef55b4c82c25345b4b7d5d, type: 3}
+  guardar: {fileID: 8300000, guid: a8cb612ab9fba72489978ed16730a6b1, type: 3}
+  casilleroAbre: {fileID: 8300000, guid: 15449822acb22e6489cb456db2f51c6a, type: 3}
+  casilleroCierra: {fileID: 8300000, guid: 0cfc2336b497859408ff3d09f039b65d, type: 3}
+  casilleroPestillo: {fileID: 8300000, guid: 2b3336d7c2c5e4c48adb22df028f7449, type: 3}
+  puertaAbre:
+  - {fileID: 8300000, guid: 5f8b915bf3dac334d9bdf2b3acadfe32, type: 3}
+  - {fileID: 8300000, guid: 743c05a2536c8d248ad76804822d4a76, type: 3}
+  - {fileID: 8300000, guid: 53842de515c98b644a0f5783d7b4bc81, type: 3}
+  puertaCierra:
+  - {fileID: 8300000, guid: e37e81e566484e94c9e0311430255a04, type: 3}
+  - {fileID: 8300000, guid: 6db4a066e2fd18f47af52bfd336afc05, type: 3}
+  - {fileID: 8300000, guid: 2a32d012bf915fb44b148a518c85598e, type: 3}
+  - {fileID: 8300000, guid: d293f59d5438a7a43b620c27df51be94, type: 3}
+  puertaCerrada:
+  - {fileID: 8300000, guid: 8bf1bbb89c2ffff4ab2fd4fb2c4b1008, type: 3}
+  - {fileID: 8300000, guid: 541d7857cf2d5d2458186671af8b2fcd, type: 3}
+  puertaLlave: {fileID: 8300000, guid: 33f910fdb150acd44bd9eef4b3ef9f6c, type: 3}
+  puertaPortazo: {fileID: 8300000, guid: 47aac4f8dd55e8b4aabe9160cc92e0d0, type: 3}
+  portonAbre: {fileID: 8300000, guid: 2a1bb871d029d2f429bb982b8fe7827c, type: 3}
+  portonCerrado: {fileID: 8300000, guid: 0f28cfa362f39a548afd54ae200b0aac, type: 3}
+  panelEncendido: {fileID: 8300000, guid: b75b8b86721740c4a8e393b663706407, type: 3}
+  panelInterruptor: {fileID: 8300000, guid: 2e584f0d059aaf64c8ed768d4b0b9faf, type: 3}
+  panelNegado: {fileID: 8300000, guid: ce222de0be5ba0248963a3959e9c9089, type: 3}
+  panelZumbido: {fileID: 8300000, guid: d6920ae30c95de64894ecd44d6dc2b41, type: 3}
+  lamparas: {fileID: 8300000, guid: 63088a3a69e671845888f8e2caa1f9f4, type: 3}
+  ambienteBase: {fileID: 8300000, guid: 9efa8eb26a108e343846f7bb93a3a629, type: 3}
+  ambienteCapas:
+  - {fileID: 8300000, guid: 886bf3db4323c064da2b926a1bd1f9a9, type: 3}
+  - {fileID: 8300000, guid: 1c6574a3ed4ca8a4bbd1dbf19d3969f2, type: 3}
+  - {fileID: 8300000, guid: 3d30366e148fea0438e880e36a6df469, type: 3}
+  goteo: {fileID: 8300000, guid: 8be89d4c14f409c40874655fdf468cca, type: 3}
+  sustos:
+  - {fileID: 8300000, guid: 1cc50b2f7c554af49b91bde4948e16b9, type: 3}
+  - {fileID: 8300000, guid: 7dae4a5e70db40a4e8ff6002765846a4, type: 3}
+  - {fileID: 8300000, guid: 536bc0e8df707b84e8a89947edad716e, type: 3}
+  - {fileID: 8300000, guid: cee42f0b645dde34786e1e077fe214be, type: 3}
+  - {fileID: 8300000, guid: 47aac4f8dd55e8b4aabe9160cc92e0d0, type: 3}
+  - {fileID: 8300000, guid: 6de2f8c9e273cce46b2613d6252d434d, type: 3}
+  - {fileID: 8300000, guid: ac742ce8ed78d08428f8e0eb515b7110, type: 3}
+  - {fileID: 8300000, guid: e5c5a5ef361a17540a0d98c8fb0004d8, type: 3}
+  monstruoRespira:
+  - {fileID: 8300000, guid: 488195905797ccf45a0bae83ad0ec230, type: 3}
+  - {fileID: 8300000, guid: ff5bd079af731b948afa08fb588b8515, type: 3}
+  - {fileID: 8300000, guid: 2b5e60d4a4e63834399d1d83f2e40a70, type: 3}
+  monstruoGrune:
+  - {fileID: 8300000, guid: b3b7349bbcd897043a73e1a970757515, type: 3}
+  - {fileID: 8300000, guid: 1114f4178d8ea464487038c447ac4476, type: 3}
+  - {fileID: 8300000, guid: f2cc44403c0433a49be6a349821a8a0e, type: 3}
+  - {fileID: 8300000, guid: 9e94f508cd2a55746a7050d75ad53a1b, type: 3}
+  monstruoGrito:
+  - {fileID: 8300000, guid: b1944131217649e4cbe838ea533f08c4, type: 3}
+  - {fileID: 8300000, guid: 7564157bbd0d6864e9a27298031f7bb1, type: 3}
+  monstruoPaso:
+  - {fileID: 8300000, guid: b45298e57b776f84889d4a121f458348, type: 3}
+  - {fileID: 8300000, guid: 0cd48254ff7859a48b8a333f6e7ab843, type: 3}
+  monstruoPasoCarne:
+  - {fileID: 8300000, guid: 80db39053b6cccb4fb441d31431a5c0f, type: 3}
+  - {fileID: 8300000, guid: 05a9c5830f908694390efd2842619fab, type: 3}
+  - {fileID: 8300000, guid: e24ca1d3e12d04a4f8b7afe87c28ee9d, type: 3}
+  monstruoJadeo: {fileID: 8300000, guid: 3d065e1a16ac7e947ad3493b09e17c6b, type: 3}
+  monstruoAtrapa: {fileID: 8300000, guid: 0d56359388eca014b959368772940de0, type: 3}
+  golpeSusto: {fileID: 8300000, guid: acd1d01aa92fa8141be8766423046f12, type: 3}
+  inicioPersecucion: {fileID: 8300000, guid: 16c7091670ec0454abf96b099fe6a0db, type: 3}
+  camaPersecucion: {fileID: 8300000, guid: 56a46c5c76b73fe46a049cf7a961b566, type: 3}
+  finPartida: {fileID: 8300000, guid: 751680b6e54227245b949f4dda79153a, type: 3}
+  finNivel: {fileID: 8300000, guid: 4ad642d5859601b43be3e7229f7ce94e, type: 3}
+  avistamientoGolpe: {fileID: 8300000, guid: 7c0c1c9f49b22b34b9d1cb14a01de658, type: 3}
+  avistamientoZumbido: {fileID: 8300000, guid: 8d9a502a934827d41bf4547c3023f53d, type: 3}
+  uiClic:
+  - {fileID: 8300000, guid: c287b352d43a73a4cb7534ec8041b375, type: 3}
+  - {fileID: 8300000, guid: 6d6c2ddc5f78d6a49a7872236d3b67f7, type: 3}
+  - {fileID: 8300000, guid: 360c153b2368a35429c22afa5c7ad861, type: 3}
+  uiAbrir: {fileID: 8300000, guid: 4a7a7daf990131a48978a4128aa90520, type: 3}
+  uiCerrar: {fileID: 8300000, guid: 2523099a0e9923442845d3ad08411780, type: 3}
+  uiCambiar:
+  - {fileID: 8300000, guid: 75a7cf3300622be4f8ab457e63fac13e, type: 3}
+  - {fileID: 8300000, guid: e15b1213dc5817b41acc0b71e14b45b0, type: 3}
+  - {fileID: 8300000, guid: e093cdf8fba753d4580d7e0990d7526f, type: 3}
+  uiTick: {fileID: 8300000, guid: b2d9d65b77c56b84f866f7dc59dab254, type: 3}
+  uiSoltar: {fileID: 8300000, guid: ec5fe9ab6affa9b4384dc53e4a46e8d6, type: 3}
+  uiError: {fileID: 8300000, guid: 5acb9af41b2653640ba8f6005b19c9c3, type: 3}
+  uiConfirmar: {fileID: 8300000, guid: 99c45f7704189994d85aaf7e4c311164, type: 3}
+  volPasos: 0.45
+  volMundo: 0.85
+  volAmbiente: 0.35
+  volSustos: 0.55
+  volMonstruo: 1
+  volTension: 0.7
+  volCuerpo: 0.6
+  volInterfaz: 0.5

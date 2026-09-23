@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="900" viewBox="0 0 760 900" font-family="Segoe UI, Arial, sans-serif">
+  <!-- Docencia 4, planta baja TAL COMO ESTA CONSTRUIDA (2026-09-23, ronda 9).
+       Coordenadas de Unity: +X a la derecha, +Z hacia arriba. 16 px = 1 m.
+       Blender = (-X, -Z) en sus ejes x e y. -->
+  <rect width="760" height="900" fill="#14171c"/>
+  <text x="24" y="34" fill="#e9ecf2" font-size="19" font-weight="600">Docencia 4 · planta baja</text>
+  <text x="24" y="56" fill="#98a0ad" font-size="13">Verde = lo de esta ronda (baños y ala de Soporte) · gris = lo que ya estaba · 1 cuadro = 2 m</text>
+  <g stroke="#232830" stroke-width="1">
+    <path d="M212.0,832.0 H548.0"/>
+    <path d="M212.0,800.0 H548.0"/>
+    <path d="M212.0,768.0 H548.0"/>
+    <path d="M212.0,736.0 H548.0"/>
+    <path d="M212.0,704.0 H548.0"/>
+    <path d="M212.0,672.0 H548.0"/>
+    <path d="M212.0,640.0 H548.0"/>
+    <path d="M212.0,608.0 H548.0"/>
+    <path d="M212.0,576.0 H548.0"/>
+    <path d="M212.0,544.0 H548.0"/>
+    <path d="M212.0,512.0 H548.0"/>
+    <path d="M212.0,480.0 H548.0"/>
+    <path d="M212.0,448.0 H548.0"/>
+    <path d="M212.0,416.0 H548.0"/>
+    <path d="M212.0,384.0 H548.0"/>
+    <path d="M212.0,352.0 H548.0"/>
+    <path d="M212.0,320.0 H548.0"/>
+    <path d="M212.0,288.0 H548.0"/>
+    <path d="M212.0,256.0 H548.0"/>
+    <path d="M212.0,224.0 H548.0"/>
+    <path d="M212.0,192.0 H548.0"/>
+    <path d="M212.0,160.0 H548.0"/>
+    <path d="M212.0,128.0 H548.0"/>
+    <path d="M212.0,96.0 H548.0"/>
+    <path d="M212.0,64.0 H548.0"/>
+    <path d="M212.0,32.0 H548.0"/>
+    <path d="M220.0,840.0 V36.0"/>
+    <path d="M252.0,840.0 V36.0"/>
+    <path d="M284.0,840.0 V36.0"/>
+    <path d="M316.0,840.0 V36.0"/>
+    <path d="M348.0,840.0 V36.0"/>
+    <path d="M380.0,840.0 V36.0"/>
+    <path d="M412.0,840.0 V36.0"/>
+    <path d="M444.0,840.0 V36.0"/>
+    <path d="M476.0,840.0 V36.0"/>
+    <path d="M508.0,840.0 V36.0"/>
+    <path d="M540.0,840.0 V36.0"/>
+  </g>
+  <rect x="350.6" y="388.0" width="58.9" height="452.0" fill="#20242b" stroke="#5a6170" stroke-width="1.6"/>
+  <rect x="222.6" y="616.0" width="128.0" height="224.0" fill="#20242b" stroke="#5a6170" stroke-width="1.6"/>
+  <text x="286.6" y="728.0" text-anchor="middle" fill="#c8cdd6" font-size="12">Aula_101</text>
+  <text x="286.6" y="742.0" text-anchor="middle" fill="#98a0ad" font-size="10">8 × 14 m</text>
+  <rect x="409.4" y="616.0" width="128.0" height="224.0" fill="#20242b" stroke="#5a6170" stroke-width="1.6"/>
+  <text x="473.4" y="728.0" text-anchor="middle" fill="#c8cdd6" font-size="12">Aula_102</text>
+  <text x="473.4" y="742.0" text-anchor="middle" fill="#98a0ad" font-size="10">8 × 14 m</text>
+  <rect x="409.4" y="392.0" width="128.0" height="224.0" fill="#20242b" stroke="#5a6170" stroke-width="1.6"/>
+  <text x="473.4" y="504.0" text-anchor="middle" fill="#c8cdd6" font-size="12">Lab de cómputo</text>
+  <text x="473.4" y="518.0" text-anchor="middle" fill="#98a0ad" font-size="10">8 × 14 m · gradas</text>
+  <rect x="222.6" y="456.0" width="128.0" height="160.0" fill="#20242b" stroke="#5a6170" stroke-width="1.6"/>
+  <text x="286.6" y="536.0" text-anchor="middle" fill="#c8cdd6" font-size="12">Aula_103</text>
+  <text x="286.6" y="550.0" text-anchor="middle" fill="#98a0ad" font-size="10">8 × 10 m · recortada</text>
+  <rect x="217.4" y="260.0" width="325.1" height="128.0" fill="#20242b" stroke="#5a6170" stroke-width="1.6"/>
+  <rect x="446.6" y="292.0" width="96.0" height="96.0" fill="#2a3039" stroke="#5a6170" stroke-width="1.6"/>
+  <text x="494.6" y="340.0" text-anchor="middle" fill="#c8cdd6" font-size="12">escalera</text>
+  <rect x="222.6" y="260.0" width="96.0" height="128.0" fill="#2a3039" stroke="#5a6170" stroke-width="1.6"/>
+  <text x="270.6" y="324.0" text-anchor="middle" fill="#c8cdd6" font-size="12">lobby / acceso</text>
+  <text x="389.6" y="342.4" text-anchor="middle" fill="#98a0ad" font-size="11">cruce</text>
+  <rect x="218.2" y="292.0" width="5" height="64.0" fill="#4a7fb5"/>
+  <text x="245.6" y="278.4" text-anchor="middle" fill="#7fb8ea" font-size="9">acceso</text>
+  <rect x="222.6" y="392.0" width="128.0" height="64.0" fill="#1d3326" stroke="#4ea36a" stroke-width="1.6"/>
+  <text x="286.6" y="424.0" text-anchor="middle" fill="#8fd6a6" font-size="12">BAÑO MUJERES</text>
+  <text x="286.6" y="438.0" text-anchor="middle" fill="#5f8f72" font-size="10">alumnas · 8 × 4 m</text>
+  <rect x="217.4" y="192.0" width="130.9" height="68.0" fill="#1d3326" stroke="#4ea36a" stroke-width="1.6"/>
+  <text x="282.9" y="226.0" text-anchor="middle" fill="#8fd6a6" font-size="12">BAÑO HOMBRES</text>
+  <text x="282.9" y="240.0" text-anchor="middle" fill="#5f8f72" font-size="10">alumnos · 8.2 × 4.25 m</text>
+  <rect x="350.6" y="84.0" width="58.9" height="176.0" fill="#1d3326" stroke="#4ea36a" stroke-width="1.6"/>
+  <text x="380.0" y="172.0" text-anchor="middle" fill="#8fd6a6" font-size="12">pasillo</text>
+  <text x="380.0" y="186.0" text-anchor="middle" fill="#5f8f72" font-size="10">3.7 × 11 m</text>
+  <rect x="411.7" y="36.0" width="125.8" height="224.0" fill="#1d3326" stroke="#4ea36a" stroke-width="1.6"/>
+  <text x="474.6" y="148.0" text-anchor="middle" fill="#8fd6a6" font-size="12">CENTRO DE CÓMPUTO</text>
+  <text x="474.6" y="162.0" text-anchor="middle" fill="#5f8f72" font-size="10">7.9 × 14 m · 32 puestos</text>
+  <rect x="217.4" y="36.0" width="130.9" height="153.8" fill="#1d3326" stroke="#4ea36a" stroke-width="1.6"/>
+  <text x="282.9" y="112.9" text-anchor="middle" fill="#8fd6a6" font-size="12">SOPORTE TÉCNICO</text>
+  <text x="282.9" y="126.9" text-anchor="middle" fill="#5f8f72" font-size="10">8.2 × 9.6 m</text>
+  <rect x="350.6" y="36.0" width="14.7" height="45.8" fill="#1d3326" stroke="#4ea36a" stroke-width="1.6"/>
+  <rect x="365.3" y="36.0" width="29.4" height="45.8" fill="#1d3326" stroke="#4ea36a" stroke-width="1.6"/>
+  <rect x="394.7" y="36.0" width="14.7" height="45.8" fill="#1d3326" stroke="#4ea36a" stroke-width="1.6"/>
+  <text x="357.9" y="54.4" text-anchor="middle" fill="#8fd6a6" font-size="9">baño M</text>
+  <text x="380.0" y="54.4" text-anchor="middle" fill="#8fd6a6" font-size="9">bodega</text>
+  <text x="402.1" y="54.4" text-anchor="middle" fill="#8fd6a6" font-size="9">baño H</text>
+  <text x="380.0" y="92.8" text-anchor="middle" fill="#5f8f72" font-size="9">docentes · las 4 puertas del fondo</text>
+  <rect x="348.1" y="400.0" width="5" height="16.0" fill="#8fd6a6"/>
+  <rect x="348.1" y="704.0" width="5" height="16.0" fill="#8fd6a6"/>
+  <rect x="406.9" y="704.0" width="5" height="16.0" fill="#8fd6a6"/>
+  <rect x="406.9" y="400.0" width="5" height="16.0" fill="#8fd6a6"/>
+  <rect x="352.8" y="385.5" width="54.4" height="5" fill="#8fd6a6"/>
+  <rect x="352.8" y="257.5" width="54.4" height="5" fill="#8fd6a6"/>
+  <rect x="331.0" y="257.5" width="16.0" height="5" fill="#8fd6a6"/>
+  <rect x="409.2" y="204.8" width="5" height="19.2" fill="#8fd6a6"/>
+  <rect x="345.8" y="128.0" width="5" height="16.0" fill="#8fd6a6"/>
+  <rect x="351.7" y="79.3" width="12.5" height="5" fill="#8fd6a6"/>
+  <rect x="366.4" y="79.3" width="12.5" height="5" fill="#8fd6a6"/>
+  <rect x="381.1" y="79.3" width="12.5" height="5" fill="#8fd6a6"/>
+  <rect x="395.8" y="79.3" width="12.5" height="5" fill="#8fd6a6"/>
+  <g fill="#c8cdd6" font-size="11">
+    <text x="24" y="480.0">Aula_103 se quedó sin puerta:</text>
+    <text x="24" y="494.0">la cedió al baño de mujeres</text>
+    <text x="24" y="508.0">(pendiente del rediseño del aula).</text>
+    <text x="24" y="216.0" fill="#8fd6a6">El baño de hombres se entra</text>
+    <text x="24" y="230.0" fill="#8fd6a6">desde el cruce, junto a la escalera.</text>
+  </g>
+  <g><rect x="24" y="862" width="80.0" height="4" fill="#c8cdd6"/>
+  <text x="24" y="856" fill="#98a0ad" font-size="11">5 m</text></g>
+</svg>

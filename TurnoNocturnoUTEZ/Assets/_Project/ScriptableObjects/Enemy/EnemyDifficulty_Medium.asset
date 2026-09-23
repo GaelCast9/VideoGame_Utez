@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8cee4dcbd9570042b602a2b1954398a, type: 3}
+  m_Name: EnemyDifficulty_Medium
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyDifficultyProfile
+  tier: 1
+  displayName: Media
+  alertMessage: "Escuch\xF3 tu progreso. Patrulla m\xE1s r\xE1pido e investiga mejor."
+  viewDistance: 12.5
+  viewAngle: 70
+  hearMultiplier: 1
+  wanderSpeed: 1.7
+  investigateSpeed: 2.25
+  chaseSpeed: 2.9
+  searchSpeed: 2.05
+  investigateWait: 2.4
+  catchDistance: 1.15
+  searchRadius: 14
+  maxSearchSpots: 3
+  searchDwellTime: 1.7
+  activationDelay: 8
