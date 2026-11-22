@@ -1554,13 +1554,59 @@ listas de `Dev_TemaTerror` y `Dev_Optimizacion`.
 > bajar se descarga todo lo de arriba. Las salas de arriba se ven como las de abajo con terror:
 > el Aula 201 tiene 8 lámparas vivas, las mismas que el Aula 101.
 
-**Pendiente de decidir:**
-- Arriba no hay nada de juego: ni casilleros, ni objetos, ni objetivo. Todo eso vive en Level_01,
-  en la planta baja.
-- El monstruo no sube: su NavMesh solo cubre el pasillo de abajo.
-- El final del pasillo de arriba repite la puerta de cristal del EXIT, con la luna detrás. En una
-  planta alta eso es una caída de 3.5 m.
-- Falta hornear occlusion culling (`Rendimiento → 4`): Pasillo_P2 y las salas nuevas no tienen.
+### Planta alta: el juego (2026-11-21, segunda parte)
+
+**Decisión del usuario:** la planta alta es parte del **nivel 1** y la **llave está arriba**. Hay
+que subir, y el monstruo te puede seguir. El nivel 2 no cambia.
+
+```
+Tools → TurnoNocturno → Planta alta → 1 - Juego de la planta alta (Level_01)
+Tools → TurnoNocturno → Aulas UTEZ → 6 - Ventana al fondo de la planta alta
+```
+
+| Qué | Cómo |
+| --- | --- |
+| **Llave** | `Pickup_Key_Aula`, al laboratorio de arriba: el mismo sitio, sobre la grada 2, 3.50 m más arriba: (7.20, 3.74, 8.60) |
+| **Casilleros** | Zona nueva `PlantaAlta` con 5 `Locker_HideSpot`, en el mismo sitio que los de abajo. El director sella 1, como abajo |
+| **Objetos** | Batería, lata y piedra, copias de las de abajo en su mismo sitio |
+| **Patrulla** | 4 puntos más (`WP_P2_*`): tras el EXIT de abajo, el monstruo vuelve, sube, recorre arriba y baja |
+| **NavMesh** | Se hornea con el vestíbulo y la planta alta abiertos (`Dev_PlantaAltaJuego.ConPlantaAltaAbierta`). Hay camino completo de abajo hasta el laboratorio de arriba (28 m) |
+| **Textos** | "Nivel 1 — Docencia 4". Pasos: sube a la planta alta / consigue la llave en el laboratorio de arriba / baja y sal por el EXIT |
+| **Fondo del pasillo de arriba** | Ya no hay puerta EXIT, sino una **ventana**. La fachada lateral lo muestra: sobre la puerta de abajo hay ventana. Se quitó el letrero y se puso un antepecho de 1.20 m (la pieza `Wall`) delante del vidrio |
+
+Lo de juego vive en Level_01, bajo `PlantaAlta_Gameplay`, **fuera de `Pasillo_Gameplay`**. Si
+estuviera dentro, 'Pasillo UTEZ' y 'Props UTEZ' bajarían los casilleros al pasillo de abajo. Las
+salas son escenas que se descargan, y lo que viviera en ellas reaparecería.
+
+**Lo que se corrigió para que dos pisos funcionen:**
+
+| Problema | Arreglo |
+| --- | --- |
+| El monstruo atrapaba por distancia **horizontal**: justo debajo de ti, a través del techo | además, `MismoPiso` (menos de 1.75 m de diferencia de altura) |
+| Al perderte, revisaba los casilleros más cercanos **en 3D**, y los del otro piso se colaban | solo los de su piso |
+| `TryCatchHiddenIn` te sacaba del casillero sin comprobar que estuviera junto a él | mismo piso y a menos de 2.5 m |
+| Las lámparas del techo de abajo parpadeaban con el monstruo arriba (le quedan a menos de un metro) | solo si está en el piso de la lámpara |
+| Al continuar una partida guardada arriba, el piso de arriba llegaba 0.3 s tarde y se caía | `SaveSystem` llama a `CargadorSalas.RevisarYa()` al poner al jugador |
+| Dos repasos inmediatos en el mismo frame cargaban **dos veces** la misma escena (el vestíbulo al continuar; el ala de Soporte tiene dos puertas) | `CargadorSalas._llegando` |
+| Cualquier menú que re-horneaba el NavMesh lo hacía solo con Level_01 y borraba la planta alta | `HornearNavMesh` ahora siempre abre el vestíbulo y la planta alta |
+
+> Probado en Play:
+> - Con el monstruo justo debajo del jugador, no lo atrapa. Lo persigue por el pasillo de
+>   abajo, sube la escalera, lo ve arriba y lo atrapa (46 s).
+> - Al perderlo arriba, revisa solo los casilleros de arriba (`Locker_P2_03`, `_02`).
+> - Sella uno por zona (`Locker_Lab_03`, `Locker_P2_05`).
+> - La llave se recoge arriba y el objetivo se marca.
+> - Guardar arriba y continuar: aparece de pie en el pasillo de arriba, sin escenas duplicadas.
+
+**Queda así (a propósito o para después):**
+- El monstruo no entra a las salas, ni abajo ni arriba: su radio (0.5) no cabe por la puerta de
+  1.00 m. Las salas siguen siendo refugio, que es la decisión abierta de siempre.
+- Lo "cerca" que no es atrapar ni buscar (los latidos, la música de persecución, la linterna que
+  falla con `Avistamiento`) sigue siendo en 3D. Con el monstruo en el piso de abajo se siente a
+  través del techo. Se puede ver como pista o limitar al piso.
+- Al continuar una partida, los objetos del nivel reaparecen. Ya pasaba: la partida guarda el
+  inventario, no lo que se recogió del mundo.
+- Falta hornear occlusion culling (`Rendimiento → 4`) con las escenas nuevas.
 
 ---
 

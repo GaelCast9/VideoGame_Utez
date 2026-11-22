@@ -365,7 +365,7 @@ public class PauseMenuController : MonoBehaviour
         float ry = top + 28f;
         if (tracker != null)
         {
-            DrawObj(ref ry, rightX, panelW, tracker.HasKey, "1. Conseguir llave de aula");
+            DrawObj(ref ry, rightX, panelW, tracker.HasKey, "1. Conseguir llave (laboratorio de arriba)");
             DrawObj(ref ry, rightX, panelW, tracker.HasFuse, "2. Conseguir fusible");
             DrawObj(ref ry, rightX, panelW, tracker.PowerRestored, "3. Restaurar energía");
             DrawObj(ref ry, rightX, panelW, tracker.Escaped, "4. Escapar por el portón");

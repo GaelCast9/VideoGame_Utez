@@ -230,7 +230,9 @@ public class EnemyBrain : MonoBehaviour
         _agent.SetDestination(player.position);
 
         float dist = HorizontalDistance(transform.position, player.position);
-        if (dist <= catchDistance)
+        // (planta alta, 2026-11-21) en planta basta la distancia horizontal, pero con dos pisos el
+        // monstruo justo debajo te atrapaba a través del techo: tiene que estar en tu piso
+        if (dist <= catchDistance && MismoPiso(transform.position, player.position))
             CatchPlayer();
         else if (!CanSeePlayer() && dist > viewDistance * 1.25f)
             BeginSearch(player.position);
@@ -333,6 +335,11 @@ public class EnemyBrain : MonoBehaviour
             if (spot.IsSealedFromEnemy)
                 continue;
 
+            // (planta alta) solo los casilleros del piso donde perdió al jugador: los del otro
+            // piso quedan a 3.5 m en vertical y se colaban como "los más cercanos"
+            if (!MismoPiso(around, spot.transform.position))
+                continue;
+
             float dist = Vector3.Distance(around, spot.SearchPosition);
             if (dist <= searchRadius)
                 candidates.Add(spot);
@@ -349,9 +356,19 @@ public class EnemyBrain : MonoBehaviour
 
     void TryCatchHiddenIn(HideSpot spot)
     {
-        if (spot != null && spot.ContainsHiddenPlayer())
-            CatchPlayer();
+        // (planta alta) tiene que haber llegado de verdad al casillero: si el camino acaba en el
+        // piso de abajo, "llegar" no basta para sacarte del de arriba
+        if (spot == null || !spot.ContainsHiddenPlayer())
+            return;
+        if (!MismoPiso(transform.position, spot.transform.position)
+            || HorizontalDistance(transform.position, spot.SearchPosition) > 2.5f)
+            return;
+        CatchPlayer();
     }
+
+    /// <summary>Planta alta (2026-11-21): mismo piso = menos de 1.75 m de diferencia de altura
+    /// (los pisos están a 3.50; la mitad cubre la escalera hasta el descanso).</summary>
+    static bool MismoPiso(Vector3 a, Vector3 b) => Mathf.Abs(a.y - b.y) < 1.75f;
 
     bool HandleDoorBlocking()
     {

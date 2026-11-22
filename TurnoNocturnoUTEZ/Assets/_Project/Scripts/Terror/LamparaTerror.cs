@@ -158,8 +158,12 @@ public class LamparaTerror : MonoBehaviour
         }
         float r2 = radioMonstruo * radioMonstruo;
         Vector3 p = transform.position;
+        // (planta alta, 2026-11-21) la lámpara cuelga del plafón de SU piso: el monstruo de arriba
+        // le queda a menos de un metro, pero ya no está en ese piso. Piso = altura / 3.50.
+        int piso = Mathf.FloorToInt(p.y / 3.5f);
         foreach (Transform m in Monstruos)
-            if (m != null && (m.position - p).sqrMagnitude < r2)
+            if (m != null && Mathf.FloorToInt((m.position.y + 0.5f) / 3.5f) == piso
+                && (m.position - p).sqrMagnitude < r2)
                 return true;
         return false;
     }

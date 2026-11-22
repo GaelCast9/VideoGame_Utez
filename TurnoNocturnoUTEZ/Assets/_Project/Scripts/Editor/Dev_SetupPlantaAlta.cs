@@ -101,6 +101,7 @@ public static class Dev_SetupPlantaAlta
         Luces(root.transform, layout.luces, arriba);
         Ambiente();
         BajarAlVestibulo(root.transform);
+        VentanaAlFondo(root.transform);
 
         EditorSceneManager.MarkSceneDirty(s);
         EditorSceneManager.SaveScene(s, RutaP2);
@@ -148,6 +149,69 @@ public static class Dev_SetupPlantaAlta
             light.shadows = LightShadows.None;
             light.lightmapBakeType = LightmapBakeType.Mixed;
         }
+    }
+
+    // ------------------------------------------------------------ ventana del fondo (2026-11-21)
+
+    /// <summary>
+    /// El layout del pasillo trae, al final, la salida lateral del edificio: dos hojas de vidrio y
+    /// el letrero EXIT. Repetido 3.50 m más arriba, eso era una puerta a una caída de 3.5 m. En la
+    /// fachada lateral (05-arte/.../01-fachada/02-fachada-lateral-acceso.jpeg), sobre la puerta de
+    /// abajo, el hueco vino sigue hacia arriba con una ventana. Así que arriba: fuera el letrero, y
+    /// un antepecho de 1.20 m (la pieza Wall del kit de aulas) delante de las hojas, que quedan
+    /// como el vidrio de la ventana, con la luna detrás.
+    /// </summary>
+    [MenuItem("Tools/TurnoNocturno/Aulas UTEZ/6 - Ventana al fondo de la planta alta")]
+    public static void MenuVentana()
+    {
+        if (Application.isPlaying) { Debug.LogError("[P2] Sal de Play Mode primero."); return; }
+        if (!File.Exists(RutaP2)) { Debug.LogError($"[P2] Falta {RutaP2}: corre el 4."); return; }
+
+        Scene antes = SceneManager.GetActiveScene();
+        bool yaAbierta = SceneManager.GetSceneByPath(RutaP2).isLoaded;
+        Scene s = yaAbierta ? SceneManager.GetSceneByPath(RutaP2) : EditorSceneManager.OpenScene(RutaP2, OpenSceneMode.Additive);
+        var root = s.GetRootGameObjects().FirstOrDefault(o => o.name == "Pasillo_P2");
+        if (root == null) { Debug.LogError("[P2] No encontré la raíz Pasillo_P2."); return; }
+
+        VentanaAlFondo(root.transform);
+        EditorSceneManager.MarkSceneDirty(s);
+        EditorSceneManager.SaveScene(s);
+        if (!yaAbierta) EditorSceneManager.CloseScene(s, true);
+        if (antes.IsValid()) EditorSceneManager.SetActiveScene(antes);
+    }
+
+    static void VentanaAlFondo(Transform root)
+    {
+        int quitados = 0;
+        foreach (string nombre in new[] { "ExitSign_P2", "ExitSign_Text_P2" })
+            foreach (var t in root.GetComponentsInChildren<Transform>(true).Where(x => x.name == nombre).ToList())
+            {
+                UnityEngine.Object.DestroyImmediate(t.gameObject);
+                quitados++;
+            }
+
+        var vieja = root.Find("Ventana_Fondo");
+        if (vieja != null) UnityEngine.Object.DestroyImmediate(vieja.gameObject);
+
+        const string RutaMuro = "Assets/_Project/Art/Prefabs/AulasUTEZ/Wall.prefab";
+        var muro = AssetDatabase.LoadAssetAtPath<GameObject>(RutaMuro);
+        if (muro == null) { Debug.LogError($"[P2] Falta {RutaMuro} (Aulas UTEZ → 1)."); return; }
+
+        var grupo = new GameObject("Ventana_Fondo");
+        grupo.transform.SetParent(root, false);
+
+        // El hueco del EndCap mide 2.04 de ancho; la pieza Wall, 2.00 de largo (z local), 3.05 de
+        // alto y 0.14 de grueso. Girada 90° corre a lo largo de X, pegada por dentro al EndCap
+        // (su cara interior está en z = -17.76).
+        var go = (GameObject)PrefabUtility.InstantiatePrefab(muro, grupo.transform);
+        go.name = "Ventana_Antepecho";
+        const float alto = 1.20f;
+        go.transform.SetPositionAndRotation(new Vector3(0f, Entrepiso, -17.685f), Quaternion.Euler(0f, 90f, 0f));
+        go.transform.localScale = new Vector3(1f, alto / 3.05f, 1f);
+        Dev_Estaticos.Marcar(go, StaticEditorFlags.BatchingStatic | StaticEditorFlags.OccluderStatic
+                               | StaticEditorFlags.OccludeeStatic);
+
+        Debug.Log($"[P2] Ventana al fondo: antepecho de {alto:0.00} m y {quitados} piezas del letrero EXIT quitadas.");
     }
 
     static void Ambiente()

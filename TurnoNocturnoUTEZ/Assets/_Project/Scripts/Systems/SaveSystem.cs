@@ -184,6 +184,9 @@ public static class SaveSystem
                 if (cc != null) cc.enabled = false;
                 player.transform.position = new Vector3(x, y, z);
                 if (cc != null) cc.enabled = true;
+                // lo que haya donde guardó (la planta alta, una sala) entra en esta misma carga
+                if (CargadorSalas.Instancia != null)
+                    CargadorSalas.Instancia.RevisarYa();
             }
         }
 

@@ -422,8 +422,17 @@ está aplicado.
 `Aulas UTEZ → 3`. Las copias no pasan por Blender: salen de `layout_aulas.json` con la altura
 sumada (`SalasPlantaAlta`, `baseZ`). El cargador ahora cuenta la distancia a cada puerta solo
 desde su piso (`alturaMin` / `alturaMax`). La planta alta ya no se descarga a mitad del pasillo,
-porque su caja cubre todo el piso. Arriba todavía no hay juego (casilleros, objetos, monstruo).
-Detalle: `20-fase7-interior-docencia4.md` → "Planta alta con salas".
+porque su caja cubre todo el piso. Detalle: `20-fase7-interior-docencia4.md` → "Planta alta con
+salas".
+
+**El juego de la planta alta (2026-11-21).** El usuario decidió que la llave está arriba, en el
+laboratorio de la planta alta, y que el monstruo te sigue por la escalera. El menú es
+`Planta alta → 1`. Lo de arriba vive en Level_01, bajo `PlantaAlta_Gameplay`, **fuera de
+`Pasillo_Gameplay`**: casilleros (zona `PlantaAlta`), batería, dos lanzables y 4 puntos de
+patrulla. El NavMesh se hornea siempre con el vestíbulo y la planta alta abiertos
+(`HornearNavMesh` → `Dev_PlantaAltaJuego.ConPlantaAltaAbierta`). `EnemyBrain` ya no atrapa ni busca
+casilleros a través del piso (`MismoPiso`). El fondo del pasillo de arriba es una ventana
+(`Aulas UTEZ → 6`). Detalle: `20-fase7-interior-docencia4.md` → "Planta alta: el juego".
 
 ## Convenciones del proyecto que se siguieron
 

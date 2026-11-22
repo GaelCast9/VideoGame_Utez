@@ -322,7 +322,9 @@ public static class Dev_SetupPasilloLevel01
         // asi Level_01 recupera el loop del GDD. Coordenada de mundo, no relativa al pasillo.
         // En el piso de la grada 2 (loseta a 0.24), al centro del paso de la fila 2. En
         // x = 5.70 quedaba medio fuera de la nariz de la grada desde el lab de 2026-09-16.
-        Mover("Pickup_Key_Aula", new Vector3(7.20f, PisoGrada2, 8.60f));
+        // (2026-11-21) Ahora en el laboratorio de la PLANTA ALTA (Lab_Computo_P2, el mismo
+        // laboratorio 3.50 m más arriba): hay que subir por ella. Ver Dev_PlantaAltaJuego.
+        Mover("Pickup_Key_Aula", new Vector3(7.20f, PisoGrada2 + Dev_SetupPlantaAlta.Entrepiso, 8.60f));
         Mover("Pickup_Fuse",        P( 1.20f,    25.0f,  PisoPasillo));
         // un lanzable nuevo por tramo (los crea y los viste 'Props UTEZ/5')
         Mover("Pickup_Lata",         P(-1.00f, 16.56f, PisoPasillo), null, avisar: false);
@@ -640,7 +642,7 @@ public static class Dev_SetupPasilloLevel01
 
     // ------------------------------------------------------------- 7.4.6 NavMesh
 
-    static void HornearNavMesh()
+    internal static void HornearNavMesh()
     {
         var surface = Object.FindAnyObjectByType<NavMeshSurface>();
         if (surface == null) { Debug.LogWarning("[7.4] No hay NavMeshSurface en la escena."); return; }
@@ -663,8 +665,10 @@ public static class Dev_SetupPasilloLevel01
             }
         }
 
-        surface.BuildNavMesh();
-        Debug.Log("[7.4] NavMesh horneado sobre la geometria del pasillo (via colliders).");
+        // (2026-11-21) con el vestíbulo y la planta alta abiertos: el monstruo sube por la
+        // escalera. Sin esto, cualquier menú que vuelva a hornear borraba la planta alta.
+        Dev_PlantaAltaJuego.ConPlantaAltaAbierta(() => surface.BuildNavMesh());
+        Debug.Log("[7.4] NavMesh horneado sobre la geometria del pasillo, el vestíbulo y la planta alta (via colliders).");
     }
 }
 #endif

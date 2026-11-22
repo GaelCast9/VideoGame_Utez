@@ -53,6 +53,11 @@ public class CargadorSalas : MonoBehaviour
 
     readonly Queue<string> _cola = new();
     readonly HashSet<string> _enCurso = new();
+    // Cargas síncronas pedidas que todavía no llegan: LoadScene termina en el frame siguiente, y
+    // mientras tanto Cargada() dice que no. Sin esto, dos repasos inmediatos en el mismo frame
+    // (el de Start y el de SaveSystem al poner al jugador, o dos puertas de la misma sala) la
+    // cargaban dos veces (2026-11-21: el vestíbulo salía duplicado al continuar la partida).
+    readonly HashSet<string> _llegando = new();
     Transform _jugador;
     float _t;
 
@@ -66,18 +71,30 @@ public class CargadorSalas : MonoBehaviour
         Instancia = this;
         // que la carga en segundo plano no se coma el frame
         Application.backgroundLoadingPriority = ThreadPriority.Low;
+        SceneManager.sceneLoaded += AlLlegar;
     }
 
     void OnDestroy()
     {
+        SceneManager.sceneLoaded -= AlLlegar;
         if (Instancia == this) Instancia = null;
     }
+
+    void AlLlegar(Scene escena, LoadSceneMode modo) => _llegando.Remove(escena.name);
 
     void Start()
     {
         StartCoroutine(Bombear());
         Revisar(true);
     }
+
+    /// <summary>
+    /// Carga YA (sin esperar al siguiente repaso) lo que rodea al jugador. La llama SaveSystem
+    /// al poner al jugador donde guardó (2026-11-21): el repaso de Start ya había pasado con el
+    /// jugador en la salida, y si guardó en la planta alta, el piso de arriba llegaba 0.3 s tarde
+    /// y caía sobre el plafón de abajo.
+    /// </summary>
+    public void RevisarYa() => Revisar(true);
 
     public bool Cargada(string escena)
     {
@@ -89,7 +106,7 @@ public class CargadorSalas : MonoBehaviour
     /// <summary>Pide una sala ya (la puerta la llama antes de abrirse).</summary>
     public void Pedir(string escena)
     {
-        if (string.IsNullOrEmpty(escena) || Cargada(escena) || _enCurso.Contains(escena)) return;
+        if (string.IsNullOrEmpty(escena) || Cargada(escena) || _enCurso.Contains(escena) || _llegando.Contains(escena)) return;
         _enCurso.Add(escena);
         _cola.Enqueue(escena);
     }
@@ -143,17 +160,19 @@ public class CargadorSalas : MonoBehaviour
 
             if (d < s.radioCarga || dentro)
             {
-                if (!Cargada(s.escena) && !_enCurso.Contains(s.escena))
+                if (!Cargada(s.escena) && !_enCurso.Contains(s.escena) && !_llegando.Contains(s.escena))
                 {
                     if (inmediato)
                     {
                         // al arrancar el nivel se carga de golpe lo que ya está pegado
+                        _llegando.Add(s.escena);
                         SceneManager.LoadScene(s.escena, LoadSceneMode.Additive);
                     }
                     else Pedir(s.escena);
                 }
             }
-            else if (d > s.radioDescarga && !dentro && Cargada(s.escena) && !_enCurso.Contains(s.escena))
+            else if (d > s.radioDescarga && !dentro && Cargada(s.escena) && !_enCurso.Contains(s.escena)
+                     && !_llegando.Contains(s.escena))
             {
                 SceneManager.UnloadSceneAsync(s.escena);
             }

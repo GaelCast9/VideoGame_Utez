@@ -48,6 +48,10 @@ public static class Dev_SetupPropsUTEZ
     {
         SceneDir + "/Lab_Computo.unity", SceneDir + "/Aula_101.unity", SceneDir + "/Aula_102.unity",
         SceneDir + "/Aula_103.unity", SceneDir + "/Vestibulo.unity",
+        // (2026-11-21) planta alta: la llave y los objetos de arriba se bajan a SU piso; sin estas
+        // caerían al plafón de la planta baja
+        SceneDir + "/Pasillo_P2.unity", SceneDir + "/Lab_Computo_P2.unity",
+        SceneDir + "/Aula_201.unity", SceneDir + "/Aula_202.unity", SceneDir + "/Bano_Mujeres_P2.unity",
     };
 
     enum Acabado { Opaco, Vidrio, Liquido, Lente, Luz }
