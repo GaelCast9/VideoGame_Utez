@@ -195,8 +195,67 @@ public static class Dev_SetupAulasUTEZ
         public Inst[] instancias;
         /// <summary>Piso y plafon con las piezas del pasillo (ver Dev_LosasPasilloUTEZ).</summary>
         public Dev_LosasPasilloUTEZ.Losa[] losas;
+        /// <summary>Nivel del piso de la sala en Blender (0 = planta baja, 3.5 = planta alta).
+        /// No viene del JSON: lo pone <see cref="SalasPlantaAlta"/>.</summary>
+        [NonSerialized] public float baseZ;
     }
     [Serializable] class Layout { public Sala[] salas; }
+
+    // ------------------------------------------------------------ planta alta
+
+    /// <summary>De piso a piso (layout_aulas.json: edificio.piso_a_piso_m).</summary>
+    const float PisoAPiso = 3.5f;
+
+    /// <summary>
+    /// Planta alta (2026-11-21). Pasillo_P2 es el kit del pasillo repetido 3.50 m arriba, con sus
+    /// cuatro bahías con puerta en el mismo sitio que abajo, pero detrás no había nada. No hay
+    /// fotos de las salas de arriba, así que se repiten las de abajo, sala por sala, encima de la
+    /// suya: misma caja, misma puerta, mismos muebles. No hace falta pasar por Blender: se copian
+    /// del layout y se suben 3.50 (instancias, losas y la base de las gradas).
+    /// Aula_103 no se repite: abajo no tiene puerta y arriba tampoco tendría.
+    /// </summary>
+    static readonly (string origen, string nombre)[] PlantaAlta =
+    {
+        ("Aula_101", "Aula_201"),
+        ("Aula_102", "Aula_202"),
+        ("Lab_Computo", "Lab_Computo_P2"),
+        ("Bano_Mujeres", "Bano_Mujeres_P2"),
+    };
+
+    static List<Sala> SalasPlantaAlta(Layout lay)
+    {
+        var lista = new List<Sala>();
+        foreach (var (origen, nombre) in PlantaAlta)
+        {
+            Sala o = lay.salas.FirstOrDefault(x => x.nombre == origen);
+            if (o == null)
+            {
+                Debug.LogWarning($"[Aulas] Planta alta: no está '{origen}' en el layout; se salta.");
+                continue;
+            }
+
+            // copia profunda: el JSON de ida y vuelta (los arreglos vacíos quedan vacíos, no null,
+            // y todo el código de abajo ya pregunta por Length)
+            Sala c = JsonUtility.FromJson<Sala>(JsonUtility.ToJson(o));
+            c.nombre = nombre;
+            c.escena = nombre;
+            c.baseZ = o.baseZ + PisoAPiso;
+            if (c.instancias != null)
+                foreach (Inst i in c.instancias)
+                    if (i.pos != null && i.pos.Length == 3) i.pos[2] += PisoAPiso;
+            if (c.losas != null)
+                foreach (var l in c.losas)
+                {
+                    l.z += PisoAPiso;
+                    if (l.macizo) l.desde += PisoAPiso;   // la colision de las gradas baja hasta aqui
+                }
+            lista.Add(c);
+        }
+        return lista;
+    }
+
+    /// <summary>Las del layout más las de la planta alta (para las puertas y el cargador).</summary>
+    static List<Sala> Todas(Layout lay) => lay.salas.Concat(SalasPlantaAlta(lay)).ToList();
 
     static Layout Leer()
     {
@@ -389,8 +448,45 @@ public static class Dev_SetupAulasUTEZ
 
         var rutas = new List<string>();
         Scene activaAntes = SceneManager.GetActiveScene();
-
         foreach (var sala in lay.salas)
+            ConstruirSala(sala, prefabs, rutas, false);
+        if (activaAntes.IsValid()) EditorSceneManager.SetActiveScene(activaAntes);
+        AgregarABuild(rutas);
+    }
+
+    /// <summary>
+    /// Planta alta (2026-11-21): construye SOLO las salas de arriba. No toca las de abajo (el 2
+    /// las rehace todas y les quita la capa de terror). Si el proyecto está en terror, cada sala
+    /// nueva sale ya con sus materiales y su capa de terror.
+    /// Después: el 3 (puertas y carga) para que se abran y se carguen al subir.
+    /// </summary>
+    [MenuItem("Tools/TurnoNocturno/Aulas UTEZ/5 - Salas de la planta alta")]
+    public static void ConstruirPlantaAlta()
+    {
+        if (Application.isPlaying) { Debug.LogError("[Aulas] Sal de Play Mode primero."); return; }
+        var lay = Leer();
+        if (lay == null) return;
+        if (!Dev_SetupPasilloUTEZ.DetectarEjes()) return;
+
+        var prefabs = new Dictionary<string, GameObject>();
+        foreach (var p in Piezas.Keys)
+        {
+            var pf = AssetDatabase.LoadAssetAtPath<GameObject>($"{PrefabDir}/{p}.prefab");
+            if (pf != null) prefabs[p] = pf;
+        }
+        if (prefabs.Count == 0) { Debug.LogError("[Aulas] No hay prefabs. Corre el paso 1."); return; }
+
+        var rutas = new List<string>();
+        Scene activaAntes = SceneManager.GetActiveScene();
+        foreach (var sala in SalasPlantaAlta(lay))
+            ConstruirSala(sala, prefabs, rutas, true);
+        if (activaAntes.IsValid()) EditorSceneManager.SetActiveScene(activaAntes);
+        AgregarABuild(rutas);
+        Debug.Log($"[Aulas] Planta alta: {rutas.Count} salas. Falta el 3 (puertas y carga por cercanía).");
+    }
+
+    static void ConstruirSala(Sala sala, Dictionary<string, GameObject> prefabs, List<string> rutas, bool tema)
+    {
         {
             Scene s = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
             EditorSceneManager.SetActiveScene(s);
@@ -491,17 +587,18 @@ public static class Dev_SetupAulasUTEZ
             // (ronda 10) ya no se pone trigger de salida: las puertas son de verdad y
             // la sala se cruza caminando. Ver PuertasYCarga.
 
+            // planta alta: que nazca con el tema que esté puesto (materiales y capa de terror)
+            bool conTema = tema && Dev_TemaTerror.PrepararEscenaNueva(s);
+
             string ruta = $"{SceneDir}/{sala.escena}.unity";
             EditorSceneManager.MarkSceneDirty(s);
             EditorSceneManager.SaveScene(s, ruta);
             rutas.Add(ruta);
-            Debug.Log($"[Aulas] '{sala.nombre}': {n} piezas, {lamparas.Count} luminarias encendidas -> {ruta}");
+            Debug.Log($"[Aulas] '{sala.nombre}': {n} piezas, {lamparas.Count} luminarias encendidas" +
+                      (conTema ? ", con su capa de terror" : "") + $" -> {ruta}");
 
             EditorSceneManager.CloseScene(s, true);
         }
-
-        if (activaAntes.IsValid()) EditorSceneManager.SetActiveScene(activaAntes);
-        AgregarABuild(rutas);
     }
 
     /// <summary>Piso y techo como dos cajas por sala, no una por panel.</summary>
@@ -511,8 +608,8 @@ public static class Dev_SetupAulasUTEZ
         col.transform.SetParent(root, false);
 
         // el interior de la sala, en coordenadas de Blender -> Unity
-        Vector3 a = Dev_SetupPasilloUTEZ.Map(new Vector3(sala.x0, sala.y0, 0f));
-        Vector3 b = Dev_SetupPasilloUTEZ.Map(new Vector3(sala.x1, sala.y1, 3.05f));
+        Vector3 a = Dev_SetupPasilloUTEZ.Map(new Vector3(sala.x0, sala.y0, sala.baseZ));
+        Vector3 b = Dev_SetupPasilloUTEZ.Map(new Vector3(sala.x1, sala.y1, sala.baseZ + 3.05f));
         Vector3 min = Vector3.Min(a, b), max = Vector3.Max(a, b);
         Vector3 centro = (min + max) * 0.5f;
         Vector3 tam = max - min;
@@ -525,8 +622,8 @@ public static class Dev_SetupAulasUTEZ
             g.AddComponent<BoxCollider>().size = new Vector3(tam.x, alto, tam.z);
             Dev_Estaticos.Marcar(g, StaticEditorFlags.BatchingStatic);
         }
-        Caja("Piso",  -0.02f, 0.04f);
-        Caja("Techo",  3.09f, 0.08f);
+        Caja("Piso",  sala.baseZ - 0.02f, 0.04f);
+        Caja("Techo", sala.baseZ + 3.09f, 0.08f);
     }
 
     /// <summary>
@@ -540,20 +637,21 @@ public static class Dev_SetupAulasUTEZ
         if (sala.fondos != null && sala.fondos.Length > 0)
         {
             foreach (var f in sala.fondos)
-                CajaFondo(root, f.eje == "y" || f.eje == "Y", f.v, f.s, f.a, f.b);
+                CajaFondo(root, f.eje == "y" || f.eje == "Y", f.v, f.s, f.a, f.b, sala.baseZ);
             return;
         }
         // el muro exterior es el lado de la sala mas lejano al pasillo
         float xLejos = Mathf.Abs(sala.x0) > Mathf.Abs(sala.x1) ? sala.x0 : sala.x1;
-        CajaFondo(root, false, xLejos, Mathf.Sign(xLejos), sala.y0, sala.y1);
+        CajaFondo(root, false, xLejos, Mathf.Sign(xLejos), sala.y0, sala.y1, sala.baseZ);
     }
 
-    static void CajaFondo(Transform root, bool ejeY, float v, float s, float a, float b)
+    static void CajaFondo(Transform root, bool ejeY, float v, float s, float a, float b, float baseZ)
     {
         float largo = Mathf.Abs(b - a) + 6.0f;
+        // 8 m de alto centrado 1.5 sobre el piso de la sala (en la planta alta, sube con ella)
         Vector3 centro = Dev_SetupPasilloUTEZ.Map(ejeY
-            ? new Vector3((a + b) * 0.5f, v + s * 2.0f, 1.5f)
-            : new Vector3(v + s * 2.0f, (a + b) * 0.5f, 1.5f));
+            ? new Vector3((a + b) * 0.5f, v + s * 2.0f, baseZ + 1.5f)
+            : new Vector3(v + s * 2.0f, (a + b) * 0.5f, baseZ + 1.5f));
 
         var g = GameObject.CreatePrimitive(PrimitiveType.Cube);
         g.name = "Fondo_Exterior";
@@ -646,6 +744,11 @@ public static class Dev_SetupAulasUTEZ
             case "Aula_102": return "Aula 102";
             case "Aula_103": return "Aula 103";
             case "Vestibulo": return "Vestíbulo";
+            // planta alta (2026-11-21)
+            case "Aula_201": return "Aula 201";
+            case "Aula_202": return "Aula 202";
+            case "Lab_Computo_P2": return "Laboratorio de cómputo 2";
+            case "Bano_Mujeres_P2": return "Baño de mujeres";
             default: return nombre.Replace('_', ' ');
         }
     }
@@ -686,12 +789,13 @@ public static class Dev_SetupAulasUTEZ
 
         var lista = new List<CargadorSalas.Sala>();
         int puertas = 0;
-        foreach (var sala in lay.salas)
+        // las de abajo y las de la planta alta (que no vienen del JSON: ver SalasPlantaAlta)
+        foreach (var sala in Todas(lay))
         {
             if (sala.sin_puerta) continue;
 
-            Vector3 a = Dev_SetupPasilloUTEZ.Map(new Vector3(sala.x0, sala.y0, 0f));
-            Vector3 b = Dev_SetupPasilloUTEZ.Map(new Vector3(sala.x1, sala.y1, 3.10f));
+            Vector3 a = Dev_SetupPasilloUTEZ.Map(new Vector3(sala.x0, sala.y0, sala.baseZ));
+            Vector3 b = Dev_SetupPasilloUTEZ.Map(new Vector3(sala.x1, sala.y1, sala.baseZ + 3.10f));
             var caja = new Bounds();
             caja.SetMinMax(Vector3.Min(a, b), Vector3.Max(a, b));
 
@@ -705,17 +809,27 @@ public static class Dev_SetupAulasUTEZ
                                       pe.nombre, pe.puerta_x, pe.puerta_y, pe.puerta_eje, pe.hoja);
         }
 
-        // La planta alta no es una sala del layout: se registra a mano. Se sube por la
-        // escalera del vestíbulo, así que se carga al llegar al descanso y se descarga
-        // al alejarse. La caja es pequeña a propósito: si fuera todo el piso de arriba,
-        // estaría a 3.5 m del pasillo de abajo y no se descargaría nunca.
+        // El pasillo de la planta alta no es una sala del layout: se registra a mano. Se sube por
+        // la escalera del vestíbulo, así que se carga al llegar al descanso (8 m del punto alto
+        // de la escalera).
+        // Corregido 2026-11-21: la caja era de 2 x 2 x 2 m en lo alto de la escalera, "para que
+        // se descargara". Pero lo que impide descargar es la CAJA, no la distancia, y a mitad del
+        // pasillo de arriba ya estabas a más de 20 m de la escalera y fuera de esa cajita: la
+        // planta se descargaba bajo los pies. Ahora la caja es todo el piso de arriba (con las
+        // salas), entre 3.3 y 6.8 m de alto: con los pies en la planta baja nunca estás dentro, así
+        // que se sigue descargando al bajar y alejarse.
         Vector3 altoEscalera = Dev_SetupPasilloUTEZ.Map(new Vector3(6.0f, -20.5f, 3.6f));
+        var pisoAlto = new Bounds();
+        pisoAlto.SetMinMax(Vector3.Min(Dev_SetupPasilloUTEZ.Map(new Vector3(-10.2f, -18.0f, 3.3f)),
+                                       Dev_SetupPasilloUTEZ.Map(new Vector3(10.2f, 18.0f, 6.8f))),
+                           Vector3.Max(Dev_SetupPasilloUTEZ.Map(new Vector3(-10.2f, -18.0f, 3.3f)),
+                                       Dev_SetupPasilloUTEZ.Map(new Vector3(10.2f, 18.0f, 6.8f))));
         lista.Add(new CargadorSalas.Sala
         {
             escena = "Pasillo_P2",
             puerta = altoEscalera,
-            centro = altoEscalera,
-            tam = new Vector3(2f, 2f, 2f),
+            centro = pisoAlto.center,
+            tam = pisoAlto.size,
             radioCarga = 8f,
             radioDescarga = 20f,
         });
@@ -745,13 +859,19 @@ public static class Dev_SetupAulasUTEZ
     {
         bool ey = EjeY(eje) || (string.IsNullOrEmpty(eje) && Mathf.Approximately(px, 0f));
         Vector3 centro = Dev_SetupPasilloUTEZ.Map(new Vector3(px, py, 0f));
-        centro.y = 0.04f;                                   // sobre la loseta del pasillo
+        centro.y = sala.baseZ + 0.04f;                      // sobre la loseta del pasillo (de su piso)
         // el muro corre a lo largo de X si la puerta mira en Y, y al revés
         Vector3 ejeMuro = ey ? Vector3.right : Vector3.forward;
         Vector3 haciaSala = caja.center - centro;
         haciaSala.y = 0f;
         haciaSala.Normalize();
 
+        // La distancia a la puerta solo cuenta desde su piso (2026-11-21): la puerta de arriba
+        // está 3.50 m sobre la de abajo y, si no, se cargaban las dos. Las de arriba cuentan
+        // pasado el descanso de la escalera (pies a 2 m); las de abajo hasta casi arriba (3.3).
+        // El vestíbulo (doble altura, piso_por_pieza) se ve desde los dos pisos: sin límite.
+        bool arriba = sala.baseZ > 0.1f;
+        bool dosPisos = sala.piso_por_pieza;
         lista.Add(new CargadorSalas.Sala
         {
             escena = sala.escena,
@@ -762,6 +882,8 @@ public static class Dev_SetupAulasUTEZ
             radioCarga = conHoja ? 7f : 15f,
             radioDescarga = conHoja ? 16f : 26f,
             barrera = barrera,
+            alturaMin = arriba ? sala.baseZ - 1.5f : -1000f,
+            alturaMax = arriba || dosPisos ? 1000f : sala.baseZ + 3.3f,
         });
 
         if (!conHoja) return 0;

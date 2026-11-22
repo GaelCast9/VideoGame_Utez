@@ -1504,6 +1504,64 @@ mipmaps, 3 gestor de sombras en Level_01, 4 hornear occlusion culling, 5 informe
 > `ronda10-puerta-abierta.png`, `ronda10-cruce.png`.
 
 
+### Planta alta con salas (2026-11-21)
+
+`Pasillo_P2` ya tenía sus cuatro bahías con puerta, en el mismo sitio que abajo, pero detrás no
+había nada. No hay fotos de las salas de arriba (solo de la escalera), así que, por indicación
+del usuario, **se repiten las de abajo**, cada una encima de la suya:
+
+| Abajo | Arriba | Puerta (Unity) |
+| --- | --- | --- |
+| Aula_101 | **Aula_201** | (−1.77, 3.54, −2.50) |
+| Aula_102 | **Aula_202** | (1.77, 3.54, −2.50) |
+| Lab_Computo | **Lab_Computo_P2** ("Laboratorio de cómputo 2") | (1.77, 3.54, 16.50) |
+| Bano_Mujeres | **Bano_Mujeres_P2** | (−1.77, 3.54, 16.50) |
+
+Aula_103 no se repite: abajo no tiene puerta y arriba tampoco tendría.
+
+**Cómo se hace, sin pasar por Blender:** `Dev_SetupAulasUTEZ.SalasPlantaAlta` copia la sala del
+`layout_aulas.json` y le suma 3.50 a las instancias, a las losas y a la base de las gradas
+(`desde`). Cada sala lleva un `baseZ` (0 o 3.5) que ahora usan la puerta, la caja del cargador, el
+fondo exterior y las colisiones. Antes esos sitios tenían fija la altura de la planta baja.
+
+```
+Tools → TurnoNocturno → Aulas UTEZ → 5 - Salas de la planta alta   (solo las de arriba; no toca las de abajo)
+Tools → TurnoNocturno → Aulas UTEZ → 3 - Puertas y carga por cercania (Level_01)
+```
+
+Si el proyecto está en terror, el 5 deja cada sala con sus materiales y su capa de terror
+**prendida** (`Dev_TemaTerror.PrepararEscenaNueva`). Las escenas nuevas también están en las
+listas de `Dev_TemaTerror` y `Dev_Optimizacion`.
+
+**Tres cosas que se corrigieron por el camino:**
+
+1. **La planta alta se descargaba bajo los pies.** Estaba registrada en el cargador con una caja de
+   2 × 2 × 2 m en lo alto de la escalera, con radio de descarga 20. A mitad del pasillo de arriba
+   ya estabas a más de 20 m y fuera de la cajita, así que la escena se descargaba. Ahora la caja
+   es todo el piso de arriba (y de 3.35 a 6.85 de alto), y con los pies en la planta baja nunca
+   se está dentro.
+2. **Las dos plantas se cargaban a la vez.** La puerta de arriba está 3.50 m sobre la de abajo y
+   la distancia era en 3D. Cada sala del cargador trae ahora `alturaMin` / `alturaMax`: las de
+   arriba cuentan con los pies a 2 m o más, y las de abajo hasta 3.3. El vestíbulo, de doble
+   altura, no tiene límite.
+3. **Las losas reescribían materiales de la versión normal** con el shader de terror
+   (`SinMapasHorneados` copiaba la loseta del pasillo, que en terror ya es de terror). Ahora copia
+   siempre de la versión normal.
+
+> Probado en Play: se sube por el descanso, se recorre el pasillo de arriba de punta a punta sin
+> que se descargue, cada puerta de arriba abre y se cruza caminando (el CharacterController
+> empujado a través del hueco, igual que las de abajo), hay piso en las cuatro salas (3.54) y al
+> bajar se descarga todo lo de arriba. Las salas de arriba se ven como las de abajo con terror:
+> el Aula 201 tiene 8 lámparas vivas, las mismas que el Aula 101.
+
+**Pendiente de decidir:**
+- Arriba no hay nada de juego: ni casilleros, ni objetos, ni objetivo. Todo eso vive en Level_01,
+  en la planta baja.
+- El monstruo no sube: su NavMesh solo cubre el pasillo de abajo.
+- El final del pasillo de arriba repite la puerta de cristal del EXIT, con la luna detrás. En una
+  planta alta eso es una caída de 3.5 m.
+- Falta hornear occlusion culling (`Rendimiento → 4`): Pasillo_P2 y las salas nuevas no tienen.
+
 ---
 
 ## Fase 7.7 — El exterior se conecta

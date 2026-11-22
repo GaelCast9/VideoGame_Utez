@@ -267,6 +267,7 @@ Fase 5. No hace falta inventar tres edificios.
 | 7.6b | **Versión de terror** del edificio (la normal se conserva; se cambia con `Tools → TurnoNocturno → Tema`) | ✅ 2026-09-19 — `02-tecnico/22-tema-terror.md` |
 | 7.6c | **Baños de alumnos y ala de Soporte y Sistemas** (centro de cómputo, oficina de soporte, bodega y baños de docentes) | ✅ 2026-09-23 — `02-tecnico/20-fase7-interior-docencia4.md` (ronda 9) |
 | 7.6d | **Puertas de verdad, paso libre y optimización** (streaming de salas, sombras, mipmaps) | ✅ 2026-09-23 — ronda 10 |
+| 7.6e | **Planta alta con salas**: Aula 201, Aula 202, Laboratorio 2 y baño, repetidas de las de abajo | ✅ 2026-11-21 — `20-fase7-interior-docencia4.md` ("Planta alta con salas"). Falta el juego de arriba |
 | 7.7 | Exterior conectado + Level_03 (salida al portón) | ← **SIGUIENTE** |
 | 7.8 | Detalle de entorno + Docencia 3 con su desnivel | **Pospuesto a propósito** |
 | 7.9 | Resto del campus (extra, no rúbrica) | Pendiente |

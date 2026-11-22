@@ -416,6 +416,15 @@ niveles partan de lo nuevo. Guía: `Documentacion juego/02-tecnico/23-opciones-g
 El experimento PSX (ronda 11) sigue aparte en `git stash` ("experimento-psx-baja-calidad"), no
 está aplicado.
 
+**Planta alta con salas (2026-11-21).** Detrás de las 4 bahías de `Pasillo_P2` están ahora
+`Aula_201`, `Aula_202`, `Lab_Computo_P2` y `Bano_Mujeres_P2`: las de abajo, una encima de la suya,
+3.50 m más arriba. Se construyen con `Aulas UTEZ → 5` (solo las de arriba) y después
+`Aulas UTEZ → 3`. Las copias no pasan por Blender: salen de `layout_aulas.json` con la altura
+sumada (`SalasPlantaAlta`, `baseZ`). El cargador ahora cuenta la distancia a cada puerta solo
+desde su piso (`alturaMin` / `alturaMax`). La planta alta ya no se descarga a mitad del pasillo,
+porque su caja cubre todo el piso. Arriba todavía no hay juego (casilleros, objetos, monstruo).
+Detalle: `20-fase7-interior-docencia4.md` → "Planta alta con salas".
+
 ## Convenciones del proyecto que se siguieron
 
 - Arte en `Assets/_Project/Art/{Models,Textures,Materials,Prefabs}`

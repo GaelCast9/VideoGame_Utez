@@ -55,6 +55,11 @@ public static class Dev_Optimizacion
         "Assets/_Project/Scenes/Ala_Soporte.unity",
         "Assets/_Project/Scenes/Vestibulo.unity",
         "Assets/_Project/Scenes/Pasillo_P2.unity",
+        // planta alta (2026-11-21)
+        "Assets/_Project/Scenes/Aula_201.unity",
+        "Assets/_Project/Scenes/Aula_202.unity",
+        "Assets/_Project/Scenes/Lab_Computo_P2.unity",
+        "Assets/_Project/Scenes/Bano_Mujeres_P2.unity",
     };
 
     // ------------------------------------------------------------------ 1. render

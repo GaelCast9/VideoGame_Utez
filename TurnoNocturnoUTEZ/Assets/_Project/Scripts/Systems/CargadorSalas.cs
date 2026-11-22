@@ -35,6 +35,14 @@ public class CargadorSalas : MonoBehaviour
         [Tooltip("Collider que tapa el paso mientras la sala no está cargada (opcional).")]
         public GameObject barrera;
 
+        // Planta alta (2026-11-21): las puertas de arriba están justo 3.50 m sobre las de abajo,
+        // así que por distancia se cargaban las dos salas a la vez. La distancia a la puerta solo
+        // cuenta si los pies del jugador están en este rango de altura; la caja sigue mandando.
+        [Tooltip("Desde qué altura de los pies del jugador cuenta la distancia a la puerta (planta alta: 2).")]
+        public float alturaMin = -1000f;
+        [Tooltip("Hasta qué altura de los pies cuenta (salas de la planta baja: 3.3).")]
+        public float alturaMax = 1000f;
+
         [System.NonSerialized] public bool pedida;
     }
 
@@ -129,7 +137,8 @@ public class CargadorSalas : MonoBehaviour
             // La distancia se mide a la PUERTA, no a la sala: el pasillo va pegado a las
             // aulas, así que medir a la caja las cargaba todas a la vez (8 escenas en el
             // pasillo vacío). La caja solo sirve para no descargarte la sala donde estás.
-            float d = Vector3.Distance(p, s.puerta);
+            bool enSuPiso = p.y >= s.alturaMin && p.y <= s.alturaMax;
+            float d = enSuPiso ? Vector3.Distance(p, s.puerta) : float.PositiveInfinity;
             bool dentro = caja.Contains(p);
 
             if (d < s.radioCarga || dentro)

@@ -418,6 +418,10 @@ public static class Dev_LosasPasilloUTEZ
     /// </summary>
     static Material SinMapasHorneados(Material src, string nombre)
     {
+        // (2026-11-21) Con el proyecto en terror, la pieza del pasillo ya trae el material de
+        // terror y se copiaba ese shader a este material, que es el de la versión NORMAL. Se copia
+        // siempre de la normal; la escena pasa a la de terror con el tema (CambiarRenderers).
+        src = Dev_TemaTerror.VersionNormal(src);
         string ruta = $"{MatsAulas}/{nombre}.mat";
         var m = AssetDatabase.LoadAssetAtPath<Material>(ruta);
         if (m == null)

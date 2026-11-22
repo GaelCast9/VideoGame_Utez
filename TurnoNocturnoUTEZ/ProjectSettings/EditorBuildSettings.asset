@@ -44,5 +44,17 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/Ala_Soporte.unity
     guid: 6b6476c148134b443a7921e21736a675
+  - enabled: 1
+    path: Assets/_Project/Scenes/Aula_201.unity
+    guid: 426acc468563491479b59a6311bf5f0a
+  - enabled: 1
+    path: Assets/_Project/Scenes/Aula_202.unity
+    guid: 814757acde34cc8489ddd06de60cd20c
+  - enabled: 1
+    path: Assets/_Project/Scenes/Lab_Computo_P2.unity
+    guid: c59e0979c4b2a464b9340e9b8ec1b758
+  - enabled: 1
+    path: Assets/_Project/Scenes/Bano_Mujeres_P2.unity
+    guid: 7ed9668195124b5468185ce6cde916d5
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

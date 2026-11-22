@@ -55,7 +55,41 @@ public static class Dev_TemaTerror
         // ronda 9 (2026-09-23): baños de alumnos y ala de Soporte y Sistemas
         "Assets/_Project/Scenes/Bano_Mujeres.unity",
         "Assets/_Project/Scenes/Ala_Soporte.unity",
+        // planta alta (2026-11-21): las salas de abajo repetidas 3.50 m más arriba
+        "Assets/_Project/Scenes/Aula_201.unity",
+        "Assets/_Project/Scenes/Aula_202.unity",
+        "Assets/_Project/Scenes/Lab_Computo_P2.unity",
+        "Assets/_Project/Scenes/Bano_Mujeres_P2.unity",
     };
+
+    /// <summary>
+    /// Planta alta (2026-11-21): deja una escena RECIÉN construida como las demás según el tema
+    /// que esté puesto. En terror le cambia las piezas sueltas (las losas juntadas) a los
+    /// materiales de terror y le arma su capa. En normal no hace nada: ya nace normal.
+    /// No guarda la escena; eso lo hace quien la construyó.
+    /// </summary>
+    /// <summary>La versión normal de un material (él mismo si no es de terror). Para las
+    /// herramientas que copian materiales del kit con el proyecto en terror (2026-11-21).</summary>
+    public static Material VersionNormal(Material m)
+    {
+        TemaTerror tema = Tema();
+        Material normal = tema != null ? tema.ANormal(m) : null;
+        return normal != null ? normal : m;
+    }
+
+    public static bool PrepararEscenaNueva(Scene escena)
+    {
+        TemaTerror tema = Tema();
+        if (tema == null || !tema.terrorActivo)
+            return false;
+        CambiarRenderers(escena, tema, true);
+        CapaTerror capa = BuscarCapa(escena) ?? ArmarCapa(escena, Perfil());
+        // ArmarCapa la deja apagada (como en el 2 - Poner TERROR, hay que prenderla): apagada,
+        // la sala se queda con sus 25 luces normales y se ve como la versión normal
+        if (!capa.gameObject.activeSelf)
+            capa.gameObject.SetActive(true);
+        return true;
+    }
 
     // luz de las lámparas que quedan (tubo fluorescente viejo, amarillento)
     static readonly Color LuzVieja = new(1.0f, 0.88f, 0.70f);
