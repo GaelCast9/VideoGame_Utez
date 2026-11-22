@@ -52,6 +52,9 @@ public class DistractorThrower : MonoBehaviour
     {
         if (Cursor.lockState != CursorLockMode.Locked)
             return;
+        GameManager gm = GameManager.Instance;
+        if (gm != null && (gm.IsPaused || gm.BlockGameplayInput))
+            return;
 
         Mouse mouse = Mouse.current;
         if (!(mouse != null && mouse.rightButton.wasPressedThisFrame) && !Mando.Lanzar)

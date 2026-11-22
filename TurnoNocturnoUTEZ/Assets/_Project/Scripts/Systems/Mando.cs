@@ -11,6 +11,7 @@ using UnityEngine.InputSystem;
 ///   A                interactuar        Y               linterna
 ///   RT               lanzar             LB / RB         objeto anterior / siguiente
 ///   Select (View)    inventario         Start (Menu)    pausa
+///   Cruceta arriba   mapa (2026-11-22)
 /// En la pausa, A o B continúan; en las pantallas finales A reintenta o sigue y B va al menú.
 /// Los menús con botones (principal, opciones) siguen siendo con mouse: el IMGUI no navega con
 /// control. En el menú principal, A empieza (continúa si hay partida guardada).
@@ -36,6 +37,7 @@ public static class Mando
     public static bool Anterior => G != null && G.leftShoulder.wasPressedThisFrame;
     public static bool Inventario => G != null && G.selectButton.wasPressedThisFrame;
     public static bool Pausa => G != null && G.startButton.wasPressedThisFrame;
+    public static bool Mapa => G != null && G.dpad.up.wasPressedThisFrame;
 
     /// <summary>A en menús y pantallas finales.</summary>
     public static bool Aceptar => G != null && G.buttonSouth.wasPressedThisFrame && Libre;

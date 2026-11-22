@@ -1,0 +1,301 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+
+/// <summary>
+/// La introducción de cada nivel (2026-11-22, pedido del usuario: "que haya instrucciones de lo
+/// que debe hacer el personaje y darle el contexto al usuario; nunca dejarlo solo").
+///
+/// Unas páginas sobre negro, con el juego congelado:
+///   · Nivel 1 (al empezar una partida nueva): quién es Elías y qué pasó, que no está solo, cuál es
+///     el objetivo y los controles (<see cref="ComoJugar"/>);
+///   · Niveles 2 y 3 (al llegar desde el anterior): qué cambió y qué hay que hacer ahora.
+/// Al continuar una partida guardada o al reiniciar el nivel no sale: el objetivo sigue en
+/// pantalla (<see cref="GuiaNivel"/>) y "Cómo jugar" está en la pausa.
+///
+/// La pide <see cref="GameManager.NewGame"/> o <see cref="LevelCompleteTrigger"/> antes de cargar
+/// la escena (<see cref="Pedir"/>), y la abre el objeto que agrega <see cref="LevelBootstrap"/>.
+/// E, Espacio, Enter, clic o A pasan de página; Esc o B la saltan.
+/// </summary>
+public class Prologo : MonoBehaviour
+{
+    class Pagina
+    {
+        public string encabezado;
+        public string titulo;
+        public string cuerpo;
+        public string nota;
+        public bool controles;
+    }
+
+    static string s_pendiente;
+
+    /// <summary>Hay una introducción en pantalla (el resto del juego espera).</summary>
+    public static bool Abierto { get; private set; }
+
+    /// <summary>Que la próxima vez que cargue esta escena salga su introducción.</summary>
+    public static void Pedir(string escena) => s_pendiente = escena;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void Reiniciar()
+    {
+        s_pendiente = null;
+        Abierto = false;
+    }
+
+    List<Pagina> _paginas;
+    int _i;
+    float _desde;
+    float _inicio;
+    bool _cerrando;
+
+    void Awake()
+    {
+        string escena = SceneManager.GetActiveScene().name;
+        if (s_pendiente != escena)
+        {
+            enabled = false;
+            return;
+        }
+        s_pendiente = null;
+        _paginas = Paginas(escena);
+        if (_paginas.Count == 0)
+        {
+            enabled = false;
+            return;
+        }
+
+        Abierto = true;
+        _inicio = _desde = Time.unscaledTime;
+        Congelar();
+        Debug.Log($"[Prologo] {escena}: {_paginas.Count} páginas.");
+    }
+
+    void OnDestroy()
+    {
+        if (Abierto && enabled) Abierto = false;
+    }
+
+    static void Congelar()
+    {
+        Time.timeScale = 0f;
+        GameManager.Ensure().SetBlockGameplayInput(true);
+    }
+
+    void Update()
+    {
+        if (!Abierto)
+            return;
+
+        // se cierra un cuadro después de la tecla: así esa misma E no recoge nada ni ese Esc
+        // abre la pausa
+        if (_cerrando)
+        {
+            Cerrar();
+            return;
+        }
+
+        // cargar una sala (escena aditiva) devuelve el tiempo a 1 (GameManager.OnSceneLoaded)
+        Congelar();
+
+        if (Time.unscaledTime - _desde < 0.35f)
+            return;
+
+        Keyboard kb = Keyboard.current;
+        Mouse mouse = Mouse.current;
+        bool saltar = (kb != null && kb.escapeKey.wasPressedThisFrame) || Mando.Volver || Mando.Pausa;
+        bool seguir = (kb != null && (kb.eKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame
+                                      || kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame))
+                      || (mouse != null && mouse.leftButton.wasPressedThisFrame)
+                      || Mando.Aceptar;
+
+        if (saltar)
+        {
+            Mando.Consumir();
+            SonidosJuego.Clic();
+            _cerrando = true;
+        }
+        else if (seguir)
+        {
+            Mando.Consumir();
+            SonidosJuego.Clic();
+            _i++;
+            _desde = Time.unscaledTime;
+            if (_i >= _paginas.Count)
+                _cerrando = true;
+        }
+    }
+
+    void Cerrar()
+    {
+        Abierto = false;
+        _cerrando = false;
+        Time.timeScale = 1f;
+        GameManager gm = GameManager.Instance;
+        if (gm != null) gm.SetBlockGameplayInput(false);
+        Mando.Consumir();
+        enabled = false;
+        Debug.Log("[Prologo] Cerrado: empieza el nivel.");
+    }
+
+    // ------------------------------------------------------------------ texto de cada nivel
+
+    static List<Pagina> Paginas(string escena)
+    {
+        var p = new List<Pagina>();
+        switch (escena)
+        {
+            case "Level_01":
+                p.Add(new Pagina
+                {
+                    encabezado = "VIERNES  ·  FIN DE CUATRIMESTRE  ·  23:47",
+                    titulo = "Docencia 4",
+                    cuerpo = "Elías se quedó dormido estudiando en Docencia 4. Cuando despierta, el edificio está a oscuras, no queda nadie y las salidas están cerradas con llave.",
+                });
+                p.Add(new Pagina
+                {
+                    encabezado = "NO ESTÁS SOLO",
+                    titulo = "Algo ronda los pasillos",
+                    cuerpo = "Te oye caminar, correr y abrir puertas, y te ve si estás frente a él. No puedes pelear: escóndete en un casillero, lánzale algo lejos para distraerlo y muévete agachado.",
+                    nota = "Si te atrapa, vuelves al principio del nivel.",
+                });
+                p.Add(new Pagina
+                {
+                    encabezado = "TU OBJETIVO",
+                    titulo = "Encuentra la llave",
+                    cuerpo = "La llave está en el laboratorio de la planta alta: con ella se abre la puerta lateral del pasillo (EXIT). Sube por la escalera, tómala y sal por ahí.",
+                    nota = "Tu objetivo queda siempre arriba a la izquierda. Si te pierdes, M abre el plano del edificio. Los objetos que brillan se pueden recoger.",
+                });
+                p.Add(new Pagina { encabezado = "ANTES DE EMPEZAR", titulo = "Cómo jugar", controles = true });
+                break;
+
+            case "Level_02":
+                p.Add(new Pagina
+                {
+                    encabezado = "NIVEL 2",
+                    titulo = "Apagón",
+                    cuerpo = "Saliste del aula, pero se fue la luz en todo el edificio. Solo quedan las luces rojas de emergencia. El portón del campus no abre sin corriente: necesitas un fusible.",
+                });
+                p.Add(new Pagina
+                {
+                    encabezado = "TU OBJETIVO",
+                    titulo = "Busca el fusible",
+                    cuerpo = "Hay uno en la bodega del ala de Soporte. Tómalo y sal por el acceso principal del vestíbulo.",
+                    nota = "La entidad está más alerta: ya corre más rápido de lo que caminas. Cuida la batería; sin linterna casi no se ve nada.",
+                });
+                break;
+
+            case "Level_03":
+                p.Add(new Pagina
+                {
+                    encabezado = "NIVEL 3",
+                    titulo = "El estacionamiento",
+                    cuerpo = "Por fin afuera. Pero el portón del campus sigue sin corriente, y la entidad salió detrás de ti.",
+                });
+                p.Add(new Pagina
+                {
+                    encabezado = "TU OBJETIVO",
+                    titulo = "Abre el portón",
+                    cuerpo = "Mete el fusible en el gabinete eléctrico de la esquina noreste del estacionamiento. El portón tarda en abrir y su motor hace ruido: la entidad lo va a oír.",
+                    nota = "Escóndete en un contenedor de basura o entre los coches mientras abre, y crúzalo en cuanto puedas.",
+                });
+                break;
+        }
+        return p;
+    }
+
+    // ------------------------------------------------------------------ dibujo
+
+    void OnGUI()
+    {
+        if (!Abierto || _paginas == null)
+            return;
+
+        GUI.depth = -50;      // encima del HUD
+        TemaUI.Usar();
+        float alfaVelo = Mathf.Lerp(1f, 0.94f, Mathf.Clamp01((Time.unscaledTime - _inicio) / 2f));
+        TemaUI.Velo(new Color(0.004f, 0.004f, 0.007f, alfaVelo));
+
+        float ancho = TemaUI.Escalar(out float alto);
+        Pagina p = _paginas[Mathf.Min(_i, _paginas.Count - 1)];
+        float a = Mathf.Clamp01((Time.unscaledTime - _desde) / 0.45f);
+        Color antes = GUI.color;
+        GUI.color = new Color(1f, 1f, 1f, a);
+
+        if (p.controles)
+            PaginaControles(p, ancho);
+        else
+            PaginaTexto(p, ancho, alto);
+
+        GUI.color = antes;
+        Pie(ancho, alto);
+        TemaUI.SinEscala();
+    }
+
+    static void PaginaTexto(Pagina p, float ancho, float alto)
+    {
+        float w = Mathf.Min(1080f, ancho - 120f);
+        float x = (ancho - w) * 0.5f;
+        float y = alto * 0.25f;
+
+        var encabezado = new GUIStyle(TemaUI.Encabezado) { fontSize = 18, alignment = TextAnchor.MiddleCenter };
+        TemaUI.ConSombra(new Rect(x, y, w, 28f), p.encabezado, encabezado);
+        var titulo = new GUIStyle(TemaUI.Titulo) { fontSize = 76, alignment = TextAnchor.MiddleCenter };
+        TemaUI.ConSombra(new Rect(x, y + 32f, w, 100f), p.titulo, titulo);
+        TemaUI.Raya(ancho * 0.5f - 200f, y + 138f, 400f);
+
+        float cy = y + 172f;
+        if (!string.IsNullOrEmpty(p.cuerpo))
+        {
+            var cuerpo = new GUIStyle(TemaUI.Subtitulo) { fontSize = 28, wordWrap = true, alignment = TextAnchor.UpperCenter };
+            float h = cuerpo.CalcHeight(new GUIContent(p.cuerpo), w);
+            TemaUI.ConSombra(new Rect(x, cy, w, h), p.cuerpo, cuerpo);
+            cy += h + 30f;
+        }
+        if (!string.IsNullOrEmpty(p.nota))
+        {
+            var nota = new GUIStyle(TemaUI.Nota) { fontSize = 20, wordWrap = true, alignment = TextAnchor.UpperCenter };
+            float h = nota.CalcHeight(new GUIContent(p.nota), w * 0.86f);
+            TemaUI.ConSombra(new Rect(x + w * 0.07f, cy, w * 0.86f, h), p.nota, nota);
+        }
+    }
+
+    static void PaginaControles(Pagina p, float ancho)
+    {
+        float w = Mathf.Min(1240f, ancho - 80f);
+        float x = (ancho - w) * 0.5f;
+        const float y = 70f;
+        TemaUI.ConSombra(new Rect(x, y, w, 26f), p.encabezado, TemaUI.Encabezado);
+        var titulo = new GUIStyle(TemaUI.Titulo) { fontSize = 54 };
+        TemaUI.ConSombra(new Rect(x - 3f, y + 26f, w, 70f), p.titulo, titulo);
+        TemaUI.Raya(x, y + 98f, 420f);
+        string objetivo = GuiaNivel.Instancia != null ? GuiaNivel.Instancia.Objetivo : null;
+        ComoJugar.Contenido(x, y + 124f, w, objetivo);
+    }
+
+    void Pie(float ancho, float alto)
+    {
+        // una marca por página
+        int n = _paginas.Count;
+        float paso = 22f, x0 = ancho * 0.5f - (n - 1) * paso * 0.5f;
+        for (int i = 0; i < n; i++)
+        {
+            Color c = i == _i ? TemaUI.Fluorescente : TemaUI.HuesoTenue;
+            Color antes = GUI.color;
+            GUI.color = new Color(c.r, c.g, c.b, i == _i ? 1f : 0.5f);
+            float s = i == _i ? 9f : 7f;
+            GUI.DrawTexture(new Rect(x0 + i * paso - s * 0.5f, alto - 104f - s * 0.5f, s, s), Texture2D.whiteTexture);
+            GUI.color = antes;
+        }
+
+        bool ultima = _i >= n - 1;
+        string seguir = ultima ? "empezar" : "seguir";
+        string texto = Mando.Conectado
+            ? $"A: {seguir}   ·   B: saltar la introducción"
+            : $"E / Espacio / clic: {seguir}   ·   Esc: saltar la introducción";
+        var nota = new GUIStyle(TemaUI.Nota) { alignment = TextAnchor.MiddleCenter, fontSize = 18 };
+        float parpadeo = ultima ? 0.65f + 0.35f * Mathf.Sin(Time.unscaledTime * 3f) : 1f;
+        TemaUI.ConSombra(new Rect(0f, alto - 84f, ancho, 26f), texto, nota, parpadeo);
+    }
+}

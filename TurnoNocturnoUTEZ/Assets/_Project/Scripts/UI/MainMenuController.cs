@@ -14,7 +14,8 @@ public class MainMenuController : MonoBehaviour
     {
         Root,
         Options,
-        Graficos
+        Graficos,
+        ComoJugar
     }
 
     // (2026-11-22) campo nuevo: el viejo "gameTitle" guardado en la escena decía "TURNO NOCTURNO: UTEZ"
@@ -45,6 +46,12 @@ public class MainMenuController : MonoBehaviour
     // continúa si hay partida guardada, si no una nueva
     void Update()
     {
+        if (_panel == Panel.ComoJugar && (Mando.Volver || Mando.Aceptar || (UnityEngine.InputSystem.Keyboard.current != null && (UnityEngine.InputSystem.Keyboard.current.digit1Key.wasPressedThisFrame || UnityEngine.InputSystem.Keyboard.current.escapeKey.wasPressedThisFrame))))
+        {
+            Mando.Consumir();
+            _panel = Panel.Root;
+            return;
+        }
         if (_panel != Panel.Root || Time.unscaledTime - _inicio < 1f || !Mando.Aceptar) return;
         SonidosJuego.Clic();
         if (SaveSystem.HasCheckpoint()) GameManager.Ensure().ContinueFromCheckpoint();
@@ -61,6 +68,13 @@ public class MainMenuController : MonoBehaviour
             TemaUI.SombraLateral(Screen.width, Screen.height, 0.75f);
             if (PanelGraficos.Dibujar())
                 _panel = Panel.Options;
+            return;
+        }
+
+        if (_panel == Panel.ComoJugar)
+        {
+            if (ComoJugar.Panel(null))
+                _panel = Panel.Root;
             return;
         }
 
@@ -124,9 +138,11 @@ public class MainMenuController : MonoBehaviour
             GameManager.Ensure().ContinueFromCheckpoint();
         GUI.enabled = true;
 
-        if (SonidosJuego.Boton(new Rect(x, y + paso * 2f, w, h), "Opciones", grande))
+        if (SonidosJuego.Boton(new Rect(x, y + paso * 2f, w, h), "Cómo jugar", grande))
+            _panel = Panel.ComoJugar;
+        if (SonidosJuego.Boton(new Rect(x, y + paso * 3f, w, h), "Opciones", grande))
             _panel = Panel.Options;
-        if (SonidosJuego.Boton(new Rect(x, y + paso * 3f, w, h), "Salir", grande))
+        if (SonidosJuego.Boton(new Rect(x, y + paso * 4f, w, h), "Salir", grande))
             GameManager.Ensure().QuitGame();
     }
 

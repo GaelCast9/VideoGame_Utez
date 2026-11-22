@@ -140,7 +140,7 @@ public class FlashlightController : MonoBehaviour
         Keyboard keyboard = Keyboard.current;
         if (!(keyboard != null && keyboard.fKey.wasPressedThisFrame) && !Mando.Linterna)
             return;
-        if (InventarioUI.IsOpen || (GameManager.Instance != null && GameManager.Instance.IsPaused))
+        if (InventarioUI.IsOpen || (GameManager.Instance != null && (GameManager.Instance.IsPaused || GameManager.Instance.BlockGameplayInput)))
             return;
 
         // con barra rapida, F saca la linterna si no estaba en la mano y la prende de una vez

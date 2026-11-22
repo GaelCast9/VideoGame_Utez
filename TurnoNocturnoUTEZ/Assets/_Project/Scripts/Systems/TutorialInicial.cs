@@ -91,7 +91,7 @@ public class TutorialInicial : MonoBehaviour
         // lo que se dice: de uno en uno, sin pisar otros avisos ni la pausa
         if (_fila.Count == 0 || _hud == null || Time.unscaledTime < _libreDesde) return;
         GameManager gm = GameManager.Instance;
-        if (Time.timeScale <= 0.01f || (gm != null && (gm.IsPaused || gm.BlockGameplayInput)) || InventarioUI.IsOpen) return;
+        if (Time.timeScale <= 0.01f || (gm != null && (gm.IsPaused || gm.BlockGameplayInput)) || InventarioUI.IsOpen || MapaNivel.Abierto || Prologo.Abierto) return;
         _hud.ShowFeedback(_fila.Dequeue(), duracion);
         _libreDesde = Time.unscaledTime + duracion + respiro;
     }

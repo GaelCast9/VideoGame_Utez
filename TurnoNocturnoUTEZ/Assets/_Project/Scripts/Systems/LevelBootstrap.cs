@@ -115,5 +115,14 @@ public class LevelBootstrap : MonoBehaviour
             GameObject hud = new GameObject("GameplayHud");
             hud.AddComponent<GameplayHud>();
         }
+
+        // (2026-11-22) nunca dejar al jugador solo: objetivo en pantalla, mapa e introducción
+        if (FindAnyObjectByType<GuiaNivel>() == null)
+        {
+            GameObject guia = new GameObject("GuiaNivel");
+            guia.AddComponent<Prologo>();
+            guia.AddComponent<GuiaNivel>();
+            guia.AddComponent<MapaNivel>();
+        }
     }
 }

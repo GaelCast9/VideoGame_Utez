@@ -67,6 +67,7 @@ public class GameManager : MonoBehaviour
         IsPaused = false;
         BlockGameplayInput = false;
         Time.timeScale = 1f;
+        Prologo.Pedir(FirstLevelSceneName);        // la introducción (2026-11-22)
         SceneManager.LoadScene(FirstLevelSceneName);
     }
 

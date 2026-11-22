@@ -104,6 +104,7 @@ public class LevelCompleteTrigger : MonoBehaviour
         if (!string.IsNullOrEmpty(nextSceneName) && (continuePressed || auto))
         {
             Time.timeScale = 1f;
+            Prologo.Pedir(nextSceneName);
             SceneManager.LoadScene(nextSceneName);
         }
     }

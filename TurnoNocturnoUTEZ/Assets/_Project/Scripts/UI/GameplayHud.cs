@@ -40,7 +40,7 @@ public class GameplayHud : MonoBehaviour
         float dt = Time.unscaledDeltaTime;
         bool minimo = HudMinimo.Activo;
 
-        if (_bannerSegundos > 0f)
+        if (_bannerSegundos > 0f && !Prologo.Abierto)
         {
             _cuadrosFluidos = dt < 0.1f ? _cuadrosFluidos + 1 : 0;
             if (_cuadrosFluidos >= 5)
@@ -94,6 +94,8 @@ public class GameplayHud : MonoBehaviour
 
     void OnGUI()
     {
+        if (Prologo.Abierto)
+            return;
         TemaUI.Usar();
         GameManager gm = GameManager.Instance;
         bool paused = gm != null && gm.IsPaused;
@@ -108,7 +110,7 @@ public class GameplayHud : MonoBehaviour
 
         ResolveRefs();
 
-        string prompt = _interactor != null && !InventarioUI.IsOpen ? _interactor.CurrentPrompt : string.Empty;
+        string prompt = _interactor != null && !InventarioUI.IsOpen && !MapaNivel.Abierto ? _interactor.CurrentPrompt : string.Empty;
         if (!string.IsNullOrEmpty(prompt))
         {
             // (2026-11-22) sin caja: la tecla dibujada como tecla y el texto con sombra
