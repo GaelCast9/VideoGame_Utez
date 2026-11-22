@@ -14,10 +14,12 @@ carpeta se comparte, cómo se prueba sin jugar todo y cómo se reporta un bug.
 | Versión | 0.1.0 (`Project Settings → Player → Version`) |
 | Salida | `TurnoNocturnoUTEZ/Builds/Windows/TurnoNocturnoUTEZ.exe` (la carpeta `Builds/` no va al repo) |
 | Escenas | `MainMenu`, `Level_01`, `Level_02` y `Level_03`, más las 12 salas que se cargan por partes (`Aula_101`… `Bano_Mujeres_P2`) |
-| Código | `master` en el commit `a5ae607`, con la IA nueva (busca donde te vio por última vez) |
+| Código | `master` del 2026-11-22 por la tarde: la IA nueva (busca donde te vio por última vez) y la guía del jugador (introducción, objetivo en pantalla, mapa, brillo de objetos, FPS; `31-guia-del-jugador.md`) |
 
 **Probado (`.exe`, ventana de 1280 × 720, Ultra en una RX 9070 XT):**
 - el menú y los tres niveles abren y se cierran sin excepciones ni `NullReference`;
+- con `-intro`, cada nivel abre su introducción (4 páginas en el nivel 1 y 2 en los otros) y arma
+  su plano (dos plantas en los niveles 1 y 2, una en el 3); el sombreador del brillo está en el build;
 - cada nivel arranca con su dificultad (`Easy`, `Medium`, `Hard`);
 - el monstruo patrulla.
 
@@ -69,6 +71,7 @@ calidad según la tarjeta de video (`[Graficos]` en el log); se cambia en `Opcio
 | --- | --- |
 | `-nivel Level_02` | Abre ese nivel directo, sin pasar por el menú |
 | `-salir-en 30` | Cierra el juego solo a los 30 s |
+| `-intro` | Junto con `-nivel`, abre el nivel con su introducción, como al empezar una partida o al llegar desde el anterior |
 
 Se pueden juntar con las de Unity, por ejemplo para ventana:
 

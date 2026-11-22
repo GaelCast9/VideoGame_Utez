@@ -8,6 +8,8 @@ using UnityEngine.SceneManagement;
 ///
 ///   TurnoNocturnoUTEZ.exe -nivel Level_02     abre ese nivel directo (salta el menú)
 ///   TurnoNocturnoUTEZ.exe -salir-en 40        se cierra solo a los 40 s (pruebas automáticas)
+///   TurnoNocturnoUTEZ.exe -nivel Level_01 -intro   ese nivel con su introducción (Prologo),
+///                                             como al empezar una partida o llegar desde el anterior
 ///
 /// Sirve para probar un nivel sin jugar los anteriores y para revisar el Player.log de cada
 /// nivel. El log está en %USERPROFILE%\AppData\LocalLow\&lt;compañía&gt;\&lt;producto&gt;\Player.log.
@@ -28,6 +30,7 @@ public static class ArranqueDirecto
         string[] args = Environment.GetCommandLineArgs();
         string nivel = Valor(args, "-nivel");
         string salir = Valor(args, "-salir-en");
+        bool intro = Array.Exists(args, a => string.Equals(a, "-intro", StringComparison.OrdinalIgnoreCase));
 
         if (!string.IsNullOrEmpty(salir) && float.TryParse(salir, out float segundos) && segundos > 0f)
         {
@@ -41,7 +44,8 @@ public static class ArranqueDirecto
         {
             if (Application.CanStreamedLevelBeLoaded(nivel))
             {
-                Debug.Log($"[Arranque] -nivel {nivel}: se abre directo.");
+                Debug.Log($"[Arranque] -nivel {nivel}: se abre directo{(intro ? ", con su introducción" : "")}.");
+                if (intro) Prologo.Pedir(nivel);
                 SceneManager.LoadScene(nivel);
             }
             else Debug.LogWarning($"[Arranque] -nivel {nivel}: esa escena no está en el build.");
