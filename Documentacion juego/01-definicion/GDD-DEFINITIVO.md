@@ -152,8 +152,15 @@ necesita un fusible; ya afuera, el portón del campus no tiene corriente.
 
 ### Cómo se cuenta
 
-Sin diálogos: el letrero de cada nivel, las líneas de objetivo (en pausa) y el propio lugar. La
-frase de la derrota: *"Nadie más estaba de turno esta noche."*
+Sin diálogos. Lo cuentan:
+- **la introducción de cada nivel** (`Prologo`), unas páginas sobre negro con el juego congelado:
+  - en el nivel 1 (partida nueva): qué le pasó a Elías, que algo ronda los pasillos, el objetivo
+    y los controles;
+  - en los niveles 2 y 3, al llegar: qué cambió y qué hay que hacer;
+- **el objetivo**, siempre arriba a la izquierda (`GuiaNivel`), y el plano del edificio (M);
+- el letrero del nivel y el propio lugar.
+
+La frase de la derrota: *"Nadie más estaba de turno esta noche."*
 
 *No implementado:* notas de guardias, pizarrones con mensajes, anuncios por altavoz.
 
@@ -226,7 +233,10 @@ Detalle en §21.
 | Lanzar el objeto en la mano | `Clic derecho` | `RT` |
 | Elegir lugar de la barra rápida | `1`–`4` o rueda del mouse | `LB` / `RB` |
 | Inventario | `Tab` o `I` | `Select` |
-| Pausa | `Esc` | `Start` (dentro, `A` o `B` continúan) |
+| Mapa (el juego no se pausa) | `M` | Cruceta arriba |
+| Mostrar u ocultar los FPS | `F3` | — |
+| Pausa | `Esc` (atajos 1–6; 5 = Cómo jugar) | `Start` (dentro, `A` o `B` continúan) |
+| Introducción del nivel | `E`, `Espacio`, `Enter` o clic siguen; `Esc` la salta | `A` sigue; `B` la salta |
 | En las pantallas finales | `R` reintentar, `M` / `E` menú | `A` reintentar o seguir, `B` menú |
 | Menú principal | Mouse | `A` empieza (o continúa); los botones son con mouse |
 
@@ -254,8 +264,17 @@ de IMGUI son con mouse).
 - **Tutorial (nivel 1):** cada consejo sale una vez, cuando hace falta: moverse y la linterna al
   empezar, el inventario al recoger, lanzar al tener algo lanzable, esconderse cuando la entidad te
   oye o te persigue, recuperar el aire (`TutorialInicial`).
+- **Nunca solo** (2026-11-22, `02-tecnico/31-guia-del-jugador.md`):
+  - **introducción** de cada nivel con el contexto y el objetivo (`Prologo`);
+  - **objetivo siempre en pantalla**, arriba a la izquierda, con "sube" o "baja por la escalera" si
+    está en otra planta, y pistas si pasa mucho sin avanzar (`GuiaNivel`);
+  - **mapa** (M): plano de evacuación sacado del NavMesh, con las dos plantas, las salas, la
+    escalera, los escondites, la salida, el objetivo con su distancia y "usted está aquí" (`MapaNivel`);
+  - **los objetos que se pueden recoger brillan** en el borde (`BrilloObjeto`);
+  - **Cómo jugar** en la pausa y en el menú principal (`ComoJugar`).
+- **FPS** arriba a la derecha desde el inicio; F3 los oculta.
 - **Pantallas:** menú principal, opciones (volumen, gráficos), pausa con los objetivos del nivel,
-  tarjeta de capítulo, derrota y victoria.
+  cómo jugar, mapa, introducción, tarjeta de capítulo, derrota y victoria.
 - **Identidad (`TemaUI`):** vino UTEZ, hueso y amarillo fluorescente; fuentes Special Elite
   (títulos) y Barlow Condensed (texto). Detalle en `27-interfaz-tema.md`.
 
@@ -378,10 +397,10 @@ Sonidos de Kenney (CC0) y Mixkit (licencia gratuita). Créditos en `05-arte/audi
 | Apagones | Extra | ✅ (nivel 2) |
 | Opciones gráficas | Sobresaliente (rúbrica) | ✅ (5 niveles) |
 | Inventario | Sobresaliente (rúbrica) | ✅ |
-| Dificultad adaptativa | Sobresaliente (rúbrica) | ✅ |
+| Dificultad adaptativa | Sobresaliente (rúbrica) | Parcial: sube por nivel (Fácil, Media, Difícil). La escalada dentro del nivel (`DifficultyDirector`) existe pero está apagada |
 | Shader programming | Sobresaliente (rúbrica) | ✅ (niebla volumétrica, deterioro) |
 | Configuración de controles (sensibilidad, invertir Y) | Sobresaliente (rúbrica) | ✅ |
-| Tutorial integrado | Sobresaliente (rúbrica) | ✅ (consejos de una vez en el nivel 1) |
+| Tutorial integrado | Sobresaliente (rúbrica) | ✅ (introducción con controles, consejos de una vez en el nivel 1, objetivo siempre en pantalla, mapa) |
 | Soporte de control (gamepad) | Sobresaliente (rúbrica) | ✅ (en el juego y las pantallas finales; los menús con mouse) |
 | Reasignar teclas | Sobresaliente (rúbrica) | No |
 

@@ -375,6 +375,7 @@ riesgos serios son estos: **nunca se había hecho un `.exe`**, que es condición
 - 2026-11-22: **balance y revisión propia**. Linterna 1.5/s con 40 al empezar. El monstruo ya alcanza caminando en Media y Difícil. Hay una segunda batería en el nivel 3 y no se puede pausar en la atrapada.
 - 2026-11-22: **GDD definitivo, checklist de rúbrica, guía de defensa**. Extras: sensibilidad del mouse, soporte de control y tutorial integrado.
 - 2026-11-22: **el `.exe`** (282 MB, Windows 64). La IA ahora busca donde te vio por última vez y oye menos a través del piso.
+- 2026-11-22: **guía del jugador** (pedido del usuario tras el primer `.exe`): introducción de cada nivel, objetivo siempre en pantalla, mapa del edificio (M), objetos que brillan, FPS desde el inicio (F3) y "Cómo jugar" (`02-tecnico/31-guia-del-jugador.md`).
 - Siguiente: que el equipo juegue el `.exe` en sus PCs y reporte (paso 6, `02-tecnico/30-build-exe.md`).
 
 ## Estado al 2026-09-09 (histórico)

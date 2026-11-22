@@ -22,7 +22,7 @@ columna **Mostrar** dice qué enseñar en la demostración para que el profesor 
 
 | Rubro | Criterio | Pts | Estimado | Evidencia | Mostrar |
 | --- | --- | --- | --- | --- | --- |
-| Gameplay | Objetivo claro y mecánica principal funcional | 5 | 100 % | Letrero y objetivos del nivel; salida que avisa qué falta (`LevelCompleteTrigger`) | Pausa → panel de objetivos; llegar a la salida sin el objeto |
+| Gameplay | Objetivo claro y mecánica principal funcional | 5 | 100 % | Introducción de cada nivel con el objetivo (`Prologo`); objetivo siempre arriba a la izquierda (`GuiaNivel`); mapa con el objetivo (`MapaNivel`); salida que avisa qué falta (`LevelCompleteTrigger`) | Empezar una partida nueva; abrir el mapa con M; llegar a la salida sin el objeto |
 | | Ciclo acción → consecuencia → progreso | 5 | 100 % | Ruido → la entidad investiga; te ve → te persigue; te escondes donde no te vio → te pierde; objeto → salida → siguiente nivel | Lanzar una lata y ver a la entidad ir |
 | | Mecánicas del GDD implementadas | 5 | 100 % | GDD definitivo §5 (cada mecánica con su doc) | — |
 | Controles | Responden al input | 3 | 100 % | Input System (`PlayerMotor`, `PlayerLook`, `Interactor`) | — |
@@ -36,7 +36,7 @@ columna **Mostrar** dice qué enseñar en la demostración para que el profesor 
 | | Progresión o incremento de dificultad | 3 | 100 % | Fácil → Media → Difícil por nivel (`LevelBootstrap` + perfiles); el nivel 3 además a la intemperie | Comparar la persecución del nivel 1 con la del 3 |
 | | Un segundo nivel que modifique la experiencia | 2 | 100 % | Nivel 2: el mismo edificio en apagón; nivel 3: exterior abierto | — |
 | UI / HUD | Muestra lo necesario | 2 | 100 % | Avisos de interacción, batería, estamina, barra rápida | — |
-| | Responde al estado del juego | 2 | 100 % | HUD mínimo que aparece cuando hace falta; batería que late cuando queda poca | Gastar la linterna |
+| | Responde al estado del juego | 2 | 100 % | HUD mínimo que aparece cuando hace falta; batería que late cuando queda poca; el objetivo cambia solo ("NUEVO OBJETIVO") al recoger la llave o el fusible; los objetos recogibles brillan | Gastar la linterna; recoger la llave |
 | | Legible y sin estorbar | 1 | 100 % | Sin barras fijas; texto con sombra | — |
 | | Coherente con la dirección artística | 2 | 100 % | Tema propio (`TemaUI`): vino UTEZ, máquina de escribir | Menú principal |
 | Menús y flujo | Menú principal | 2 | 100 % | `MainMenu` con el pasillo de fondo | — |
@@ -75,19 +75,24 @@ columna **Mostrar** dice qué enseñar en la demostración para que el profesor 
 
 Opciones gráficas y de audio · configuración de controles · soporte de control · tutorial integrado ·
 inventario · IA con
-búsqueda de escondites · diseño adaptativo de dificultad · shader programming (niebla volumétrica,
+búsqueda de escondites · dificultad que sube por nivel · shader programming (niebla volumétrica,
 deterioro) · animación procedural.
 
 **Configuración de controles:** sensibilidad del mouse e invertir el eje Y ✅.
 
-**Tutorial integrado** ✅: consejos de una vez en el nivel 1, cuando hacen falta (`TutorialInicial`).
+**Tutorial integrado** ✅: introducción con el contexto, el objetivo y los controles (`Prologo`);
+consejos de una vez en el nivel 1, cuando hacen falta (`TutorialInicial`); objetivo siempre en
+pantalla con pistas si te pierdes (`GuiaNivel`); mapa del edificio (`MapaNivel`); "Cómo jugar" en
+la pausa y el menú. Detalle en `02-tecnico/31-guia-del-jugador.md`.
 
 **Soporte de control** ✅ (`Mando`): en el juego y las pantallas finales; los botones de los menús siguen con mouse.
 
 ## Guion sugerido para la demostración (8–10 min)
 
-1. **Menú principal** (30 s): la identidad visual; Opciones → Gráficos (los 5 niveles).
-2. **Nivel 1** (3 min): moverse, correr y agacharse; la linterna; recoger y lanzar una lata para
+1. **Menú principal** (30 s): la identidad visual; los FPS arriba a la derecha; Opciones → Gráficos
+   (los 5 niveles).
+2. **Nivel 1** (3 min): Nueva partida → la introducción (contexto, objetivo, controles); el
+   objetivo arriba a la izquierda; abrir el mapa con M; los objetos que brillan; moverse, correr y agacharse; la linterna; recoger y lanzar una lata para
    distraer; esconderse en un casillero mientras la entidad busca; subir por la llave; salir por el EXIT →
    tarjeta de capítulo.
 3. **Nivel 2** (2 min): el apagón; el fusible en la bodega; la entidad abriendo una puerta de golpe.

@@ -46,7 +46,7 @@ Scripts en `Assets/_Project/Scripts/`. Docs técnicos en `Documentacion juego/02
 | 8 | Animación procedural | `Enemy/CriaturaProcedural.cs`, `Player/AtrapadaJugador.cs`, `Player/CuerpoJugador.cs`, `Player/ManosPrimeraPersona.cs` | 28 |
 | 9 | Niveles y progresión | `Systems/LevelBootstrap.cs`, `Systems/RunProgress.cs`, `Systems/LevelCompleteTrigger.cs`, `World/ElectricalPanel.cs`, `World/ExitGate.cs`, `World/ExitWinTrigger.cs`, `World/EnergiaExterior.cs`, `World/SoloSiFalta.cs`, `Systems/VictoryDirector.cs`, `Systems/GameOverDirector.cs`, `Systems/ObjectiveTracker.cs`, `Systems/TutorialInicial.cs` | 17, 25, 26 |
 | 10 | Guardado | `Systems/SaveSystem.cs`, `World/CheckpointTerminal.cs` | 18 |
-| 11 | Menús y HUD | `Systems/GameManager.cs`, `UI/MainMenuController.cs`, `UI/PauseMenuController.cs`, `UI/GameplayHud.cs`, `UI/HudMinimo.cs`, `UI/TemaUI.cs`, `UI/PanelGraficos.cs`, `UI/OpcionesMouse.cs`, `UI/CamaraMenu.cs` | 18, 27 |
+| 11 | Menús y HUD | `Systems/GameManager.cs`, `UI/MainMenuController.cs`, `UI/PauseMenuController.cs`, `UI/GameplayHud.cs`, `UI/HudMinimo.cs`, `UI/TemaUI.cs`, `UI/PanelGraficos.cs`, `UI/OpcionesMouse.cs`, `UI/CamaraMenu.cs`; guía del jugador: `UI/Prologo.cs`, `Systems/GuiaNivel.cs`, `UI/MapaNivel.cs`, `Systems/PlanoNivel.cs`, `UI/ComoJugar.cs`, `World/BrilloObjeto.cs` | 18, 27, 31 |
 | 12 | Streaming de salas y puertas | `Systems/CargadorSalas.cs`, `World/PuertaSala.cs` | 20 (ronda 10), 25 |
 | 13 | Gráficos y rendimiento | `Systems/Graficos/NivelesGraficos.cs`, `ConfigGraficos.cs`, `AplicadorGraficos.cs`, `Systems/GestorSombras.cs` | 20, 23, 25 |
 | 14 | Tema de terror e iluminación | `Terror/TemaTerror.cs`, `CapaTerror.cs`, `LamparaTerror.cs`, `NieblaVolumetrica.cs`, `NieblaTerror.cs`, `Apagon.cs`, `Avistamiento.cs` | 22, 25 |
@@ -67,7 +67,7 @@ agacharse (1.75 m/s, casi sin ruido) y mirar con el mouse.
 - **Input:** el *New Input System*, leyendo el teclado directo con `Keyboard.current`
   (`PlayerMotor.cs:70`). El proyecto tiene activado solo el Input System nuevo.
 - **Control (gamepad):** cada sistema lee el teclado y el mouse y además pregunta a la clase
-  estática `Mando` con un "o" (`Assets/_Project/Scripts/Systems/Mando.cs:18`). El stick izquierdo
+  estática `Mando` con un "o" (`Assets/_Project/Scripts/Systems/Mando.cs:19`). El stick izquierdo
   se suma a la dirección (`PlayerMotor.cs:111`) y da valores intermedios: con el stick a medias
   se camina despacio. Tiene zona muerta radial de 0.18.
 - **Dirección:** WASD arma un `Vector2`. Si mide más de 1 (diagonal) se normaliza
@@ -173,7 +173,7 @@ encendida y al llegar a 0 se apaga sola. Las baterías del mundo la recargan.
 
 - Al recogerla, `ItemPickup.RechargeFlashlight` recarga en el momento. Si recargar desperdiciaría
   más de la mitad (la linterna casi llena), la guarda en el inventario
-  (`Assets/_Project/Scripts/Inventory/ItemPickup.cs:103`).
+  (`Assets/_Project/Scripts/Inventory/ItemPickup.cs:112`).
 - La guardada se usa con clic izquierdo si está en la mano, o con clic derecho en el inventario.
   `QuickBar.UseBattery` se niega si la linterna ya está llena
   (`Assets/_Project/Scripts/Inventory/QuickBar.cs:314`).
@@ -276,11 +276,11 @@ el control, Select abre el inventario y LB/RB cambian de objeto.
   - `SetCount` (para cargar partida o pasar de nivel) usa `Mathf.Clamp` (`Inventory.cs:128`).
   - **Eventos:** `Changed` (cualquier cambio) y el estático `OnItemAdded` (`Inventory.cs:11`).
 - **El jugador empieza** con linterna, 3 piedras y 2 latas (`startingItems` del prefab).
-- **`ItemPickup.Interact`** (`Assets/_Project/Scripts/Inventory/ItemPickup.cs:42`):
+- **`ItemPickup.Interact`** (`Assets/_Project/Scripts/Inventory/ItemPickup.cs:51`):
   - las baterías recargan directo (sección 2), lo demás entra al inventario;
   - si no cabe, avisa "No cabe en el inventario" y el objeto se queda en el piso;
   - si cabe, apaga sus colliders, avisa a la mano (`Recogido`) y se destruye 0.2 s después, lo
-    que tarda la mano en llegar (`ItemPickup.cs:89`).
+    que tarda la mano en llegar (`ItemPickup.cs:98`).
 - **`QuickBar.OnInventoryChanged`** (`Assets/_Project/Scripts/Inventory/QuickBar.cs:242`) quita de
   la barra lo que se acabó y mete lo nuevo en el primer lugar libre (las baterías no entran
   solas).
@@ -345,13 +345,13 @@ objeto que hace ruido al caer y atrae al monstruo.
   - Panel eléctrico: 3 m sin fusible, 8 m al encender.
   - Portón: 10 m al desbloquearse, y 14 m cada 1.5 s mientras abre (nivel 3).
   - Objetos lanzados: 13 a 16 m según el objeto (`noiseRange` de cada `Prefabs/Props/Proj_*.prefab`).
-- **Lanzar** (`Assets/_Project/Scripts/World/DistractorThrower.cs:100`):
+- **Lanzar** (`Assets/_Project/Scripts/World/DistractorThrower.cs:103`):
   - elige el lanzable de la mano, si no el primero de la barra, si no el del inventario
-    (`ChooseItem`, `DistractorThrower.cs:76`);
+    (`ChooseItem`, `DistractorThrower.cs:79`);
   - gasta uno (`TryConsumeAmmo`) e instancia su proyectil a 40 cm de la cámara;
-  - ignora la colisión con el jugador (`DistractorThrower.cs:127`);
+  - ignora la colisión con el jugador (`DistractorThrower.cs:130`);
   - lo impulsa con `AddForce(dir * 14, ForceMode.VelocityChange)`, un poco hacia arriba y con giro
-    al azar (`DistractorThrower.cs:135`).
+    al azar (`DistractorThrower.cs:138`).
 - **Al chocar** (`Assets/_Project/Scripts/World/DistractorProjectile.cs:38`):
   - `OnCollisionEnter` emite el ruido en el punto de contacto, solo la primera vez;
   - el volumen del golpe depende de la velocidad relativa del choque;
@@ -366,7 +366,7 @@ objeto que hace ruido al caer y atrae al monstruo.
   choque (`OnCollisionEnter`).
 - **`IgnoreCollision` con el jugador:** sale a 40 cm de la cámara y la cápsula mide 35 cm de
   radio. Un objeto grande nacería tocándolo y "chocaría" en su mano (comentario en
-  `DistractorThrower.cs:125`).
+  `DistractorThrower.cs:128`).
 
 **Preguntas probables.**
 
@@ -669,7 +669,7 @@ jugador, la mano en primera persona, las puertas y la atrapada se mueven por có
   - La imagen tiembla cada vez más (ruido Perlin) y el campo de visión baja 14°.
   - Al final llama a la pantalla de derrota.
   - Usa `Time.unscaledDeltaTime` (`AtrapadaJugador.cs:59`) y mientras dura no se puede pausar
-    (`Assets/_Project/Scripts/UI/PauseMenuController.cs:198`).
+    (`Assets/_Project/Scripts/UI/PauseMenuController.cs:219`).
 - **`CuerpoJugador`** (`Assets/_Project/Scripts/Player/CuerpoJugador.cs:22`): el cuerpo existe para
   la sombra y el reflejo en el espejo. La cámara no dibuja la capa "Jugador".
   - Paso, respiración, cambio de peso estando quieto, cabeza que sigue la mirada y brazo con la
@@ -759,7 +759,7 @@ Perder en cualquier nivel: te atrapa → "TE ENCONTRÓ". Ganar: cruzar el portó
   - si sí: guarda el inventario en `RunProgress`, congela el tiempo (`timeScale = 0`) y muestra la
     tarjeta de capítulo;
   - con E o Espacio (o A), o solo a los 2.5 s, carga el siguiente nivel
-    (`LevelCompleteTrigger.cs:107`). R repite el nivel.
+    (`LevelCompleteTrigger.cs:108`). R repite el nivel.
 - **Nivel 3, cadena de eventos.** `ElectricalPanel.Interact` gasta el fusible y dispara el evento
   estático `OnPowerRestored` (`Assets/_Project/Scripts/World/ElectricalPanel.cs:64`). Lo escuchan:
   - **`ExitGate`**: desbloquea y abre con `Vector3.MoveTowards(…, openSpeed * Time.deltaTime)`
@@ -897,8 +897,10 @@ En el menú, **Continuar** te pone en ese nivel y lugar.
 - **Menú principal:** Nueva partida, Continuar (dice el nivel guardado), Opciones (volumen,
   gráficos, sensibilidad del mouse, invertir Y, borrar partida) y Salir. De fondo, el pasillo de
   Docencia 4 con el monstruo quieto al fondo.
-- **Pausa (ESC):** Continuar, Guardar, Reiniciar, Opciones y Menú, con atajos 1-5. Muestra los
-  objetivos del nivel actual.
+- **Pausa (ESC):** Continuar, Guardar, Reiniciar, Opciones, Cómo jugar y Menú, con atajos 1-6.
+  Muestra los objetivos del nivel actual.
+- **Introducción** de cada nivel, **objetivo** siempre arriba a la izquierda, **mapa** (M) y
+  **brillo** de los objetos recogibles (ver "Guía del jugador" abajo y el doc 31).
 - **HUD:** el aviso de interacción, las barras de estamina y batería, la barra rápida y los avisos
   cortos.
 - **Pantallas de fin:** "TE ENCONTRÓ", "ESCAPASTE" y la tarjeta de capítulo entre niveles.
@@ -917,12 +919,12 @@ En el menú, **Continuar** te pone en ese nivel y lugar.
   `DontDestroyOnLoad`:
   - `NewGame`, `ContinueFromCheckpoint`, `LoadMainMenu`, `RestartCurrentScene` y `QuitGame`;
   - `SetPaused` pone `timeScale` en 0 o 1, suelta el cursor y apaga `PlayerLook` y `PlayerMotor`
-    (`GameManager.cs:106`);
+    (`GameManager.cs:107`);
   - `BlockGameplayInput` lo usan el inventario y las pantallas de fin.
-- **`PauseMenuController.Update`** (`Assets/_Project/Scripts/UI/PauseMenuController.cs:57`):
+- **`PauseMenuController.Update`** (`Assets/_Project/Scripts/UI/PauseMenuController.cs:60`):
   - ESC (o Start en el control) alterna la pausa, salvo en el menú, con una pantalla final
     activa, durante la atrapada o con el inventario abierto. En la pausa, A o B continúan
-    (`PauseMenuController.cs:76`);
+    (`PauseMenuController.cs:86`);
   - los clics se leen con el Input System y se comparan con los rectángulos de los botones.
 - **Con control:** los menús con botones (principal, opciones, gráficos) se manejan con el mouse,
   porque IMGUI no navega con control. Las pantallas finales sí aceptan A y B, y en el menú
@@ -968,6 +970,69 @@ En el menú, **Continuar** te pone en ese nivel y lugar.
 - **P: ¿Cómo se adapta a distintas resoluciones?**
   R: `TemaUI.Escalar` escala con `GUI.matrix` a partir de un diseño de 1080 px de alto, acotado
   entre 0.55× y 3×.
+
+### Guía del jugador: introducción, objetivo, mapa y brillo (2026-11-22)
+
+**Qué hace.** El jugador nunca se queda sin saber qué hacer:
+- **introducción** de cada nivel con el contexto y el objetivo;
+- **el objetivo del momento** siempre arriba a la izquierda;
+- **un plano** del edificio con M;
+- **los objetos recogibles** brillan.
+
+Nada de esto toca las escenas: `LevelBootstrap.EnsureUiSystems` crea el objeto `GuiaNivel` en
+cada nivel e `ItemPickup.Start` agrega el brillo. Detalle en `02-tecnico/31-guia-del-jugador.md`.
+
+**Cómo está hecho.**
+- **`Prologo`** (`Assets/_Project/Scripts/UI/Prologo.cs:21`):
+  - `GameManager.NewGame` y `LevelCompleteTrigger` piden la introducción antes de cargar la escena
+    (`Prologo.Pedir`), y se abre en el `Awake` (`Prologo.cs:53`);
+  - congela el tiempo y bloquea la entrada **cada cuadro**, porque cargar una sala aditiva devuelve
+    `timeScale` a 1;
+  - se cierra un cuadro después de la tecla (`Prologo.cs:86`), para que esa E o ese Esc no
+    actúen también en el juego.
+- **`GuiaNivel.Calcular`** (`Assets/_Project/Scripts/Systems/GuiaNivel.cs:87`):
+  - el paso **no se guarda, se deduce** cada 0.25 s de lo que llevas en el inventario, si el gabinete
+    tiene corriente, si el portón abre y en qué planta estás;
+  - el destino es el objeto real (la llave, el fusible, el gabinete, el portón o la salida activa).
+- **`PlanoNivel`** (`Assets/_Project/Scripts/Systems/PlanoNivel.cs:19`):
+  - el plano sale del **NavMesh** (`NavMesh.CalculateTriangulation`), rasterizado en una textura por
+    planta;
+  - deja fuera lo que no está conectado al jugador (`Alcanzables`, `PlanoNivel.cs:172`): el
+    techo del nivel 3, las cubiertas de los muebles;
+  - recorta la planta alta píxel por píxel a sus salas (`MascaraPlantaAlta`, `PlanoNivel.cs:265`),
+    porque el NavMesh también cubre el techo del vestíbulo.
+- **`MapaNivel`** (`Assets/_Project/Scripts/UI/MapaNivel.cs:18`): dibuja las dos plantas, las
+  salas de `CargadorSalas`, la escalera, los escondites, la salida, el objetivo y la flecha del
+  jugador (`Atan2(forward.x, forward.z)`). **No pausa el juego.**
+- **`BrilloObjeto`** (`Assets/_Project/Scripts/World/BrilloObjeto.cs:19`) y
+  `Resources/Shaders/BrilloObjeto.shader`:
+  - por cada malla del objeto, una capa inflada 4 mm que suma luz en el borde (fresnel,
+    `Blend One One`);
+  - late y se apaga con la distancia (6 a 15 m).
+
+**Decisiones y por qué.**
+- **El mapa del NavMesh y no a mano:** se actualiza solo si cambia el edificio y coincide con por
+  dónde se puede caminar (y por dónde camina la entidad).
+- **El objetivo deducido del estado:** funciona igual al empezar, al continuar una partida y al
+  abrir un nivel directo, sin guardar nada más.
+- **Brillo con un sombreador propio y no con la emisión del material:** no tiene keywords, así que
+  siempre entra al build. Prender `_EMISSION` dependía de que existiera esa variante.
+- **El mapa no pausa:** mirar el plano tiene un costo; la entidad sigue moviéndose.
+
+**Preguntas probables.**
+
+- **P: ¿De dónde sale el mapa?**
+  R: Del NavMesh. Lo pedimos con `CalculateTriangulation`, separamos los triángulos por altura
+  (planta baja, escalera, planta alta) y los pintamos en una textura: papel donde se camina y una
+  línea de tinta en el borde. Las salas salen de `CargadorSalas`.
+- **P: ¿Cómo sabe el juego qué objetivo mostrar?**
+  R: `GuiaNivel` mira el estado cada 0.25 s: si tienes la llave te manda a la salida; si no, a la
+  llave. Si el destino está en otra planta, dice "sube por la escalera".
+- **P: ¿Cómo brillan los objetos sin cambiar sus materiales?**
+  R: Cada objeto recogible crea una copia de su malla con un sombreador aditivo que ilumina el
+  borde (fresnel). La intensidad va por `MaterialPropertyBlock`.
+- **P: ¿Por qué el mapa no tiene a la entidad?**
+  R: Sería trampa: el miedo viene de no saber dónde está.
 
 ---
 
@@ -1058,8 +1123,8 @@ La primera vez elige un nivel solo, según la tarjeta de video.
 - **`ConfigGraficos`** (`Assets/_Project/Scripts/Systems/Graficos/ConfigGraficos.cs:28`) arranca
   con `[RuntimeInitializeOnLoadMethod(BeforeSceneLoad)]`.
   - **Carga o detecta:** lee lo guardado (`tn_graficos`, JSON) o detecta la PC (`Detectar`,
-    `ConfigGraficos.cs:345`) por nombre de GPU, VRAM, RAM y núcleos.
-  - **Aplica** (`Aplicar`, `ConfigGraficos.cs:211`):
+    `ConfigGraficos.cs:354`) por nombre de GPU, VRAM, RAM y núcleos.
+  - **Aplica** (`Aplicar`, `ConfigGraficos.cs:220`):
     - `QualitySettings.SetQualityLevel`, que trae su URP asset;
     - `renderScale` y el filtro de reescalado (FSR abajo del 100 %);
     - `globalTextureMipmapLimit`, VSync y `targetFrameRate`;

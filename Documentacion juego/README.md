@@ -23,6 +23,7 @@ Carpeta maestra del proyecto (Unity + C# + Blender).
 | Créditos y licencias de los sonidos | [`05-arte/audio/CREDITOS.md`](05-arte/audio/CREDITOS.md) |
 | **Los niveles 2 y 3**, los gráficos ajustables, la interfaz, las animaciones y el balance (recta final, noviembre) | `02-tecnico/23`–`29` |
 | **El `.exe`**: cómo se compila, qué se comparte, cómo se prueba y cómo se reporta un bug | [`02-tecnico/30-build-exe.md`](02-tecnico/30-build-exe.md) |
+| **Guía del jugador**: introducción de cada nivel, objetivo en pantalla, mapa, brillo de objetos y FPS | [`02-tecnico/31-guia-del-jugador.md`](02-tecnico/31-guia-del-jugador.md) |
 | Repartir la defensa entre el equipo | [`03-produccion/01-roles-audio-animacion.md`](03-produccion/01-roles-audio-animacion.md) (final) |
 | Capturas de las pruebas en Unity | `05-arte/exports-unity/` |
 | Fotos de referencia del campus | `05-arte/referencias-utez/` |
@@ -36,7 +37,7 @@ Carpeta maestra del proyecto (Unity + C# + Blender).
 | --- | --- |
 | `00-fuentes/` | Docs originales profesor/equipo (referencia) |
 | `01-definicion/` | Decisiones + GDD definitivo |
-| `02-tecnico/` | Unity, MCP, arquitectura, una guía por sistema (01–30) |
+| `02-tecnico/` | Unity, MCP, arquitectura, una guía por sistema (01–31) |
 | `03-produccion/` | Plan de fases, roles, lista de audio |
 | `04-rubrica/` | Checklist de la rúbrica, guía de defensa y el análisis de septiembre |
 | `05-arte/` | Blender (`blender/`, scripts en `blender/props/`), sonido (`audio/`), catálogo de objetos, referencias y capturas |
