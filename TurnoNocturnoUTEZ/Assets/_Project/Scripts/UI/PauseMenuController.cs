@@ -284,7 +284,8 @@ public class PauseMenuController : MonoBehaviour
         float w = 300f;
         float x = (Screen.width - w) * 0.5f;
         float y = Screen.height * 0.26f;
-        GUI.Box(new Rect(x - 12f, y - 12f, w + 24f, 330f), "PAUSA");
+        // (2026-11-22) las opciones crecen: sensibilidad del mouse e invertir Y debajo de "Volver"
+        GUI.Box(new Rect(x - 12f, y - 12f, w + 24f, _panel == Panel.Root ? 330f : 380f), "PAUSA");
 
         if (_panel == Panel.Root)
         {
@@ -339,6 +340,8 @@ public class PauseMenuController : MonoBehaviour
                 AbrirGraficos();
             if (SonidosJuego.Boton(_rBack, "Volver  (1)"))
                 _panel = Panel.Root;
+            // debajo de "Volver": fuera de la zona del botón "Opciones" del panel de arriba
+            OpcionesMouse.Dibujar(x, y + 274f, w, 16);
         }
     }
 

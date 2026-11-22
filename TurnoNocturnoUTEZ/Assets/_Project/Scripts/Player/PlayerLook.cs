@@ -14,6 +14,24 @@ public class PlayerLook : MonoBehaviour
 
     float _pitch;
 
+    // (2026-11-22) lo que ajusta el jugador en Opciones: un multiplicador sobre `sensitivity`
+    // y si se invierte el eje vertical. Se guardan en PlayerPrefs y valen para todos los niveles.
+    const string ClaveSensibilidad = "tn_sensibilidad";
+    const string ClaveInvertir = "tn_invertir_y";
+    public const float SensibilidadMin = 0.3f, SensibilidadMax = 3f;
+
+    public static float Sensibilidad
+    {
+        get => Mathf.Clamp(PlayerPrefs.GetFloat(ClaveSensibilidad, 1f), SensibilidadMin, SensibilidadMax);
+        set { PlayerPrefs.SetFloat(ClaveSensibilidad, Mathf.Clamp(value, SensibilidadMin, SensibilidadMax)); PlayerPrefs.Save(); }
+    }
+
+    public static bool InvertirY
+    {
+        get => PlayerPrefs.GetInt(ClaveInvertir, 0) == 1;
+        set { PlayerPrefs.SetInt(ClaveInvertir, value ? 1 : 0); PlayerPrefs.Save(); }
+    }
+
     public void SetCameraTransform(Transform camera)
     {
         cameraTransform = camera;
@@ -39,7 +57,9 @@ public class PlayerLook : MonoBehaviour
         if (mouse == null || cameraTransform == null)
             return;
 
-        Vector2 delta = mouse.delta.ReadValue() * sensitivity;
+        // el delta del mouse ya es "lo que se movió este cuadro": no se multiplica por deltaTime
+        Vector2 delta = mouse.delta.ReadValue() * (sensitivity * Sensibilidad);
+        if (InvertirY) delta.y = -delta.y;
         transform.Rotate(0f, delta.x, 0f);
 
         _pitch = Mathf.Clamp(_pitch - delta.y, minPitch, maxPitch);

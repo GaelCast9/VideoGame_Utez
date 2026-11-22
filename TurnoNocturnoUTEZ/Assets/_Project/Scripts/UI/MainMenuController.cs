@@ -132,9 +132,11 @@ public class MainMenuController : MonoBehaviour
             PlayerPrefs.Save();
         }
 
+        float alturaMouse = OpcionesMouse.Dibujar(x, y + 104f, w, 20);
+
         const float h = 52f, paso = 62f;
         var grande = new GUIStyle(GUI.skin.button) { fontSize = 22 };
-        float by = y + 112f;
+        float by = y + 112f + alturaMouse;
         if (SonidosJuego.Boton(new Rect(x, by, w, h), "Gráficos", grande))
         {
             PanelGraficos.AlAbrir();
