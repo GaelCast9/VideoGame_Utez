@@ -45,7 +45,7 @@ el menú.
 | Salida | El EXIT lateral | El **acceso principal del vestíbulo** (8.9, 1.2, 21.8) → nivel 3 |
 | Luz | Lámparas de terror | **Apagón** (`Apagon.cs`): las lámparas pasan a "muriendo" (sigue parpadeando el 15 %) y hay 14 luces de emergencia rojas que laten |
 | Monstruo | Fácil | **Media** |
-| Llave | En el mundo | La traes del nivel 1 |
+| Llave | En el mundo | No hace falta (el nivel 2 empieza sin objetos: `restoreRunItems` apagado) |
 
 - **Textos del nivel 2:** "Nivel 2 — Apagón". Pasos: busca el fusible en la bodega del ala de
   Soporte / cuida la batería / sal por el acceso principal.

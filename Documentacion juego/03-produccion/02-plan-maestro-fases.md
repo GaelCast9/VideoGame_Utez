@@ -340,8 +340,8 @@ riesgos serios son estos: **nunca se había hecho un `.exe`**, que es condición
 | 4 | **Interfaz con identidad**: un tema propio para menús y HUD, y el menú principal con el pasillo de fondo. ✅ 2026-11-22 (`02-tecnico/27-interfaz-tema.md`) | UI coherente con el arte (2 pts), legibilidad |
 | 5 | **Animaciones (7.x)**: estados claros del monstruo, puertas y manos. ✅ 2026-11-22 (`02-tecnico/28-animaciones.md`) | Modelos y animaciones (6 pts) |
 | 6 | **Bugs y balance (9.1-9.2)** con lo que reporte el equipo jugando el `.exe`. Revisión propia ✅ 2026-11-22 (`02-tecnico/29-balance-y-revision.md`); falta lo que reporte el equipo | Estabilidad |
-| 7 | **GDD definitivo, checklist de rúbrica, roles y guía de defensa (D, 9.4)** | Defensa individual 5 pts + 30 % en preguntas |
-| 8 | Extras baratos: sensibilidad del mouse, control, tutorial de los primeros minutos | Sobresalientes |
+| 7 | **GDD definitivo, checklist de rúbrica, roles y guía de defensa (D, 9.4)**. ✅ 2026-11-22 (`01-definicion/GDD-DEFINITIVO.md`, `04-rubrica/02-checklist-rubrica.md`, `04-rubrica/03-guia-defensa.md`) | Defensa individual 5 pts + 30 % en preguntas |
+| 8 | Extras baratos: sensibilidad del mouse, control, tutorial de los primeros minutos. ✅ 2026-11-22 (sensibilidad e invertir Y; control en el juego; tutorial de una vez en el nivel 1) | Sobresalientes |
 
 **Decisiones del 2026-11-21:** el nivel 2 es "Apagón". **El monstruo puede entrar a las salas**
 (cierra la decisión abierta desde 7.5). El experimento PSX se descartó: se borró su stash.
@@ -373,7 +373,8 @@ riesgos serios son estos: **nunca se había hecho un `.exe`**, que es condición
   pasillo de terror de fondo.
 - 2026-11-22: **animaciones**. El monstruo tiene una postura por estado (oye, persigue agachado, olfatea, se lanza). La atrapada dura un segundo antes de la derrota y la puerta que abre el monstruo sale de golpe.
 - 2026-11-22: **balance y revisión propia**. Linterna 1.5/s con 40 al empezar. El monstruo ya alcanza caminando en Media y Difícil. Hay una segunda batería en el nivel 3 y no se puede pausar en la atrapada.
-- Siguiente: el paso 7 de la "Recta final" (GDD definitivo, checklist de rúbrica, roles y guía de defensa).
+- 2026-11-22: **GDD definitivo, checklist de rúbrica, guía de defensa**. Extras: sensibilidad del mouse, soporte de control y tutorial integrado.
+- Siguiente: **el build `.exe`** y que el equipo lo juegue en sus PCs (pasos 1 y 6 con sus reportes).
 
 ## Estado al 2026-09-09 (histórico)
 

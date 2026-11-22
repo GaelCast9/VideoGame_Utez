@@ -1,5 +1,8 @@
 # Análisis: Rúbrica del profesor vs GDD de compañeros
 
+> **Histórico (septiembre 2026).** Este análisis guió el desarrollo. El estado actual, criterio por
+> criterio, está en [`02-checklist-rubrica.md`](02-checklist-rubrica.md).
+
 Puntaje total: **100** (70 generales + 30 específicos 3D).
 
 Este documento marca **huecos peligrosos**. Si no se corrigen en el GDD definitivo, pueden bajar mucho la calificación aunque el juego “se sienta cool”.

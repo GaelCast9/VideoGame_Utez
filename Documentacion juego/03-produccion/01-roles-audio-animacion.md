@@ -87,6 +87,39 @@ En un integrador de 16 semanas, **roles claros > talento disperso**. Una persona
 
 Prioridad: **enemigo + puertas**. Manos FPS son polish.
 
+> **Cómo quedó hecho (2026-11-22):** sin clips ni Animator. Todo se anima por código, desde la pose
+> de reposo, cada cuadro:
+>
+> | Asset | Cómo se anima | Dónde |
+> | --- | --- | --- |
+> | Entidad | IK de cuatro patas, cabeza, cola, alas; **postura por estado** (oye, persigue, busca, atrapa) | `Enemy/CriaturaProcedural.cs` |
+> | Atrapada | La cámara gira hacia la entidad, tiembla y se cierra | `Player/AtrapadaJugador.cs` |
+> | Puertas | Giro suave; la entidad las abre de golpe con rebote | `World/PuertaSala.cs` |
+> | Mano FPS | Empuña la linterna, va por los objetos, lanza, se mece | `Player/ManosPrimeraPersona.cs` |
+> | Cuerpo del jugador | Paso, respiración, agacharse (sombra y espejos) | `Player/CuerpoJugador.cs` |
+> | Grabadora | Carretes que giran al guardar | `World/CheckpointTerminal.cs` |
+> | Locker | *No:* la hoja viene en la misma malla | Pendiente opcional |
+>
+> Detalle en `02-tecnico/28-animaciones.md`.
+
+---
+
+## Reparto para la defensa (2026-11-22)
+
+En la defensa individual (5 puntos y el 30 % de la unidad en 3 preguntas por persona) a cada
+integrante le pueden preguntar de cualquier parte. Conviene que cada quien domine **un bloque a
+fondo** y repase las preguntas generales de `04-rubrica/03-guia-defensa.md`. Repartan los bloques
+y pongan su nombre:
+
+| Bloque | Sistemas | Integrante |
+| --- | --- | --- |
+| 1. Jugador | Movimiento y `deltaTime`, estamina, cámara, linterna, mano y cuerpo | |
+| 2. Interacción y objetos | `Interactor`, inventario, barra rápida, recoger, lanzar, ruido | |
+| 3. IA | `EnemyBrain` (FSM), NavMesh, escondites, dificultad, puertas | |
+| 4. Niveles y progresión | Los tres niveles, salidas, tablero y portón, `RunProgress`, guardado | |
+| 5. Interfaz y flujo | Menús, pausa, HUD, `TemaUI`, pantallas finales, gráficos ajustables | |
+| 6. Arte, luz y audio | Blender por scripts, tema de terror, niebla, animación procedural, sonidos | |
+
 ---
 
 ## Referencias de “sensación” (no de sistemas completos)

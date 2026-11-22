@@ -5,9 +5,9 @@ Carpeta maestra del proyecto (Unity + C# + Blender).
 ## Empieza aquí
 
 1. **Plan de desarrollo (fases):** [`03-produccion/02-plan-maestro-fases.md`](03-produccion/02-plan-maestro-fases.md) ← **hoja de ruta**
-2. GDD equipo: `00-fuentes/GDD_Turno_Nocturno_UTEZ.md`
-3. Rúbrica: `00-fuentes/rebrica-evaluacio-juego-profesor.md`
-4. Jugador actual: `02-tecnico/05-jugador-primera-persona.md`
+2. **GDD definitivo (el juego como quedó):** [`01-definicion/GDD-DEFINITIVO.md`](01-definicion/GDD-DEFINITIVO.md)
+3. **Para la entrega:** [`04-rubrica/02-checklist-rubrica.md`](04-rubrica/02-checklist-rubrica.md) (dónde se cumple cada punto y el guion de la demostración) y [`04-rubrica/03-guia-defensa.md`](04-rubrica/03-guia-defensa.md) (cómo funciona cada sistema y las preguntas probables)
+4. Rúbrica: `00-fuentes/rebrica-evaluacio-juego-profesor.md` · GDD original del equipo: `00-fuentes/GDD_Turno_Nocturno_UTEZ.md`
 
 ## Dónde está cada cosa (lo más consultado)
 
@@ -21,6 +21,8 @@ Carpeta maestra del proyecto (Unity + C# + Blender).
 | Los 74 objetos con miniatura, nombre y medidas | [`05-arte/CATALOGO-OBJETOS.md`](05-arte/CATALOGO-OBJETOS.md) |
 | **El sonido:** qué suena, cómo cambiarlo, dónde buscar más | [`05-arte/audio/LEEME.md`](05-arte/audio/LEEME.md) |
 | Créditos y licencias de los sonidos | [`05-arte/audio/CREDITOS.md`](05-arte/audio/CREDITOS.md) |
+| **Los niveles 2 y 3**, los gráficos ajustables, la interfaz, las animaciones y el balance (recta final, noviembre) | `02-tecnico/23`–`29` |
+| Repartir la defensa entre el equipo | [`03-produccion/01-roles-audio-animacion.md`](03-produccion/01-roles-audio-animacion.md) (final) |
 | Capturas de las pruebas en Unity | `05-arte/exports-unity/` |
 | Fotos de referencia del campus | `05-arte/referencias-utez/` |
 | Resumen para retomar el proyecto (archivos, menús, convenciones) | `GitHub/TurnoNocturnoUTEZ/CONTEXTO-PASILLO-UTEZ.md` (junto al proyecto de Unity) |
@@ -33,22 +35,24 @@ Carpeta maestra del proyecto (Unity + C# + Blender).
 | --- | --- |
 | `00-fuentes/` | Docs originales profesor/equipo (referencia) |
 | `01-definicion/` | Decisiones + GDD definitivo |
-| `02-tecnico/` | Unity, MCP, arquitectura, una guía por sistema (01–21) |
+| `02-tecnico/` | Unity, MCP, arquitectura, una guía por sistema (01–29) |
 | `03-produccion/` | Plan de fases, roles, lista de audio |
-| `04-rubrica/` | Análisis vs evaluación |
+| `04-rubrica/` | Checklist de la rúbrica, guía de defensa y el análisis de septiembre |
 | `05-arte/` | Blender (`blender/`, scripts en `blender/props/`), sonido (`audio/`), catálogo de objetos, referencias y capturas |
 
 ---
 
-## Estado actual (2026-09-18)
+## Estado actual (2026-11-22)
 
 | Pieza | Estado |
 | --- | --- |
 | Fases 0–6 (setup, jugador, sistemas, mundo, IA, 3 niveles, menús y guardado) | ✅ |
-| Fase 7 (arte Blender + iluminación) | En curso: 7.1–7.6 ✅, sigue 7.7 (exterior). **Tema de terror** ✅ 2026-09-19 (el proyecto quedó en terror; la versión normal se conserva y se cambia con `Tools → TurnoNocturno → Tema`) |
+| Fase 7 (arte Blender + iluminación) | ✅ 7.1–7.7 y animaciones (7.x). Tema de terror ✅ (la versión normal se conserva: `Tools → TurnoNocturno → Tema`) |
+| Tres niveles (Docencia 4, Apagón, El estacionamiento) | ✅ 2026-11-21 |
+| Interfaz propia, animaciones, balance | ✅ 2026-11-22 |
 | Fase 8 (audio) | ✅ 2026-09-18 (ronda 7) |
-| Fase 9 (pulido, QA, build `.exe`) | ⬜ |
-| GDD definitivo 30/30 | En paralelo |
+| Fase 9 (pulido, QA, build `.exe`) | Revisión propia ✅; faltan extras baratos, el `.exe` y la prueba del equipo |
+| GDD definitivo 30/30 | ✅ 2026-11-22 |
 
 El detalle, en el plan maestro.
 
