@@ -96,7 +96,7 @@ Detalle vivo: `02-tecnico/02-arquitectura-unity.md`
 | 7 | Arte Blender + iluminación | **HECHA** (7.1–7.7 y 7.x ✅ + terror ✅ + baños y ala de soporte ✅; 7.8–7.9 pospuestas a propósito) |
 | 8 | Audio | **HECHA** (2026-09-18, ronda 7: 8.2–8.4 ✅; 8.1 con los volúmenes del banco) |
 | 9 | Pulido, testing, build `.exe` | `.exe` ✅ 2026-11-22; falta la prueba del equipo |
-| D | Documentación GDD 30 pts (en paralelo, sin bloquear código) | En curso parcial |
+| D | Documentación GDD 30 pts (en paralelo, sin bloquear código) | **HECHA** 2026-11-22 (GDD definitivo, checklist de rúbrica, guía de defensa) |
 
 ---
 
@@ -307,11 +307,11 @@ Lista de sonidos: `03-produccion/01-roles-audio-animacion.md`
 
 | ID | Subfase |
 | --- | --- |
-| 9.1 | Pass de bugs (checklist rúbrica) |
-| 9.2 | Balance IA / batería / estamina |
+| 9.1 | Pass de bugs (checklist rúbrica) — revisión propia ✅ 2026-11-22; falta lo que reporte el equipo con el `.exe` |
+| 9.2 | Balance IA / batería / estamina ✅ 2026-11-22 (`02-tecnico/29-balance-y-revision.md`) |
 | 9.3 | Build Windows `.exe` ✅ 2026-11-22 (`02-tecnico/30-build-exe.md`) |
-| 9.4 | Ensayo de defensa (cada quién explica su módulo) |
-| 9.5 | Criterios GDD §30 cumplidos |
+| 9.4 | Ensayo de defensa (cada quién explica su módulo) — pendiente; material: `04-rubrica/03-guia-defensa.md` |
+| 9.5 | Criterios GDD §30 cumplidos ✅ (falta la partida completa del equipo en el `.exe`) |
 
 ---
 

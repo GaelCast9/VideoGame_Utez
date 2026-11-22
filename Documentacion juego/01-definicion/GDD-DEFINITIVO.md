@@ -431,4 +431,4 @@ Plan completo: `03-produccion/02-plan-maestro-fases.md`.
 | Inicia en el menú principal, se juega de principio a fin y muestra victoria y derrota | ✅ |
 | La IA patrulla, detecta, persigue y atrapa | ✅ |
 | Los puzzles (llave, fusible) llevan hasta la salida | ✅ |
-| El `.exe` corre sin cierres en Windows | Pendiente: el build va al final de la recta |
+| El `.exe` corre sin cierres en Windows | ✅ 2026-11-22: el menú y los tres niveles abren sin excepciones (`02-tecnico/30-build-exe.md`). Falta que el equipo lo juegue completo en sus PCs |
