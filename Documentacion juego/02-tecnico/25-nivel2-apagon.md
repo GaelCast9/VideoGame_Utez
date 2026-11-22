@@ -58,9 +58,28 @@ el menú.
 - 57 lámparas muriendo, 6 parpadeando y 14 de emergencia.
 - El fusible está sobre el piso de la bodega (y = 0.04) y se recoge.
 - La salida sin fusible avisa "Te falta el fusible…".
-- **Falta comprobar** que, con el fusible, la salida cargue el nivel 3: Unity se cerró en esa
-  prueba. Ver la nota de abajo.
+- Con el fusible, la salida dice "NIVEL 2 COMPLETO" y carga **Level_03** con el fusible en el
+  inventario.
 
-> **Ojo al probar con unityMCP:** dos cierres del editor (null en `Unity.dll+0x3356e9d`) ocurrieron
-> con `ShaderUtil.allowAsyncCompilation = false` puesto para las capturas. No usarlo. Si una captura
-> sale en cian, esperar unos segundos y repetirla.
+---
+
+## Los cierres de Unity (2026-11-21) y su arreglo
+
+Unity se cerró dos veces en Play. Los dos minidumps tienen la misma pila. Con los símbolos
+públicos de Unity (`symbolserver.unity3d.com`, `Unity_x64.pdb`) el fallo queda así:
+
+```
+GPUResidentDrawer (C#) → ObjectDispatcher.DispatchTypeChangesAndClear
+  → ObjectDispatcher::EnsureSystemTypeDispatchData → EnsureTypeDispatchData   ← null (lee 0x10)
+```
+
+Es un error del **GPU Resident Drawer** de URP en Unity 6.6.0f1. Es una optimización que rastrea
+mallas, materiales, renderers y cámaras para dibujarlos por instancias. Salta cuando hay escenas
+que se cargan y descargan (las salas) y objetos que se crean y destruyen. No viene de nuestro
+código ni del driver.
+
+**Arreglo:** el GPU Resident Drawer queda **apagado** en los 5 URP assets
+(`m_GPUResidentDrawerMode: 0`). `Dev_Graficos` también lo fuerza al regenerar los niveles. El
+SRP Batcher sigue encendido. Medido en Ultra, en el mismo sitio de Level_01: 154 FPS antes y
+después (3 074 draw calls contra 2 894). El recorrido completo del nivel 2, que antes tumbó el
+editor, pasó entero después del cambio.

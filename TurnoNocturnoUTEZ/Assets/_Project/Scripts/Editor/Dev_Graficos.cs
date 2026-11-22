@@ -150,6 +150,9 @@ public static class Dev_Graficos
         Entero(so, "m_AdditionalLightsShadowResolutionTierHigh", b.tierAlto);
         Entero(so, "m_AdditionalLightsCookieResolution", b.cookies);
         Entero(so, "m_DefaultRendererIndex", b.rendererPorDefecto);
+        // (2026-11-21) GPU Resident Drawer apagado: su ObjectDispatcher tumbó el editor dos veces
+        // (null en EnsureTypeDispatchData, Unity 6.6.0f1). Ultra (PC_RPAsset) también va apagado.
+        Entero(so, "m_GPUResidentDrawerMode", 0);
         SerializedProperty suaves = so.FindProperty("m_SoftShadowsSupported");
         if (suaves != null) suaves.boolValue = b.sombrasSuaves;
         so.ApplyModifiedPropertiesWithoutUndo();
