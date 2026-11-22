@@ -59,15 +59,15 @@ public class GameOverDirector : MonoBehaviour
             return;
 
         Keyboard keyboard = Keyboard.current;
-        if (keyboard == null)
-            return;
-
-        if (keyboard.rKey.wasPressedThisFrame)
+        bool reintentar = (keyboard != null && keyboard.rKey.wasPressedThisFrame) || Mando.Aceptar;      // control: A
+        bool menu = (keyboard != null && (keyboard.mKey.wasPressedThisFrame || keyboard.eKey.wasPressedThisFrame
+                                          || keyboard.spaceKey.wasPressedThisFrame)) || Mando.Volver;   // control: B
+        if (reintentar)
         {
             Time.timeScale = 1f;
             GameManager.Ensure().RestartCurrentScene();
         }
-        else if (keyboard.mKey.wasPressedThisFrame || keyboard.eKey.wasPressedThisFrame || keyboard.spaceKey.wasPressedThisFrame)
+        else if (menu)
         {
             GameManager.Ensure().LoadMainMenu();
         }

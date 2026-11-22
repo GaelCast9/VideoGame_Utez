@@ -68,10 +68,8 @@ public class PlayerMotor : MonoBehaviour
     void HandleCrouchInput()
     {
         Keyboard keyboard = Keyboard.current;
-        if (keyboard == null)
-            return;
-
-        IsCrouching = keyboard.leftCtrlKey.isPressed || keyboard.cKey.isPressed;
+        IsCrouching = (keyboard != null && (keyboard.leftCtrlKey.isPressed || keyboard.cKey.isPressed))
+                      || (!InventarioUI.IsOpen && Mando.Agachar);
     }
 
     void ApplyCrouchHeight()
@@ -109,11 +107,14 @@ public class PlayerMotor : MonoBehaviour
             if (keyboard.aKey.isPressed) input.x -= 1f;
             if (keyboard.dKey.isPressed) input.x += 1f;
         }
+        if (!InventarioUI.IsOpen)
+            input += Mando.Mover;        // el stick da intermedios: caminar despacio
 
         if (input.sqrMagnitude > 1f)
             input.Normalize();
 
-        bool wantsSprint = keyboard != null && keyboard.leftShiftKey.isPressed && !IsCrouching && input.sqrMagnitude > 0.01f;
+        bool correr = (keyboard != null && keyboard.leftShiftKey.isPressed) || (!InventarioUI.IsOpen && Mando.Correr);
+        bool wantsSprint = correr && !IsCrouching && input.sqrMagnitude > 0.01f;
         bool canSprint = CurrentStamina > minStaminaToSprint;
         IsSprinting = wantsSprint && canSprint;
 

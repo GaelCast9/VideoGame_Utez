@@ -68,9 +68,13 @@ public class Interactor : MonoBehaviour
     {
         if (_current == null || InventarioUI.IsOpen)
             return;
+        // (2026-11-22) con la pausa abierta, E (o A) interactuaba con lo que hubiera detrás
+        GameManager gm = GameManager.Instance;
+        if ((gm != null && (gm.IsPaused || gm.BlockGameplayInput)) || Time.timeScale <= 0.01f)
+            return;
 
         Keyboard keyboard = Keyboard.current;
-        if (keyboard == null || !keyboard.eKey.wasPressedThisFrame)
+        if (!(keyboard != null && keyboard.eKey.wasPressedThisFrame) && !Mando.Interactuar)
             return;
 
         if (_current.CanInteract(gameObject))

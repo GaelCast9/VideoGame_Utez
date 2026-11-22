@@ -90,6 +90,10 @@ public class QuickBar : MonoBehaviour
             else if (kb.digit4Key.wasPressedThisFrame || kb.numpad4Key.wasPressedThisFrame) Select(3);
         }
 
+        // control: LB / RB recorren la barra como la rueda
+        if (Mando.Siguiente) Cycle(1);
+        else if (Mando.Anterior) Cycle(-1);
+
         Mouse mouse = Mouse.current;
         if (mouse == null)
             return;

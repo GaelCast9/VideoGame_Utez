@@ -132,10 +132,11 @@ public class InventarioUI : MonoBehaviour
         if (kb == null)
             return;
 
-        bool alternar = kb.tabKey.wasPressedThisFrame || kb.iKey.wasPressedThisFrame;
+        // control: Select abre y cierra; B también cierra (2026-11-22)
+        bool alternar = kb.tabKey.wasPressedThisFrame || kb.iKey.wasPressedThisFrame || Mando.Inventario;
         if (IsOpen)
         {
-            if (alternar || kb.escapeKey.wasPressedThisFrame || !PuedeAbrir(true))
+            if (alternar || kb.escapeKey.wasPressedThisFrame || Mando.Volver || !PuedeAbrir(true))
             {
                 Close();
                 return;

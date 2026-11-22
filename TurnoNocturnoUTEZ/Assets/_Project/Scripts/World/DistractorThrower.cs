@@ -54,7 +54,7 @@ public class DistractorThrower : MonoBehaviour
             return;
 
         Mouse mouse = Mouse.current;
-        if (mouse == null || !mouse.rightButton.wasPressedThisFrame)
+        if (!(mouse != null && mouse.rightButton.wasPressedThisFrame) && !Mando.Lanzar)
             return;
 
         TryThrow();

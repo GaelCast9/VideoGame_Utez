@@ -22,15 +22,17 @@ public class VictoryDirector : MonoBehaviour
             return;
 
         Keyboard kb = Keyboard.current;
-        if (kb == null)
-            return;
+        bool repetir = kb != null && kb.rKey.wasPressedThisFrame;
+        // control: A o B van al menú (lo natural tras ganar)
+        bool menu = (kb != null && (kb.eKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame || kb.mKey.wasPressedThisFrame))
+                    || Mando.Aceptar || Mando.Volver;
 
-        if (kb.rKey.wasPressedThisFrame)
+        if (repetir)
         {
             Time.timeScale = 1f;
             GameManager.Ensure().RestartCurrentScene();
         }
-        else if (kb.eKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame || kb.mKey.wasPressedThisFrame)
+        else if (menu)
         {
             if (RunProgress.Instance != null)
                 RunProgress.Instance.Clear();

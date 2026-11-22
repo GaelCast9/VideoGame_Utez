@@ -41,6 +41,16 @@ public class MainMenuController : MonoBehaviour
         _inicio = Time.unscaledTime;
     }
 
+    // control (2026-11-22): los botones son con mouse (IMGUI no navega con control); A empieza:
+    // continúa si hay partida guardada, si no una nueva
+    void Update()
+    {
+        if (_panel != Panel.Root || Time.unscaledTime - _inicio < 1f || !Mando.Aceptar) return;
+        SonidosJuego.Clic();
+        if (SaveSystem.HasCheckpoint()) GameManager.Ensure().ContinueFromCheckpoint();
+        else GameManager.Ensure().NewGame();
+    }
+
     void OnGUI()
     {
         TemaUI.Usar();
@@ -85,7 +95,10 @@ public class MainMenuController : MonoBehaviour
         // pie
         TemaUI.ConSombra(new Rect(x, alto - 64f, 1000f, 24f), pie, TemaUI.Nota);
         var der = new GUIStyle(TemaUI.Nota) { alignment = TextAnchor.MiddleRight, wordWrap = false };
-        TemaUI.ConSombra(new Rect(ancho - 640f, alto - 64f, 560f, 24f), consejo, der);
+        string nota = Mando.Conectado
+            ? "Control conectado: A para " + (SaveSystem.HasCheckpoint() ? "continuar" : "empezar")
+            : consejo;
+        TemaUI.ConSombra(new Rect(ancho - 640f, alto - 64f, 560f, 24f), nota, der);
 
         GUI.color = antes;
         TemaUI.SinEscala();

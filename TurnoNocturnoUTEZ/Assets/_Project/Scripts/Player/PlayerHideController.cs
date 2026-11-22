@@ -54,7 +54,7 @@ public class PlayerHideController : MonoBehaviour
             return;
 
         Keyboard keyboard = Keyboard.current;
-        if (keyboard != null && keyboard.eKey.wasPressedThisFrame)
+        if ((keyboard != null && keyboard.eKey.wasPressedThisFrame) || Mando.Interactuar)
             ExitHide();
     }
 

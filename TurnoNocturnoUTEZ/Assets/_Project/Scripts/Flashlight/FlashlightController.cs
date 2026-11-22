@@ -138,7 +138,7 @@ public class FlashlightController : MonoBehaviour
     void HandleToggleInput()
     {
         Keyboard keyboard = Keyboard.current;
-        if (keyboard == null || !keyboard.fKey.wasPressedThisFrame)
+        if (!(keyboard != null && keyboard.fKey.wasPressedThisFrame) && !Mando.Linterna)
             return;
         if (InventarioUI.IsOpen || (GameManager.Instance != null && GameManager.Instance.IsPaused))
             return;

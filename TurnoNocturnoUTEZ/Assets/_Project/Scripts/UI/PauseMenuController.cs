@@ -72,7 +72,10 @@ public class PauseMenuController : MonoBehaviour
         Keyboard kb = Keyboard.current;
         GameManager gm = GameManager.Ensure();
 
-        if (kb != null && kb.escapeKey.wasPressedThisFrame)
+        // control: Start abre y cierra la pausa; dentro, A o B continúan (2026-11-22)
+        bool continuarMando = gm.IsPaused && _panel == Panel.Root && (Mando.Aceptar || Mando.Volver);
+        if (continuarMando) Mando.Consumir();
+        if ((kb != null && kb.escapeKey.wasPressedThisFrame) || Mando.Pausa || continuarMando)
         {
             if (gm.IsPaused)
             {

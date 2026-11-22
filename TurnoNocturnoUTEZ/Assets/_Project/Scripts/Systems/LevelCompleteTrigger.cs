@@ -90,7 +90,7 @@ public class LevelCompleteTrigger : MonoBehaviour
             return;
 
         Keyboard kb = Keyboard.current;
-        bool continuePressed = kb != null && (kb.eKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame);
+        bool continuePressed = (kb != null && (kb.eKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame)) || Mando.Aceptar;
         bool restartPressed = kb != null && kb.rKey.wasPressedThisFrame;
 
         if (restartPressed)

@@ -11,6 +11,8 @@ public class PlayerLook : MonoBehaviour
     [SerializeField] float minPitch = -80f;
     [SerializeField] float maxPitch = 80f;
     [SerializeField] bool lockCursorOnStart = true;
+    [Tooltip("Control: grados por segundo con el stick derecho hasta el tope (×la sensibilidad de Opciones).")]
+    [SerializeField] float gradosPorSegundoMando = 160f;
 
     float _pitch;
 
@@ -54,11 +56,13 @@ public class PlayerLook : MonoBehaviour
             return;
 
         Mouse mouse = Mouse.current;
-        if (mouse == null || cameraTransform == null)
+        if (cameraTransform == null)
             return;
 
         // el delta del mouse ya es "lo que se movió este cuadro": no se multiplica por deltaTime
-        Vector2 delta = mouse.delta.ReadValue() * (sensitivity * Sensibilidad);
+        Vector2 delta = mouse != null ? mouse.delta.ReadValue() * (sensitivity * Sensibilidad) : Vector2.zero;
+        // el stick es una velocidad (grados por segundo): ese sí va por deltaTime
+        delta += Mando.Mirar * (gradosPorSegundoMando * Sensibilidad * Time.deltaTime);
         if (InvertirY) delta.y = -delta.y;
         transform.Rotate(0f, delta.x, 0f);
 
