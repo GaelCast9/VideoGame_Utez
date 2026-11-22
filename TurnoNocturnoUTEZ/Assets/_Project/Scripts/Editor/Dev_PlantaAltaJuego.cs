@@ -225,11 +225,22 @@ public static class Dev_PlantaAltaJuego
     /// Las escenas que abrió las cierra sin guardar. El NavMesh vive en Level_01 y sirve aunque
     /// la planta alta esté descargada: el monstruo camina sobre él, no sobre los colliders.
     /// </summary>
+    /// <summary>Las salas de los dos pisos (2026-11-21: el monstruo entra a las salas, así que
+    /// también van en el NavMesh). Aula_103 no: no tiene puerta.</summary>
+    static readonly string[] Salas =
+    {
+        "Assets/_Project/Scenes/Aula_101.unity", "Assets/_Project/Scenes/Aula_102.unity",
+        "Assets/_Project/Scenes/Lab_Computo.unity", "Assets/_Project/Scenes/Bano_Mujeres.unity",
+        "Assets/_Project/Scenes/Ala_Soporte.unity",
+        "Assets/_Project/Scenes/Aula_201.unity", "Assets/_Project/Scenes/Aula_202.unity",
+        "Assets/_Project/Scenes/Lab_Computo_P2.unity", "Assets/_Project/Scenes/Bano_Mujeres_P2.unity",
+    };
+
     public static void ConPlantaAltaAbierta(Action accion)
     {
         Scene activa = SceneManager.GetActiveScene();
         var abiertas = new List<Scene>();
-        foreach (string ruta in new[] { RutaVestibulo, RutaP2 })
+        foreach (string ruta in new[] { RutaVestibulo, RutaP2 }.Concat(Salas))
         {
             if (!File.Exists(ruta)) continue;
             Scene ya = SceneManager.GetSceneByPath(ruta);
@@ -241,6 +252,9 @@ public static class Dev_PlantaAltaJuego
         var apagados = new List<GameObject>();
         GameObject tope = GameObject.Find("Tope_Cercano");
         if (tope != null) apagados.Add(tope);
+        // las hojas de las puertas de sala (cerradas tapan el hueco): el monstruo las abre al llegar
+        GameObject puertas = GameObject.Find("Puertas");
+        if (puertas != null) apagados.Add(puertas);
         Scene p2 = SceneManager.GetSceneByPath(RutaP2);
         if (p2.IsValid() && p2.isLoaded)
         {
@@ -260,6 +274,70 @@ public static class Dev_PlantaAltaJuego
             foreach (Scene sc in abiertas) EditorSceneManager.CloseScene(sc, true);
             if (activa.IsValid()) SceneManager.SetActiveScene(activa);
         }
+    }
+
+    // ------------------------------------------------------------------ el monstruo entra a las salas
+
+    /// <summary>
+    /// Decisión del usuario (2026-11-21): el monstruo puede entrar a las salas. Con el radio de
+    /// agente de siempre (0.5) el NavMesh se come 0.5 m de cada lado de la puerta de 1.00 m y el
+    /// hueco desaparece. Este menú:
+    ///   · baja el radio del agente "Humanoid" a 0.30, y el voxel a 0.10 (un tercio del radio), en
+    ///     ProjectSettings/NavMeshAreas y en el NavMeshAgent del monstruo,
+    ///   · re-hornea con todas las salas abiertas y las hojas quitadas (ver ConPlantaAltaAbierta),
+    ///   · comprueba que hay camino del pasillo al fondo de un aula de cada piso.
+    /// Las hojas las abre el monstruo al llegar (EnemyBrain.HandlePuertaSala).
+    /// </summary>
+    [MenuItem("Tools/TurnoNocturno/Planta alta/2 - El monstruo entra a las salas (radio y NavMesh)")]
+    public static void MonstruoEnSalas()
+    {
+        if (Application.isPlaying) { Debug.LogError("[PA] Sal de Play Mode primero."); return; }
+        Scene s = SceneManager.GetActiveScene();
+        if (s.path != Level01)
+        {
+            if (s.isDirty) { Debug.LogError("[PA] Guarda la escena abierta primero."); return; }
+            s = EditorSceneManager.OpenScene(Level01, OpenSceneMode.Single);
+        }
+
+        UnityEngine.Object ajustes = AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/NavMeshAreas.asset").FirstOrDefault();
+        if (ajustes != null)
+        {
+            var so = new SerializedObject(ajustes);
+            SerializedProperty agente = so.FindProperty("m_Settings").GetArrayElementAtIndex(0);
+            agente.FindPropertyRelative("agentRadius").floatValue = RadioMonstruo;
+            SerializedProperty manual = agente.FindPropertyRelative("manualCellSize");
+            if (manual != null) manual.boolValue = true;
+            agente.FindPropertyRelative("cellSize").floatValue = RadioMonstruo / 3f;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            AssetDatabase.SaveAssets();
+        }
+
+        EnemyBrain brain = UnityEngine.Object.FindAnyObjectByType<EnemyBrain>(FindObjectsInactive.Include);
+        if (brain != null && brain.TryGetComponent(out NavMeshAgent agent))
+        {
+            var so = new SerializedObject(agent);
+            so.FindProperty("m_Radius").floatValue = RadioMonstruo;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        EditorSceneManager.MarkSceneDirty(s);
+        Dev_SetupPasilloLevel01.HornearNavMesh();
+        string camino = ComprobarCamino() + "; " + Camino(new Vector3(0f, 0.1f, -2.5f), new Vector3(-6f, 0.1f, -4f), "aula 101")
+                        + "; " + Camino(new Vector3(0f, 3.6f, -2.5f), new Vector3(-6f, 3.6f, -4f), "aula 201")
+                        + "; " + Camino(new Vector3(0f, 0.1f, 16.5f), new Vector3(-5f, 0.1f, 15.5f), "baño");
+        EditorSceneManager.SaveScene(s);
+        Debug.Log($"[PA] Monstruo con radio {RadioMonstruo:0.00}. {camino}");
+    }
+
+    const float RadioMonstruo = 0.30f;
+
+    static string Camino(Vector3 desde, Vector3 hasta, string nombre)
+    {
+        if (!NavMesh.SamplePosition(desde, out NavMeshHit a, 1.5f, NavMesh.AllAreas)) return $"{nombre}: sin malla en el pasillo";
+        if (!NavMesh.SamplePosition(hasta, out NavMeshHit b, 1.5f, NavMesh.AllAreas)) return $"{nombre}: SIN malla dentro";
+        var camino = new NavMeshPath();
+        NavMesh.CalculatePath(a.position, b.position, NavMesh.AllAreas, camino);
+        return $"{nombre}: {camino.status}";
     }
 
     /// <summary>¿Hay camino de la planta baja al laboratorio de arriba (a su puerta)?</summary>

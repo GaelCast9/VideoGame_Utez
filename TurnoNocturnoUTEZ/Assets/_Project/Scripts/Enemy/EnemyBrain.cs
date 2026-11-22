@@ -372,6 +372,10 @@ public class EnemyBrain : MonoBehaviour
 
     bool HandleDoorBlocking()
     {
+        // (2026-11-21) las puertas de las salas (PuertaSala): el monstruo ya entra a las salas
+        if (HandlePuertaSala())
+            return true;
+
         if (_waitingDoor != null)
         {
             if (_waitingDoor.IsFullyOpen)
@@ -407,6 +411,50 @@ public class EnemyBrain : MonoBehaviour
         Debug.Log($"[EnemyBrain] Esperando a que abra '{door.name}'...", this);
         return true;
     }
+
+    /// <summary>
+    /// Puertas de sala (2026-11-21). El NavMesh se hornea con las hojas quitadas: pasa por el hueco
+    /// aunque la puerta esté cerrada. El agente no choca con los colliders, así que sin esto
+    /// atravesaría la hoja. Si tiene una cerrada delante, la abre (suena, como al jugador), espera
+    /// a que acabe de girar y sigue. Si tarda más de 2 s, sigue de todos modos.
+    /// </summary>
+    bool HandlePuertaSala()
+    {
+        if (_puertaEsperada != null)
+        {
+            _esperaPuerta -= Time.deltaTime;
+            if (_puertaEsperada.AbiertaDelTodo || _esperaPuerta <= 0f)
+            {
+                _puertaEsperada = null;
+                if (_agent != null && _state != State.Catch)
+                    _agent.isStopped = false;
+                return false;
+            }
+            if (_agent != null) _agent.isStopped = true;
+            return true;
+        }
+
+        Vector3 center = transform.position + transform.forward * doorCheckForward + Vector3.up * 1.0f;
+        Collider[] hits = Physics.OverlapSphere(center, doorCheckRadius, ~0, QueryTriggerInteraction.Ignore);
+        for (int i = 0; i < hits.Length; i++)
+        {
+            PuertaSala p = hits[i].GetComponentInParent<PuertaSala>();
+            if (p == null || p.AbiertaDelTodo) continue;
+            if (!MismoPiso(transform.position, p.transform.position)) continue;
+            Vector3 hacia = p.transform.position - transform.position;
+            hacia.y = 0f;
+            if (hacia.sqrMagnitude > 0.01f && Vector3.Dot(transform.forward, hacia.normalized) < 0.2f) continue;
+            if (!p.AbrirPorMonstruo()) continue;     // con llave: se queda fuera
+            _puertaEsperada = p;
+            _esperaPuerta = 2f;
+            if (_agent != null) _agent.isStopped = true;
+            return true;
+        }
+        return false;
+    }
+
+    PuertaSala _puertaEsperada;
+    float _esperaPuerta;
 
     Door FindBlockingDoor()
     {

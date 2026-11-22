@@ -70,16 +70,32 @@ public class PuertaSala : MonoBehaviour, IInteractable
             NoiseBus.Emit(transform.position, 3f, "door_locked_rattle", gameObject);
             return;
         }
-        StartCoroutine(Girar(!abierta));
+        StartCoroutine(Girar(!abierta, true));
     }
 
-    IEnumerator Girar(bool abrir)
+    /// <summary>Abierta y quieta: el monstruo puede pasar.</summary>
+    public bool AbiertaDelTodo => abierta && !_moviendo;
+
+    /// <summary>
+    /// El monstruo la abre (2026-11-21: el monstruo ya entra a las salas). No pide la sala al
+    /// cargador: si el jugador está lejos, la sala no hace falta (el monstruo camina sobre el
+    /// NavMesh) y cargarla solo para que se descargue al rato sería trabajo de más. Suena igual.
+    /// Devuelve false si está con llave.
+    /// </summary>
+    public bool AbrirPorMonstruo()
+    {
+        if (conLlave) return false;
+        if (!abierta && !_moviendo) StartCoroutine(Girar(true, false));
+        return true;
+    }
+
+    IEnumerator Girar(bool abrir, bool pedirSala)
     {
         _moviendo = true;
 
         // Si detrás hay una sala que todavía no está cargada, se pide y se espera un poco:
         // así nunca se abre a un agujero negro.
-        if (abrir && !string.IsNullOrEmpty(escena) && CargadorSalas.Instancia != null)
+        if (abrir && pedirSala && !string.IsNullOrEmpty(escena) && CargadorSalas.Instancia != null)
         {
             float espera = 0f;
             CargadorSalas.Instancia.Pedir(escena);

@@ -50,6 +50,10 @@ public class LevelCompleteTrigger : MonoBehaviour
             if (!has)
             {
                 Debug.Log($"[LevelCompleteTrigger] {blockedMessage}", this);
+                // (2026-11-21) antes solo iba a la consola: el jugador llegaba a la salida y no
+                // pasaba nada. Ahora lo ve en pantalla.
+                GameplayHud hud = FindAnyObjectByType<GameplayHud>();
+                if (hud != null) hud.ShowFeedback(blockedMessage, 3.5f);
                 return;
             }
         }
