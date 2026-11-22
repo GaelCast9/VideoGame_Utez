@@ -25,6 +25,15 @@ public class ItemPickup : MonoBehaviour, IInteractable
     [Tooltip("Otros ítems que vienen en el mismo montón (p. ej. libro + grapadora + taza).")]
     [SerializeField] List<Inventory.Entry> extraItems = new List<Inventory.Entry>();
 
+    public ItemDefinition Item => item;
+
+    // (2026-11-22) todo lo que se puede recoger brilla un poco (BrilloObjeto)
+    void Start()
+    {
+        if (GetComponent<BrilloObjeto>() == null)
+            gameObject.AddComponent<BrilloObjeto>();
+    }
+
     public string GetPrompt()
     {
         if (!string.IsNullOrWhiteSpace(promptOverride))
