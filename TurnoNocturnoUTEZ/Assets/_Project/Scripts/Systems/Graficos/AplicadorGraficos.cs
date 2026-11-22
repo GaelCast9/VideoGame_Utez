@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
@@ -89,6 +90,15 @@ public class AplicadorGraficos : MonoBehaviour
             AplicarCamaras();
 
         MedirFps();
+
+        // F3 muestra u oculta los FPS en cualquier pantalla (2026-11-22)
+        Keyboard kb = Keyboard.current;
+        ConfigGraficos.Datos d = ConfigGraficos.D;
+        if (kb != null && kb.f3Key.wasPressedThisFrame && d != null)
+        {
+            d.verFps = !d.verFps;
+            ConfigGraficos.Guardar();
+        }
     }
 
     // ------------------------------------------------------------------ cámaras
@@ -197,6 +207,7 @@ public class AplicadorGraficos : MonoBehaviour
         ConfigGraficos.Datos d = ConfigGraficos.D;
         if (d == null || !d.verFps || string.IsNullOrEmpty(_textoFps))
             return;
+        GUI.depth = -100;      // encima de todo: menús, introducción y mapa
 
         _estiloFps ??= new GUIStyle(GUI.skin.label)
         {

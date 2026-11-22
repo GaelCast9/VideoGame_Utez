@@ -116,7 +116,7 @@ public static class PanelGraficos
 
         FilaFps(ref fy, fw, d);
 
-        if (SiNo(ref fy, fw, "Mostrar FPS en pantalla", ref d.verFps, true))
+        if (SiNo(ref fy, fw, "Mostrar FPS en pantalla (F3)", ref d.verFps, true))
             ConfigGraficos.Guardar();
 
         GUI.EndScrollView();

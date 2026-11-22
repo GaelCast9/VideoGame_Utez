@@ -28,7 +28,9 @@ using UnityEngine.Rendering.Universal;
 public static class ConfigGraficos
 {
     const string Clave = "tn_graficos";
-    const int VersionDatos = 1;
+    // 2 (2026-11-22): los FPS se ven desde el inicio (verFps = true); lo guardado en la versión 1
+    // se conserva y solo prende los FPS
+    const int VersionDatos = 2;
 
     [Serializable]
     public class Datos
@@ -54,7 +56,7 @@ public static class ConfigGraficos
         public int modo = -1;        // -1 = no tocar; 0 completa, 1 completa exclusiva, 2 ventana
         public bool vsync = true;
         public int fpsMax;           // 0 = sin límite (solo cuenta sin VSync)
-        public bool verFps;
+        public bool verFps = true;   // se ocultan con F3 o en Opciones → Gráficos
     }
 
     public static Datos D { get; private set; }
@@ -122,6 +124,13 @@ public static class ConfigGraficos
         try
         {
             Datos d = JsonUtility.FromJson<Datos>(json);
+            if (d != null && d.version == 1)
+            {
+                d.version = VersionDatos;
+                d.verFps = true;
+                PlayerPrefs.SetString(Clave, JsonUtility.ToJson(d));
+                PlayerPrefs.Save();
+            }
             if (d == null || d.version != VersionDatos)
                 return null;
             Acotar(d);
