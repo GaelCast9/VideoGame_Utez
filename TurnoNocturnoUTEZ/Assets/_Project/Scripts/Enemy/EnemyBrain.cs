@@ -69,6 +69,17 @@ public class EnemyBrain : MonoBehaviour
     bool _waitingAtSearch;
     float _searchTimer;
 
+    // (2026-11-22, revisión) la persecución ya no es con visión de rayos X: recuerda dónde te vio
+    // por última vez; sin verte te sigue un poco (te oye correr) y luego busca desde ahí
+    [Tooltip("Segundos que te sigue sin verte antes de ponerse a buscar donde te vio por última vez.")]
+    [SerializeField] float memoriaPersecucion = 2f;
+    [Tooltip("Si te vio meterte al escondite hace menos de esto, va directo a ese.")]
+    [SerializeField] float vioEsconderse = 0.6f;
+    [Tooltip("Un ruido de otro piso se oye a través de la losa con esta fracción de su radio.")]
+    [SerializeField] float oidoOtroPiso = 0.35f;
+    Vector3 _ultimaVista;
+    float _ultimaVez = -999f;
+
     public State CurrentState => _state;
 
     public void ApplyDifficultyProfile(EnemyDifficultyProfile profile)
@@ -220,22 +231,35 @@ public class EnemyBrain : MonoBehaviour
 
     void TickChase()
     {
+        // (2026-11-22, revisión) antes buscaba desde tu posición real: el casillero donde te
+        // metías era siempre el más cercano y te sacaba casi siempre. Ahora, si te vio entrar va
+        // directo; si no, busca desde donde te vio por última vez.
         if (IsPlayerHidden())
         {
-            BeginSearch(player.position);
+            bool teVioEntrar = Time.time - _ultimaVez <= vioEsconderse;
+            BeginSearch(teVioEntrar ? player.position : _ultimaVista);
             return;
         }
 
+        bool teVe = CanSeePlayer();
+        if (teVe)
+        {
+            _ultimaVista = player.position;
+            _ultimaVez = Time.time;
+        }
+
         _agent.speed = chaseSpeed;
-        _agent.SetDestination(player.position);
+        // sin verte te sigue un rato (te oye correr); después, a donde te vio por última vez
+        bool teSigue = teVe || Time.time - _ultimaVez <= memoriaPersecucion;
+        _agent.SetDestination(teSigue ? player.position : _ultimaVista);
 
         float dist = HorizontalDistance(transform.position, player.position);
         // (planta alta, 2026-11-21) en planta basta la distancia horizontal, pero con dos pisos el
         // monstruo justo debajo te atrapaba a través del techo: tiene que estar en tu piso
         if (dist <= catchDistance && MismoPiso(transform.position, player.position))
             CatchPlayer();
-        else if (!CanSeePlayer() && dist > viewDistance * 1.25f)
-            BeginSearch(player.position);
+        else if (!teVe && (!teSigue || dist > viewDistance * 1.25f))
+            BeginSearch(_ultimaVista);
     }
 
     void TickSearch()
@@ -495,6 +519,9 @@ public class EnemyBrain : MonoBehaviour
 
         float dist = Vector3.Distance(transform.position, noise.Position);
         float hearRange = noise.Range * hearMultiplier;
+        // (2026-11-22) el oído era pura distancia 3D: un ruido fuerte arriba lo bajaba de piso
+        if (!MismoPiso(transform.position, noise.Position))
+            hearRange *= oidoOtroPiso;
         if (dist > hearRange)
             return;
 
@@ -571,6 +598,12 @@ public class EnemyBrain : MonoBehaviour
             return;
 
         _state = next;
+        // entra a perseguir porque te vio: ese es el último lugar donde te vio
+        if (next == State.Chase && player != null)
+        {
+            _ultimaVista = player.position;
+            _ultimaVez = Time.time;
+        }
         CambioEstado?.Invoke(next);
         if (_agent != null && _agent.isOnNavMesh)
             _agent.isStopped = next == State.Catch;

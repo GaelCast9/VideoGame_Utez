@@ -40,6 +40,6 @@ public class EnemyDifficultyProfile : ScriptableObject
     public float searchDwellTime = 1.6f;
 
     [Header("Activación")]
-    [Tooltip("Segundos al inicio sin patrullar (solo aplica al spawnear en Easy).")]
+    [Tooltip("Segundos al inicio de cada nivel sin patrullar (en las tres dificultades).")]
     public float activationDelay = 12f;
 }

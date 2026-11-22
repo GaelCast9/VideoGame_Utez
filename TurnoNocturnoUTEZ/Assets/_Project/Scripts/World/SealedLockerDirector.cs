@@ -2,7 +2,8 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Por cada BuildingHideZone elige lockers estáticos sellados (rojos).
+/// Por cada BuildingHideZone elige lockers estáticos sellados (con su propio modelo: verde y con
+/// candado; el tinte rojo queda solo si el casillero no trae ese modelo).
 /// Regla recomendada: 1 sellado por cada N lockers del edificio (default N=5).
 /// </summary>
 public class SealedLockerDirector : MonoBehaviour

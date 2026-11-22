@@ -10,7 +10,8 @@ using UnityEngine;
 ///   · las 4 extremidades que tocan el piso (2 brazos que reptan y 2 piernas) se plantan y
 ///     dan pasos en diagonal con IK de dos huesos: la mano se queda pegada al suelo mientras
 ///     el cuerpo avanza y, cuando se aleja demasiado, salta en arco a su nueva posición;
-///   · la cabeza sigue al jugador (cuando lo persigue o lo busca) y el cuello la acompaña;
+///   · la cabeza sigue al jugador cuando lo persigue o lo atrapa (buscando no sabe dónde está) y el
+///     cuello la acompaña; cada estado de la IA tiene además su postura (ver "postura por estado");
 ///   · cola, tentáculos, orejas, alas y respiración con ondas que no se repiten igual.
 ///
 /// No sabe nada de IA: lee cuánto se movió el transform que mueve el NavMeshAgent.

@@ -124,7 +124,7 @@ public class GameplayHud : MonoBehaviour
             "Estamina", new Color(0.35f, 0.75f, 0.4f), _alfaEstamina);
 
         float bateria = _flashlight != null ? _flashlight.CurrentBattery / Mathf.Max(0.01f, _flashlight.MaxBattery) : 0f;
-        // con poca batería la barra late (y la linterna titubea: ver LinternaNervios)
+        // con poca batería la barra late (y la linterna titubea: ver Avistamiento)
         float late = bateria < 0.2f ? 0.55f + 0.45f * Mathf.Abs(Mathf.Sin(Time.unscaledTime * 3.2f)) : 1f;
         DrawBar(20f, Screen.height - 30f, 180f, 16f, bateria, "Batería", new Color(0.85f, 0.75f, 0.25f), _alfaBateria * late);
     }

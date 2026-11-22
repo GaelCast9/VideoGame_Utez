@@ -54,7 +54,7 @@ public class FlashlightController : MonoBehaviour
     public bool IsOn { get; private set; }
     public bool Equipped => _equipped;
 
-    /// <summary>Titubeo de la luz (0..1, 1 = normal): lo mueve LinternaNervios cuando queda poca
+    /// <summary>Titubeo de la luz (0..1, 1 = normal): lo mueve Avistamiento (Terror/Avistamiento.cs) cuando queda poca
     /// batería, cuando el monstruo está cerca y en el susto de verlo. Solo baja la intensidad: no
     /// apaga la linterna ni gasta batería.</summary>
     public float Titubeo { get; set; } = 1f;

@@ -238,6 +238,7 @@ MonoBehaviour:
   minPitch: -80
   maxPitch: 80
   lockCursorOnStart: 1
+  gradosPorSegundoMando: 160
 --- !u!114 &7047156542936345973
 MonoBehaviour:
   m_ObjectHideFlags: 0
