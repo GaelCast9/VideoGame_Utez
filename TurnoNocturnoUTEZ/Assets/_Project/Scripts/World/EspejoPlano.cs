@@ -30,6 +30,13 @@ public class EspejoPlano : MonoBehaviour
 
     static readonly int ReflejoId = Shader.PropertyToID("_ReflejoTex");
 
+    // Opciones de gráficos (2026-11-21), los pone ConfigGraficos:
+    /// <summary>Alto del reflejo (0 = el del componente). Si cambia, la RenderTexture se rehace.</summary>
+    public static int ResolucionGlobal;
+    /// <summary>Renderer de la cámara espejo: el ligero (sin SSAO, que en un reflejo no se nota y
+    /// le obliga a pintar profundidad y normales otra vez). -1 = el que traiga el asset.</summary>
+    public static int RendererGlobal = -1;
+
     Renderer _sup;
     Camera _espejo;
     RenderTexture _rt;
@@ -108,10 +115,19 @@ public class EspejoPlano : MonoBehaviour
 
     void Encender()
     {
+        int alto = ResolucionGlobal > 0 ? ResolucionGlobal : resolucion;
+        if (_rt != null && _rt.height != alto)
+        {
+            if (_espejo != null) _espejo.targetTexture = null;
+            _rt.Release();
+            Destroy(_rt);
+            _rt = null;
+        }
+
         if (_rt == null)
         {
-            int ancho = Mathf.Max(64, Mathf.RoundToInt(resolucion * 16f / 9f));
-            _rt = new RenderTexture(ancho, resolucion, 24, RenderTextureFormat.DefaultHDR)
+            int ancho = Mathf.Max(64, Mathf.RoundToInt(alto * 16f / 9f));
+            _rt = new RenderTexture(ancho, alto, 24, RenderTextureFormat.DefaultHDR)
             {
                 name = "RT_" + name,
                 antiAliasing = 1,
@@ -141,6 +157,9 @@ public class EspejoPlano : MonoBehaviour
             data.renderPostProcessing = false;
         }
 
+        _espejo.targetTexture = _rt;
+        if (RendererGlobal > 0)
+            _espejo.GetUniversalAdditionalCameraData().SetRenderer(RendererGlobal);
         _espejo.enabled = true;
     }
 

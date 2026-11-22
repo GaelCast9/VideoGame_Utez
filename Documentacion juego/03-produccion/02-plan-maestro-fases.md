@@ -92,7 +92,7 @@ Detalle vivo: `02-tecnico/02-arquitectura-unity.md`
 | 3 | Mundo jugable (blockout, puertas, hide…) | **HECHA** ✅ |
 | 4 | Enemigo IA (FSM + NavMesh) | **HECHA** (4.1–4.7 ✅) |
 | 5 | Tres escenarios + progresión (rúbrica) | **HECHA** (5.1–5.5 ✅) |
-| 6 | Menús, UI, victoria/derrota, guardado | **HECHA** (6.1–6.6 ✅) |
+| 6 | Menús, UI, victoria/derrota, guardado | **HECHA** (6.1–6.7 ✅; 6.7 = opciones de gráficos, 2026-11-21) |
 | 7 | Arte Blender + iluminación | **En curso** (7.1–7.6 ✅ + terror ✅ + baños y ala de soporte ✅, siguiente 7.7) |
 | 8 | Audio | **HECHA** (2026-09-18, ronda 7: 8.2–8.4 ✅; 8.1 con los volúmenes del banco) |
 | 9 | Pulido, testing, build `.exe` | Pendiente |
@@ -244,6 +244,7 @@ Guía: `02-tecnico/17-fase5-tres-escenarios.md`
 | 6.4 | Prompt “E — …” + estamina/batería | ✅ |
 | 6.5 | Checkpoints en PCs (GDD §26) | ✅ |
 | 6.6 | Boot scene + GameManager | ✅ |
+| 6.7 | **Opciones de gráficos**: 5 niveles (Muy bajo → Ultra = lo de antes), detección de la PC, menú Opciones → Gráficos | ✅ 2026-11-21 — `02-tecnico/23-opciones-graficos.md` |
 
 **Criterio listo:** Iniciar → jugar → pausar → morir/ganar → volver al menú sin crash. ✅  
 Guía: `02-tecnico/18-fase6-menus-ui-guardado.md`

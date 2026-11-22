@@ -397,6 +397,25 @@ kit** con los menús `Pasillo/Aulas/Props UTEZ`: `Tema/3` (normal) → regenerar
 → `Tema/5` si cambió la geometría. Guía: `Documentacion juego/02-tecnico/22-tema-terror.md`.
 Respaldo de antes del cambio: `_respaldos/2026-09-19_antes_del_terror/` (junto a esta carpeta).
 
+**Opciones de gráficos (2026-11-21): que corra en las PCs del equipo.** Lo de antes quedó como
+**Ultra**, sin tocar. Abajo hay cuatro niveles más (Muy bajo, Bajo, Medio, Alto) y un menú
+`Opciones → Gráficos` (menú principal y pausa) con cada opción suelta. La primera vez que se
+abre el juego, se mira la tarjeta de video y se elige un nivel solo.
+```
+Scripts/Systems/Graficos/NivelesGraficos.cs   los valores de cada nivel (lo único que hay que tocar para afinar)
+Scripts/Systems/Graficos/ConfigGraficos.cs    lo guardado (PlayerPrefs "tn_graficos"), detectar la PC, aplicar
+Scripts/Systems/Graficos/AplicadorGraficos.cs por escena: antialiasing, SSAO, volumen de efectos, contador de FPS
+Scripts/UI/PanelGraficos.cs                   la ventana del menú (OnGUI)
+Scripts/Editor/Dev_Graficos.cs                menú Tools/TurnoNocturno/Gráficos/ (1 crear niveles, 2 informe, 3 olvidar)
+Settings/PC_RPAsset_{MuyBajo,Bajo,Medio,Alto}.asset + PC_Renderer_Ligero.asset (sin SSAO)
+Estáticos nuevos: NieblaVolumetrica.Activa/ResolucionMax/PasosMax, EspejoPlano.ResolucionGlobal,
+                  GestorSombras.LimiteGlobal/TipoGlobal/DistanciaApagadoGlobal, FlashlightController.SombraGlobal
+```
+**Si se cambia PC_RPAsset** (Ultra), hay que volver a correr `Gráficos → 1` para que los otros
+niveles partan de lo nuevo. Guía: `Documentacion juego/02-tecnico/23-opciones-graficos.md`.
+El experimento PSX (ronda 11) sigue aparte en `git stash` ("experimento-psx-baja-calidad"), no
+está aplicado.
+
 ## Convenciones del proyecto que se siguieron
 
 - Arte en `Assets/_Project/Art/{Models,Textures,Materials,Prefabs}`

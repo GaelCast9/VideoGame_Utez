@@ -228,7 +228,22 @@ public class FlashlightController : MonoBehaviour
         flashlightLight.range = range;
         flashlightLight.spotAngle = spotAngle;
         flashlightLight.intensity = onIntensity;
-        flashlightLight.shadows = LightShadows.Soft;
+        flashlightLight.shadows = SombraGlobal;
+    }
+
+    /// <summary>Opciones de gráficos (2026-11-21): la sombra de la linterna (suave en Alto/Ultra,
+    /// dura o ninguna más abajo). La pone ConfigGraficos.</summary>
+    public static LightShadows SombraGlobal = LightShadows.Soft;
+
+    /// <summary>Aplica <see cref="SombraGlobal"/> a las linternas que ya existen (solo la sombra:
+    /// la intensidad la lleva cada una según si está oculta o no).</summary>
+    public static void AplicarSombraATodas()
+    {
+        foreach (FlashlightController f in FindObjectsByType<FlashlightController>(FindObjectsInactive.Include))
+        {
+            if (f.flashlightLight != null)
+                f.flashlightLight.shadows = SombraGlobal;
+        }
     }
 
 #if UNITY_EDITOR

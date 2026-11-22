@@ -5,13 +5,15 @@ using UnityEngine.SceneManagement;
 /// <summary>
 /// Pausa ESC. Clics con Input System (PlayerLook ya no roba el click).
 /// Atajos: 1 Continuar · 2 Guardar · 3 Reiniciar · 4 Opciones · 5 Menú
+/// En Opciones: 1 Volver · 2 HUD · 3 Gráficos (la ventana de gráficos va solo con clic).
 /// </summary>
 public class PauseMenuController : MonoBehaviour
 {
     enum Panel
     {
         Root,
-        Options
+        Options,
+        Graficos
     }
 
     [SerializeField] bool allowPause = true;
@@ -119,22 +121,46 @@ public class PauseMenuController : MonoBehaviour
                 else if (kb.digit5Key.wasPressedThisFrame || kb.numpad5Key.wasPressedThisFrame)
                     DoMainMenu();
             }
-            else if (kb.digit1Key.wasPressedThisFrame || kb.numpad1Key.wasPressedThisFrame || kb.escapeKey.wasPressedThisFrame)
+            else if (_panel == Panel.Options)
             {
-                _panel = Panel.Root;
-            }
-            else if (kb.digit2Key.wasPressedThisFrame || kb.numpad2Key.wasPressedThisFrame)
-            {
-                CambiarHud();
-                SonidosJuego.Clic();
+                if (kb.digit1Key.wasPressedThisFrame || kb.numpad1Key.wasPressedThisFrame || kb.escapeKey.wasPressedThisFrame)
+                {
+                    _panel = Panel.Root;
+                }
+                else if (kb.digit2Key.wasPressedThisFrame || kb.numpad2Key.wasPressedThisFrame)
+                {
+                    CambiarHud();
+                    SonidosJuego.Clic();
+                }
+                else if (kb.digit3Key.wasPressedThisFrame || kb.numpad3Key.wasPressedThisFrame)
+                {
+                    AbrirGraficos();
+                    SonidosJuego.Clic();
+                }
             }
         }
+    }
+
+    void AbrirGraficos()
+    {
+        PanelGraficos.AlAbrir();
+        _panel = Panel.Graficos;
+        Log("→ Gráficos");
     }
 
     void ProcessClickActions()
     {
         if (!_clickPending || !_rectsReady)
             return;
+
+        // La ventana de gráficos funciona solo con GUI.Button (al soltar el clic). Si este clic
+        // propio (al apretar) también actuara, podría cambiar de panel a media pulsación y el
+        // botón que quede debajo recibiría el clic al soltar.
+        if (_panel == Panel.Graficos)
+        {
+            _clickPending = false;
+            return;
+        }
 
         if (_panel == Panel.Root)
         {
@@ -239,6 +265,13 @@ public class PauseMenuController : MonoBehaviour
         if (gm == null || !gm.IsPaused)
             return;
 
+        if (_panel == Panel.Graficos)
+        {
+            if (PanelGraficos.Dibujar())
+                _panel = Panel.Options;
+            return;
+        }
+
         DrawSidePanels();
 
         float w = 300f;
@@ -285,11 +318,18 @@ public class PauseMenuController : MonoBehaviour
             }
 
             // HUD mínimo: lo de la pantalla aparece solo cuando hace falta (HudMinimo)
+            // Nada clicable entre y+142 y y+186: ahí está "Opciones" en el panel de arriba, que
+            // cambia de panel al APRETAR; al SOLTAR, el GUI.Button que quedara debajo recibiría el
+            // clic (antes "Volver" estaba ahí y el panel se cerraba solo).
             _rHud = new Rect(x, y + 100f, w, 34f);
-            _rBack = new Rect(x, y + 142f, w, 34f);
+            _rBack = new Rect(x, y + 230f, w, 34f);
             _rectsReady = true;
             if (SonidosJuego.Boton(_rHud, HudMinimo.Activo ? "HUD: solo cuando hace falta  (2)" : "HUD: siempre visible  (2)"))
                 CambiarHud();
+            GUI.Label(new Rect(x, y + 150f, w, 30f), "Teclas: 1 Volver · 2 HUD · 3 Gráficos");
+            // solo GUI.Button (al soltar): ver ProcessClickActions
+            if (SonidosJuego.Boton(new Rect(x, y + 188f, w, 34f), "Gráficos  (3)"))
+                AbrirGraficos();
             if (SonidosJuego.Boton(_rBack, "Volver  (1)"))
                 _panel = Panel.Root;
         }

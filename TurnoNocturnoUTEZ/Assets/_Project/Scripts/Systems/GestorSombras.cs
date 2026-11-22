@@ -33,6 +33,15 @@ public class GestorSombras : MonoBehaviour
     [Tooltip("Cada cuánto se revisa (s). No hace falta cada frame.")]
     [SerializeField] float intervalo = 0.25f;
 
+    // Opciones de gráficos (2026-11-21), los pone ConfigGraficos. Solo pueden BAJAR lo del
+    // componente: en Ultra queda exactamente como estaba.
+    /// <summary>Tope de lámparas con sombra (-1 = sin tope).</summary>
+    public static int LimiteGlobal = -1;
+    /// <summary>Sombra de las lámparas elegidas: suave (Ultra/Alto) o dura (Medio).</summary>
+    public static LightShadows TipoGlobal = LightShadows.Soft;
+    /// <summary>Tope de la distancia de apagado (0 = sin tope).</summary>
+    public static float DistanciaApagadoGlobal;
+
     readonly List<Light> _luces = new();
     readonly List<LamparaTerror> _parpadeo = new();
     readonly List<int> _orden = new();
@@ -90,15 +99,28 @@ public class GestorSombras : MonoBehaviour
         _orden.Clear();
         for (int i = 0; i < _luces.Count; i++)
         {
-            if (_luces[i] == null) { _sucio = true; continue; }
+            Light l = _luces[i];
+            if (l == null) { _sucio = true; continue; }
+
+            // (2026-11-21) Fuera las que están apagadas por OTRA cosa: con el tema de terror, las
+            // lámparas de la versión normal viven bajo "Pasillo_UTEZ/Luces", que está apagado, y
+            // la más cercana se quedaba con un cupo de sombra sin verse (en el pasillo de inicio,
+            // de 2 cupos se usaba 1). Sí cuentan las de terror que apagó este mismo gestor.
+            Transform padre = l.transform.parent;
+            if (padre != null && !padre.gameObject.activeInHierarchy) continue;
+            if (!l.gameObject.activeSelf && _parpadeo[i] == null) continue;
+
             _orden.Add(i);
         }
 
-        float apagado2 = distanciaApagado * distanciaApagado;
+        float apagado = DistanciaApagadoGlobal > 0f ? Mathf.Min(distanciaApagado, DistanciaApagadoGlobal) : distanciaApagado;
+        float apagado2 = apagado * apagado;
         float sombra2 = distanciaSombra * distanciaSombra;
+        int max = LimiteGlobal >= 0 ? Mathf.Min(maxSombras, LimiteGlobal) : maxSombras;
+        LightShadows tipo = TipoGlobal == LightShadows.None ? LightShadows.Soft : TipoGlobal;
 
         // las N más cercanas, por selección directa (son pocas y no aloja memoria)
-        int cupo = Mathf.Min(maxSombras, _orden.Count);
+        int cupo = Mathf.Min(max, _orden.Count);
         for (int k = 0; k < cupo; k++)
         {
             int mejor = k;
@@ -118,7 +140,7 @@ public class GestorSombras : MonoBehaviour
             float d2 = (l.transform.position - p).sqrMagnitude;
 
             // 1. sombras: solo las del cupo y cerca
-            LightShadows quiere = (j < cupo && d2 < sombra2) ? LightShadows.Soft : LightShadows.None;
+            LightShadows quiere = (j < cupo && d2 < sombra2) ? tipo : LightShadows.None;
             if (l.shadows != quiere) l.shadows = quiere;
 
             // 2. apagado total: solo las lámparas del tema de terror (objeto suelto)

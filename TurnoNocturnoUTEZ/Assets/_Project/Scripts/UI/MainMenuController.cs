@@ -8,7 +8,8 @@ public class MainMenuController : MonoBehaviour
     enum Panel
     {
         Root,
-        Options
+        Options,
+        Graficos
     }
 
     [SerializeField] string gameTitle = "TURNO NOCTURNO: UTEZ";
@@ -29,6 +30,14 @@ public class MainMenuController : MonoBehaviour
 
     void OnGUI()
     {
+        // Opciones → Gráficos: ventana propia, más grande que la del menú
+        if (_panel == Panel.Graficos)
+        {
+            if (PanelGraficos.Dibujar())
+                _panel = Panel.Options;
+            return;
+        }
+
         float w = 360f;
         float x = (Screen.width - w) * 0.5f;
         float y = Screen.height * 0.22f;
@@ -79,10 +88,16 @@ public class MainMenuController : MonoBehaviour
             PlayerPrefs.Save();
         }
 
-        if (SonidosJuego.Boton(new Rect(x, y + 80f, w, 40f), "Borrar checkpoint"))
+        if (SonidosJuego.Boton(new Rect(x, y + 70f, w, 40f), "Gráficos"))
+        {
+            PanelGraficos.AlAbrir();
+            _panel = Panel.Graficos;
+        }
+
+        if (SonidosJuego.Boton(new Rect(x, y + 120f, w, 40f), "Borrar checkpoint"))
             SaveSystem.ClearCheckpoint();
 
-        if (SonidosJuego.Boton(new Rect(x, y + 130f, w, 40f), "Volver"))
+        if (SonidosJuego.Boton(new Rect(x, y + 170f, w, 40f), "Volver"))
             _panel = Panel.Root;
     }
 }

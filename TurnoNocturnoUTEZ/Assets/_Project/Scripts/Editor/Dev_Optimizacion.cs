@@ -151,13 +151,15 @@ public static class Dev_Optimizacion
                 n++;
             }
         }
-        // el presupuesto y el interruptor van en QualitySettings (todas las calidades)
+        // el presupuesto y el interruptor van en QualitySettings (todas las calidades). Desde las
+        // opciones de gráficos (2026-11-21) cada nivel trae el suyo (NivelesGraficos.Bases).
         int antes = QualitySettings.GetQualityLevel();
         for (int q = 0; q < QualitySettings.names.Length; q++)
         {
             QualitySettings.SetQualityLevel(q, false);
             QualitySettings.streamingMipmapsActive = true;
-            QualitySettings.streamingMipmapsMemoryBudget = q == 0 ? 192f : 384f;
+            float presupuesto = NivelesGraficos.PresupuestoPara(QualitySettings.names[q]);
+            QualitySettings.streamingMipmapsMemoryBudget = presupuesto > 0f ? presupuesto : 384f;
             QualitySettings.streamingMipmapsMaxLevelReduction = 2;
             QualitySettings.streamingMipmapsAddAllCameras = true;
             QualitySettings.streamingMipmapsMaxFileIORequests = 512;
@@ -165,7 +167,7 @@ public static class Dev_Optimizacion
         QualitySettings.SetQualityLevel(antes, true);
         AssetDatabase.SaveAssets();
         Debug.Log($"[Opt] Streaming de mipmaps: {n} texturas cambiadas ({ya} ya lo tenían). " +
-                  "Presupuesto 384 MB en PC, 192 en Mobile.");
+                  "Presupuesto: el de cada nivel de gráficos (128 MB en Muy bajo ... 384 en Ultra).");
     }
 
     // ------------------------------------------------------------------ 3. gestor de sombras

@@ -27,6 +27,16 @@ public class NieblaVolumetrica : ScriptableRendererFeature
     [Tooltip("Resolución de los rayos respecto a la pantalla (0.5 = la mitad).")]
     [Range(0.25f, 1f)] public float resolucion = 0.5f;
 
+    // Opciones de gráficos (2026-11-21): topes que pone ConfigGraficos según la calidad elegida.
+    // Son estáticos a propósito: así no se escribe el renderer (es un asset). Por defecto no topan
+    // nada, que es lo que se ve en el editor y en Ultra.
+    /// <summary>false = no se dibuja la niebla (calidad "Apagada").</summary>
+    public static bool Activa = true;
+    /// <summary>Tope de la resolución de los rayos (se usa el menor entre esto y <see cref="resolucion"/>).</summary>
+    public static float ResolucionMax = 1f;
+    /// <summary>Tope de pasos por rayo (se usa el menor entre esto y los del perfil).</summary>
+    public static int PasosMax = 64;
+
     Material _material;
     Texture3D _ruido;
     PasoNiebla _paso;
@@ -56,6 +66,8 @@ public class NieblaVolumetrica : ScriptableRendererFeature
         CameraType tipo = renderingData.cameraData.cameraType;
         if (tipo == CameraType.Preview || tipo == CameraType.Reflection)
             return;
+        if (!Activa)
+            return;
 
         NieblaTerror n = VolumeManager.instance.stack.GetComponent<NieblaTerror>();
         if (n == null || !n.IsActive())
@@ -79,10 +91,10 @@ public class NieblaVolumetrica : ScriptableRendererFeature
         _material.SetFloat(Ids.Jirones, n.jirones.value);
         _material.SetFloat(Ids.Velocidad, n.velocidad.value);
         _material.SetFloat(Ids.Distancia, n.distancia.value);
-        _material.SetFloat(Ids.Pasos, n.pasos.value);
+        _material.SetFloat(Ids.Pasos, Mathf.Min(n.pasos.value, Mathf.Max(4, PasosMax)));
         _material.SetFloat(Ids.Cuadro, Time.frameCount % 64);
 
-        _paso.Configurar(_material, resolucion);
+        _paso.Configurar(_material, Mathf.Clamp(Mathf.Min(resolucion, ResolucionMax), 0.2f, 1f));
         _paso.ConfigureInput(ScriptableRenderPassInput.Depth);
         renderer.EnqueuePass(_paso);
     }
