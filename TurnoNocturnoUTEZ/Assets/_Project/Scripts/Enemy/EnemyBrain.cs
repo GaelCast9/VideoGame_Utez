@@ -557,7 +557,7 @@ public class EnemyBrain : MonoBehaviour
         _agent.isStopped = true;
         Debug.Log("[EnemyBrain] ¡Jugador atrapado! GAME OVER", this);
 
-        GameOverDirector.TriggerGameOver("La entidad te atrapó.");
+        GameOverDirector.TriggerGameOver("Nadie más estaba de turno esta noche.");
     }
 
     /// <summary>Cambió de estado (el nuevo): lo usan los sonidos (grito al perseguir, rugido al

@@ -88,10 +88,8 @@ public class Interactor : MonoBehaviour
         if (!showPrompt || string.IsNullOrEmpty(_prompt))
             return;
 
-        const float width = 420f;
-        const float height = 36f;
-        Rect rect = new Rect((Screen.width - width) * 0.5f, Screen.height * 0.72f, width, height);
-        GUI.Box(rect, _prompt);
+        TemaUI.PartirAviso(_prompt, out string tecla, out string texto);
+        TemaUI.Aviso(new Rect(0f, Screen.height * 0.72f, Screen.width, 36f), tecla, texto);
     }
 
     void OnDrawGizmosSelected()

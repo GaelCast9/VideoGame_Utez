@@ -141,6 +141,14 @@ public class SonidosJuego : MonoBehaviour
         return true;
     }
 
+    /// <summary>Igual, con un estilo propio (los botones grandes del menú, 2026-11-22).</summary>
+    public static bool Boton(Rect r, string texto, GUIStyle estilo)
+    {
+        if (!GUI.Button(r, texto, estilo)) return false;
+        Clic();
+        return true;
+    }
+
     void Awake()
     {
         _b = BancoSonidos.Cargar();

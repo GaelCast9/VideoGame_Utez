@@ -283,6 +283,7 @@ public class InventarioUI : MonoBehaviour
 
     void OnGUI()
     {
+        TemaUI.Usar();
         if (_inventory == null)
             return;
         GameManager gm = GameManager.Instance;

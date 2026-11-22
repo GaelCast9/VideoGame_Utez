@@ -191,7 +191,7 @@ public static class Dev_PlantaAltaJuego
             {
                 "1. Sube a la planta alta",
                 "2. Consigue la llave en el laboratorio de arriba",
-                "3. Baja y sal por el EXIT del pasillo → Level_02",
+                "3. Baja y sal por el EXIT del pasillo: ahí empieza el nivel 2",
             };
             lineas.arraySize = t.Length;
             for (int i = 0; i < t.Length; i++) lineas.GetArrayElementAtIndex(i).stringValue = t[i];

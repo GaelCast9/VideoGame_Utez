@@ -15,6 +15,10 @@ public class GameplayHud : MonoBehaviour
     string _feedback;
     float _feedbackUntil;
     bool _feedbackIsLevelBanner;
+    // (2026-11-22) el letrero del nivel cuenta su tiempo desde que el juego corre fluido: los
+    // primeros cuadros de un nivel tardan segundos (compilan sombreadores) y se lo comían entero
+    float _bannerSegundos;
+    int _cuadrosFluidos;
 
     // HUD mínimo (HudMinimo): las barras solo cuando dicen algo
     float _alfaEstamina = 1f, _alfaBateria = 1f;
@@ -35,6 +39,16 @@ public class GameplayHud : MonoBehaviour
         float t = Time.unscaledTime;
         float dt = Time.unscaledDeltaTime;
         bool minimo = HudMinimo.Activo;
+
+        if (_bannerSegundos > 0f)
+        {
+            _cuadrosFluidos = dt < 0.1f ? _cuadrosFluidos + 1 : 0;
+            if (_cuadrosFluidos >= 5)
+            {
+                _feedbackUntil = t + _bannerSegundos;
+                _bannerSegundos = 0f;
+            }
+        }
 
         // estamina: mientras se gasta o se recupera, y un poco después
         float estamina = _motor != null ? _motor.CurrentStamina / Mathf.Max(0.01f, _motor.MaxStamina) : 1f;
@@ -65,18 +79,22 @@ public class GameplayHud : MonoBehaviour
     {
         _feedback = message;
         _feedbackUntil = Time.unscaledTime + seconds;
+        _bannerSegundos = 0f;
         _feedbackIsLevelBanner = false;
     }
 
     public void ShowLevelBanner(string levelName, float seconds = 2.8f)
     {
         _feedback = string.IsNullOrEmpty(levelName) ? "Nivel" : levelName;
-        _feedbackUntil = Time.unscaledTime + seconds;
+        _feedbackUntil = float.MaxValue;          // hasta que el juego corra fluido (ver Update)
+        _bannerSegundos = seconds;
+        _cuadrosFluidos = 0;
         _feedbackIsLevelBanner = true;
     }
 
     void OnGUI()
     {
+        TemaUI.Usar();
         GameManager gm = GameManager.Instance;
         bool paused = gm != null && gm.IsPaused;
 
@@ -93,9 +111,9 @@ public class GameplayHud : MonoBehaviour
         string prompt = _interactor != null && !InventarioUI.IsOpen ? _interactor.CurrentPrompt : string.Empty;
         if (!string.IsNullOrEmpty(prompt))
         {
-            float width = 440f;
-            Rect rect = new Rect((Screen.width - width) * 0.5f, Screen.height * 0.72f, width, 36f);
-            GUI.Box(rect, prompt);
+            // (2026-11-22) sin caja: la tecla dibujada como tecla y el texto con sombra
+            TemaUI.PartirAviso(prompt, out string tecla, out string texto);
+            TemaUI.Aviso(new Rect(0f, Screen.height * 0.72f, Screen.width, 36f), tecla, texto);
         }
 
         if (!showResourceBars)
@@ -113,19 +131,29 @@ public class GameplayHud : MonoBehaviour
 
     void DrawAlert()
     {
-        float width = _feedbackIsLevelBanner ? 420f : 480f;
-        float height = _feedbackIsLevelBanner ? 64f : 44f;
+        // (2026-11-22) el letrero del nivel va en máquina de escribir, sin caja; los avisos, en una
+        // franja oscura con la marca vino a la izquierda y de alto según el texto
+        if (_feedbackIsLevelBanner)
+        {
+            var titulo = new GUIStyle(TemaUI.Titulo) { fontSize = 36, alignment = TextAnchor.MiddleCenter, wordWrap = true };
+            Rect r = new Rect(20f, Screen.height * 0.13f, Screen.width - 40f, 60f);
+            TemaUI.ConSombra(r, _feedback, titulo);
+            TemaUI.Raya(Screen.width * 0.5f - 170f, r.yMax + 2f, 340f);
+            return;
+        }
+        var estilo = new GUIStyle(GUI.skin.label)
+        {
+            alignment = TextAnchor.MiddleCenter, fontSize = 19, font = TemaUI.FuenteFuerte, wordWrap = true,
+        };
+        float width = Mathf.Min(640f, Screen.width - 40f);
+        float height = estilo.CalcHeight(new GUIContent(_feedback), width - 44f) + 20f;
         Rect box = new Rect((Screen.width - width) * 0.5f, Screen.height * 0.16f, width, height);
         GUI.Box(box, GUIContent.none);
-
-        GUIStyle style = new GUIStyle(GUI.skin.label)
-        {
-            alignment = TextAnchor.MiddleCenter,
-            fontStyle = FontStyle.Bold,
-            fontSize = _feedbackIsLevelBanner ? 22 : 15,
-            wordWrap = true
-        };
-        GUI.Label(new Rect(box.x + 10f, box.y + 6f, box.width - 20f, box.height - 12f), _feedback, style);
+        Color antes = GUI.color;
+        GUI.color = TemaUI.Vino;
+        GUI.DrawTexture(new Rect(box.x, box.y, 4f, box.height), Texture2D.whiteTexture);
+        GUI.color = antes;
+        GUI.Label(new Rect(box.x + 22f, box.y + 10f, box.width - 44f, height - 20f), _feedback, estilo);
     }
 
     static void DrawBar(float x, float y, float w, float h, float fill01, string label, Color color, float alfa = 1f)
@@ -139,7 +167,7 @@ public class GameplayHud : MonoBehaviour
         GUI.color = new Color(color.r, color.g, color.b, color.a * alfa);
         GUI.DrawTexture(new Rect(x + 2f, y + 2f, (w - 4f) * fill01, h - 4f), Texture2D.whiteTexture);
         GUI.color = new Color(1f, 1f, 1f, alfa);
-        GUI.Label(new Rect(x + w + 8f, y - 2f, 120f, 20f), label);
+        TemaUI.ConSombra(new Rect(x + w + 8f, y - 3f, 120f, 22f), label, TemaUI.Nota, alfa);
         GUI.color = prev;
     }
 }

@@ -337,7 +337,7 @@ riesgos serios son estos: **nunca se había hecho un `.exe`**, que es condición
 | 1 | **Primer build `.exe` + limpieza** (fuera SampleScene y restos de prueba, avisos obsoletos, scripts viejos que pisan la lista del build) | Build y estabilidad 7 pts + condición mínima |
 | 2 | **Nivel 2 — Apagón**: el mismo edificio a oscuras, luces de emergencia, monstruo más rápido, el fusible en el ala de Soporte. Reemplaza el bloque gris. ✅ 2026-11-21 (`02-tecnico/25-nivel2-apagon.md`), junto con **el monstruo que entra a las salas** | Materiales/iluminación, diseño 3D, "segundo nivel que modifique la experiencia" |
 | 3 | **Nivel 3 — Exterior (7.7)**: vestíbulo → estacionamiento → portón, con el exterior de Blender. ✅ 2026-11-21 (`02-tecnico/26-nivel3-exterior.md`) | Ídem + cierre de la run |
-| 4 | **Interfaz con identidad**: un tema propio para menús y HUD, y el menú principal con el pasillo de fondo | UI coherente con el arte (2 pts), legibilidad |
+| 4 | **Interfaz con identidad**: un tema propio para menús y HUD, y el menú principal con el pasillo de fondo. ✅ 2026-11-22 (`02-tecnico/27-interfaz-tema.md`) | UI coherente con el arte (2 pts), legibilidad |
 | 5 | **Animaciones (7.x)**: estados claros del monstruo, puertas y manos | Modelos y animaciones (6 pts) |
 | 6 | **Bugs y balance (9.1-9.2)** con lo que reporte el equipo jugando el `.exe` | Estabilidad |
 | 7 | **GDD definitivo, checklist de rúbrica, roles y guía de defensa (D, 9.4)** | Defensa individual 5 pts + 30 % en preguntas |
@@ -368,7 +368,10 @@ riesgos serios son estos: **nunca se había hecho un `.exe`**, que es condición
 - 2026-11-21, segunda parte: el **nivel 2 (Apagón)** y el **nivel 3 (el estacionamiento, con el
   exterior de Blender)** reemplazan los bloques grises. Las tres partes de la run ya son
   Docencia 4. Además se arreglaron los cierres del editor: el GPU Resident Drawer quedó apagado.
-- Siguiente: el paso 4 de la "Recta final" (interfaz con identidad).
+- 2026-11-22: **interfaz con identidad**. Una piel propia (vino UTEZ, hueso, fluorescente; Special
+  Elite y Barlow Condensed) para menús, pausa, HUD y pantallas finales, y el menú principal con el
+  pasillo de terror de fondo.
+- Siguiente: el paso 5 de la "Recta final" (animaciones).
 
 ## Estado al 2026-09-09 (histórico)
 

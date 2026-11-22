@@ -727,7 +727,7 @@ public static class Dev_TemaTerror
     /// que parpadea y alguna que intenta prender. En las demás salas, al azar (siempre igual).</summary>
     static Estado EstadoLampara(string escena, Vector3 p)
     {
-        if (escena == "Level_01")
+        if (escena == "Level_01" || escena == "MainMenu")      // el menú copia el pasillo de Level_01 (2026-11-22)
         {
             int x = Mathf.RoundToInt(p.x);
             float z = Mathf.Round(p.z * 2f) / 2f;

@@ -265,6 +265,9 @@ public class PauseMenuController : MonoBehaviour
         if (gm == null || !gm.IsPaused)
             return;
 
+        TemaUI.Usar();
+        TemaUI.Velo(new Color(0.01f, 0.01f, 0.015f, 0.62f));       // el juego queda atrás, oscuro
+
         if (_panel == Panel.Graficos)
         {
             if (PanelGraficos.Dibujar())
@@ -340,51 +343,80 @@ public class PauseMenuController : MonoBehaviour
         LevelObjectiveHud levelHud = FindAnyObjectByType<LevelObjectiveHud>();
         ObjectiveTracker tracker = FindAnyObjectByType<ObjectiveTracker>();
 
-        float panelW = 300f;
+        float panelW = 320f;
         float leftX = 24f;
         float rightX = Screen.width - panelW - 24f;
         float top = 80f;
 
+        // (2026-11-22) las líneas se ajustan al ancho: antes las largas se cortaban
+        var texto = new GUIStyle(GUI.skin.label) { wordWrap = true, fontSize = 16 };
+        var tituloNivel = new GUIStyle(GUI.skin.label) { fontSize = 19, font = TemaUI.FuenteFuerte, wordWrap = true };
+        float interior = panelW - 28f;
+
         string title = levelHud != null ? levelHud.LevelTitle : SceneManager.GetActiveScene().name;
         string[] levelLines = levelHud != null ? levelHud.Lines : null;
-        float leftH = 48f + (levelLines != null ? levelLines.Length * 22f : 22f);
-        GUI.Box(new Rect(leftX, top, panelW, leftH), "NIVEL");
-        GUI.Label(new Rect(leftX + 12f, top + 28f, panelW - 24f, 22f), title);
+        float alturaTitulo = tituloNivel.CalcHeight(new GUIContent(title), interior);
+        float leftH = 40f + alturaTitulo + 8f;
+        if (levelLines != null)
+            foreach (string l in levelLines) leftH += texto.CalcHeight(new GUIContent(l), interior) + 6f;
+        GUI.Box(new Rect(leftX, top, panelW, leftH + 6f), "NIVEL");
+        GUI.Label(new Rect(leftX + 14f, top + 32f, interior, alturaTitulo), title, tituloNivel);
         if (levelLines != null)
         {
-            float ly = top + 52f;
-            for (int i = 0; i < levelLines.Length; i++)
+            float ly = top + 40f + alturaTitulo + 8f;
+            foreach (string l in levelLines)
             {
-                GUI.Label(new Rect(leftX + 12f, ly, panelW - 24f, 20f), levelLines[i]);
-                ly += 22f;
+                float h = texto.CalcHeight(new GUIContent(l), interior);
+                GUI.Label(new Rect(leftX + 14f, ly, interior, h), l, texto);
+                ly += h + 6f;
             }
         }
 
-        float rightH = tracker != null ? 48f + 4 * 24f : leftH;
-        GUI.Box(new Rect(rightX, top, panelW, rightH), "OBJETIVOS");
-        float ry = top + 28f;
+        // objetivos del nivel en el que estás (antes salía siempre la llave del nivel 1)
+        var objetivos = new System.Collections.Generic.List<(bool, string)>();
         if (tracker != null)
         {
-            DrawObj(ref ry, rightX, panelW, tracker.HasKey, "1. Conseguir llave (laboratorio de arriba)");
-            DrawObj(ref ry, rightX, panelW, tracker.HasFuse, "2. Conseguir fusible");
-            DrawObj(ref ry, rightX, panelW, tracker.PowerRestored, "3. Restaurar energía");
-            DrawObj(ref ry, rightX, panelW, tracker.Escaped, "4. Escapar por el portón");
-        }
-        else if (levelLines != null)
-        {
-            for (int i = 0; i < levelLines.Length; i++)
+            switch (SceneManager.GetActiveScene().name)
             {
-                GUI.Label(new Rect(rightX + 12f, ry, panelW - 24f, 20f), levelLines[i]);
-                ry += 22f;
+                case "Level_01":
+                    objetivos.Add((tracker.HasKey, "Conseguir la llave (laboratorio de arriba)"));
+                    objetivos.Add((false, "Salir por la puerta lateral (EXIT)"));
+                    break;
+                case "Level_02":
+                    objetivos.Add((tracker.HasFuse, "Conseguir el fusible (bodega del ala de Soporte)"));
+                    objetivos.Add((false, "Salir por el acceso principal"));
+                    break;
+                case "Level_03":
+                    objetivos.Add((tracker.HasFuse, "Traer el fusible"));
+                    objetivos.Add((tracker.PowerRestored, "Darle corriente al portón (gabinete, esquina noreste)"));
+                    objetivos.Add((tracker.Escaped, "Cruzar el portón"));
+                    break;
+                default:
+                    objetivos.Add((tracker.HasKey, "Conseguir llave"));
+                    objetivos.Add((tracker.HasFuse, "Conseguir fusible"));
+                    objetivos.Add((tracker.PowerRestored, "Restaurar energía"));
+                    objetivos.Add((tracker.Escaped, "Escapar"));
+                    break;
             }
         }
+        float rightH = 40f;
+        foreach (var (_, t) in objetivos) rightH += texto.CalcHeight(new GUIContent(t), interior - 24f) + 8f;
+        GUI.Box(new Rect(rightX, top, panelW, Mathf.Max(rightH, 64f)), "OBJETIVOS");
+        float ry = top + 34f;
+        foreach (var (hecho, t) in objetivos)
+            DrawObj(ref ry, rightX, panelW, hecho, t, texto);
     }
 
-    static void DrawObj(ref float y, float x, float w, bool done, string text)
+    static void DrawObj(ref float y, float x, float w, bool done, string text, GUIStyle estilo)
     {
-        string mark = done ? "[x]" : "[ ]";
-        GUI.Label(new Rect(x + 12f, y, w - 24f, 22f), $"{mark} {text}");
-        y += 24f;
+        float interior = w - 28f - 24f;
+        float h = estilo.CalcHeight(new GUIContent(text), interior);
+        TemaUI.Casilla(new Rect(x + 14f, y + 4f, 14f, 14f), done);
+        Color antes = GUI.color;
+        if (done) GUI.color = new Color(antes.r, antes.g, antes.b, 0.6f);      // lo hecho queda atrás
+        GUI.Label(new Rect(x + 14f + 24f, y, interior, h), text, estilo);
+        GUI.color = antes;
+        y += h + 8f;
     }
 
     void Log(string msg)

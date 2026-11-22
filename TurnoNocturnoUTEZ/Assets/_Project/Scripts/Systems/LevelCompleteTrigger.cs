@@ -14,7 +14,6 @@ public class LevelCompleteTrigger : MonoBehaviour
 
     [Header("Mensaje")]
     [SerializeField] string completeTitle = "NIVEL COMPLETO";
-    [SerializeField] string completeHint = "Pulsa E o ESPACIO para continuar";
 
     [Header("Flujo 5.4")]
     [Tooltip("Vacío = no carga otra escena (solo reinicio con R).")]
@@ -109,18 +108,42 @@ public class LevelCompleteTrigger : MonoBehaviour
         }
     }
 
+    // (2026-11-22) tarjeta de capítulo: la pantalla se va a negro y aparece el nombre del nivel
+    // que sigue; una raya fina marca cuánto falta para seguir solo
     void OnGUI()
     {
         if (!_completed)
             return;
 
-        Rect box = new Rect(Screen.width * 0.5f - 220f, Screen.height * 0.36f, 440f, 110f);
-        GUI.Box(box, completeTitle);
+        TemaUI.Usar();
+        float total = Mathf.Max(0.01f, autoContinueSeconds);
+        float t = Mathf.Clamp01(1f - (_continueAt - Time.unscaledTime) / total);
+        TemaUI.Velo(new Color(0.005f, 0.005f, 0.008f, Mathf.Clamp01(t * 3f) * 0.96f));
 
-        string hint = string.IsNullOrEmpty(nextSceneName)
-            ? "Pulsa R para reiniciar este nivel"
-            : completeHint + "\n(R reinicia este nivel)";
+        float ancho = TemaUI.Escalar(out float alto);
+        float a = Mathf.Clamp01(t * 2.5f - 0.2f);
+        Color antes = GUI.color;
+        GUI.color = new Color(1f, 1f, 1f, a);
 
-        GUI.Label(new Rect(box.x + 20f, box.y + 40f, 400f, 55f), hint);
+        var encabezado = new GUIStyle(TemaUI.Encabezado) { alignment = TextAnchor.MiddleCenter, fontSize = 18 };
+        TemaUI.ConSombra(new Rect(0f, alto * 0.36f, ancho, 28f), completeTitle.ToUpperInvariant(), encabezado);
+
+        bool sigue = !string.IsNullOrEmpty(nextSceneName);
+        string siguiente = sigue ? TemaUI.NombreNivel(nextSceneName) : "Fin";
+        var titulo = new GUIStyle(TemaUI.Titulo) { fontSize = 64, alignment = TextAnchor.MiddleCenter };
+        TemaUI.ConSombra(new Rect(0f, alto * 0.36f + 34f, ancho, 90f), siguiente, titulo);
+
+        // la raya avanza con la cuenta para seguir solo
+        float raya = 420f;
+        TemaUI.Raya(ancho * 0.5f - raya * 0.5f, alto * 0.36f + 134f, raya * (sigue ? t : 1f), a);
+
+        var nota = new GUIStyle(TemaUI.Nota) { alignment = TextAnchor.MiddleCenter };
+        // texto fijo: el "completeHint" que traían las escenas se copió de nivel en nivel y nombraba
+        // la escena equivocada ("→ Level_02" al salir del nivel 2)
+        string hint = sigue ? "E / Espacio: seguir ya   ·   R: repetir este nivel" : "R: repetir este nivel";
+        TemaUI.ConSombra(new Rect(0f, alto * 0.36f + 150f, ancho, 26f), hint, nota);
+
+        GUI.color = antes;
+        TemaUI.SinEscala();
     }
 }

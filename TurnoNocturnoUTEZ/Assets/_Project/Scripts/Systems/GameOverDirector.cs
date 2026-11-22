@@ -38,6 +38,7 @@ public class GameOverDirector : MonoBehaviour
     public void Show(string reason)
     {
         isGameOver = true;
+        _desde = -1f;
         message = string.IsNullOrEmpty(reason) ? "GAME OVER" : reason;
         Time.timeScale = 0f;
         Cursor.lockState = CursorLockMode.None;
@@ -72,15 +73,52 @@ public class GameOverDirector : MonoBehaviour
         }
     }
 
+    // (2026-11-22) pantalla con el tema: velo que entra con un golpe rojo, el título grande que
+    // tiembla poco y dos botones (además de las teclas de siempre)
+    float _desde = -1f;
+
     void OnGUI()
     {
         if (!isGameOver)
             return;
+        if (_desde < 0f) _desde = Time.unscaledTime;
+        float t = Time.unscaledTime - _desde;
 
-        Rect box = new Rect(Screen.width * 0.5f - 180f, Screen.height * 0.4f, 360f, 110f);
-        GUI.Box(box, "GAME OVER");
-        GUI.Label(new Rect(box.x + 20f, box.y + 30f, 320f, 24f), message);
-        GUI.Label(new Rect(box.x + 20f, box.y + 55f, 320f, 24f), "R — Reintentar");
-        GUI.Label(new Rect(box.x + 20f, box.y + 75f, 320f, 24f), "E / M — Menú principal");
+        TemaUI.Usar();
+        float rojo = Mathf.Clamp01(1f - t / 0.9f);
+        TemaUI.Velo(new Color(0.02f + 0.30f * rojo, 0.005f, 0.008f, Mathf.Clamp01(t / 0.5f) * 0.88f));
+
+        float ancho = TemaUI.Escalar(out float alto);
+        float a = Mathf.Clamp01((t - 0.35f) / 0.8f);
+        Color antes = GUI.color;
+        GUI.color = new Color(1f, 1f, 1f, a);
+
+        var titulo = new GUIStyle(TemaUI.Titulo) { fontSize = 96, alignment = TextAnchor.MiddleCenter, normal = { textColor = TemaUI.Peligro } };
+        float temblor = Mathf.Max(0f, 1.2f - t) * 4f;
+        Rect rt = new Rect(0f, alto * 0.30f, ancho, 120f);
+        rt.x += (Mathf.PerlinNoise(t * 30f, 0f) - 0.5f) * temblor;
+        rt.y += (Mathf.PerlinNoise(0f, t * 30f) - 0.5f) * temblor;
+        TemaUI.ConSombra(rt, "TE ENCONTRÓ", titulo);
+
+        string razon = message == "GAME OVER" ? "El turno de noche terminó antes de tiempo." : message;
+        var sub = new GUIStyle(TemaUI.Subtitulo) { alignment = TextAnchor.MiddleCenter, fontSize = 22 };
+        TemaUI.ConSombra(new Rect(0f, alto * 0.30f + 120f, ancho, 34f), razon, sub);
+        TemaUI.Raya(ancho * 0.5f - 210f, alto * 0.30f + 166f, 420f, a);
+
+        const float w = 300f, h = 54f;
+        float y = alto * 0.30f + 200f;
+        var boton = new GUIStyle(GUI.skin.button) { fontSize = 22 };
+        GUI.enabled = a > 0.9f;
+        if (SonidosJuego.Boton(new Rect(ancho * 0.5f - w - 10f, y, w, h), "Reintentar  (R)", boton))
+        {
+            Time.timeScale = 1f;
+            GameManager.Ensure().RestartCurrentScene();
+        }
+        if (SonidosJuego.Boton(new Rect(ancho * 0.5f + 10f, y, w, h), "Menú principal  (M)", boton))
+            GameManager.Ensure().LoadMainMenu();
+        GUI.enabled = true;
+
+        GUI.color = antes;
+        TemaUI.SinEscala();
     }
 }

@@ -172,6 +172,7 @@ public class DifficultyDirector : MonoBehaviour
     {
         if (!showAlert || Time.unscaledTime > _alertUntil || string.IsNullOrEmpty(_alertTitle))
             return;
+        TemaUI.Usar();
 
         const float width = 560f;
         const float height = 72f;

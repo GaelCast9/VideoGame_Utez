@@ -90,7 +90,7 @@ public static class Dev_Nivel2Apagon
             {
                 "1. Se fue la luz: busca el fusible en la bodega del ala de Soporte",
                 "2. Cuida la batería: solo quedan las luces de emergencia",
-                "3. Sal por el acceso principal del vestíbulo → Level_03",
+                "3. Sal por el acceso principal del vestíbulo: afuera sigue el nivel 3",
             };
             SerializedProperty lineas = so.FindProperty("lines");
             lineas.arraySize = t.Length;
