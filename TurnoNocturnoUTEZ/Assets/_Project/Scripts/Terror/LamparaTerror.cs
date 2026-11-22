@@ -22,6 +22,8 @@ public class LamparaTerror : MonoBehaviour
     public Renderer tubo;
     [Tooltip("A esta distancia del monstruo la lámpara parpadea sola.")]
     public float radioMonstruo = 7f;
+    [Tooltip("Afuera (farolas del nivel 3): no hay pisos; cuenta solo la distancia en planta.")]
+    public bool alAireLibre;
 
     static readonly int EmisionId = Shader.PropertyToID("_EmissionColor");
     static readonly List<Transform> Monstruos = new();
@@ -47,8 +49,17 @@ public class LamparaTerror : MonoBehaviour
         _luz = GetComponent<Light>();
         _intensidad = _luz.intensity;
         _semilla = Random.value * 100f;
-        if (tubo != null && tubo.sharedMaterial != null && tubo.sharedMaterial.HasProperty(EmisionId))
-            _emision = tubo.sharedMaterial.GetColor(EmisionId);
+        if (tubo != null)
+        {
+            // (2026-11-21) una farola es poste + globo en un solo renderer: el brillo sale del
+            // material que tiene la emisión prendida, no del primero
+            Material fuente = null;
+            foreach (Material m in tubo.sharedMaterials)
+                if (m != null && m.HasProperty(EmisionId) && m.IsKeywordEnabled("_EMISSION")) { fuente = m; break; }
+            if (fuente == null) fuente = tubo.sharedMaterial;
+            if (fuente != null && fuente.HasProperty(EmisionId))
+                _emision = fuente.GetColor(EmisionId);
+        }
         _mpb = new MaterialPropertyBlock();
         _hasta = Time.time + Random.Range(0.5f, 4f);
         if (modo == Modo.Muriendo) _prendida = false;
@@ -162,9 +173,17 @@ public class LamparaTerror : MonoBehaviour
         // le queda a menos de un metro, pero ya no está en ese piso. Piso = altura / 3.50.
         int piso = Mathf.FloorToInt(p.y / 3.5f);
         foreach (Transform m in Monstruos)
-            if (m != null && Mathf.FloorToInt((m.position.y + 0.5f) / 3.5f) == piso
-                && (m.position - p).sqrMagnitude < r2)
+        {
+            if (m == null) continue;
+            Vector3 d = m.position - p;
+            if (alAireLibre)
+            {
+                d.y = 0f;
+                if (d.sqrMagnitude < r2) return true;
+            }
+            else if (Mathf.FloorToInt((m.position.y + 0.5f) / 3.5f) == piso && d.sqrMagnitude < r2)
                 return true;
+        }
         return false;
     }
 }

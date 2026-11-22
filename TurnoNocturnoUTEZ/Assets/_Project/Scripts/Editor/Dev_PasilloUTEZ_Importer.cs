@@ -25,10 +25,17 @@ public class Dev_PasilloUTEZ_Importer : AssetPostprocessor
     public const string TexRootBasura   = "Assets/_Project/Art/Terror/Textures/Basura/";
     public const string ModelRootBasura = "Assets/_Project/Art/Terror/Models/Basura/";
 
+    // el exterior de Docencia 4 (nivel 3; Blender: exterior/03_exportar_unity.py): sus texturas
+    // son mosaicos que se repiten por metro, no atlas
+    public const string TexRootExterior   = "Assets/_Project/Art/Textures/ExteriorUTEZ/";
+    public const string ModelRootExterior = "Assets/_Project/Art/Models/ExteriorUTEZ/";
+
     static bool EsTextura(string p) => p.StartsWith(TexRoot) || p.StartsWith(TexRootAulas) || p.StartsWith(TexRootProps)
-                                       || p.StartsWith(TexRootPersonajes) || p.StartsWith(TexRootBasura);
+                                       || p.StartsWith(TexRootPersonajes) || p.StartsWith(TexRootBasura)
+                                       || p.StartsWith(TexRootExterior);
     static bool EsModelo(string p)  => p.StartsWith(ModelRoot) || p.StartsWith(ModelRootAulas) || p.StartsWith(ModelRootProps)
-                                       || p.StartsWith(ModelRootPersonajes) || p.StartsWith(ModelRootBasura);
+                                       || p.StartsWith(ModelRootPersonajes) || p.StartsWith(ModelRootBasura)
+                                       || p.StartsWith(ModelRootExterior);
 
     void OnPreprocessTexture()
     {
@@ -69,6 +76,13 @@ public class Dev_PasilloUTEZ_Importer : AssetPostprocessor
         {
             ti.textureType = TextureImporterType.Default;
             ti.sRGBTexture = true;
+        }
+
+        if (assetPath.StartsWith(TexRootExterior))
+        {
+            ti.wrapMode = TextureWrapMode.Repeat;     // mosaico de S metros: se repite sin costura
+            ti.maxTextureSize = 1024;
+            ti.anisoLevel = 8;                        // pisos vistos de canto (andador, estacionamiento)
         }
     }
 
@@ -118,6 +132,16 @@ public class Dev_PasilloUTEZ_Importer : AssetPostprocessor
             mi.importTangents = ModelImporterTangents.CalculateMikk;
             mi.skinWeights = ModelImporterSkinWeights.Custom;
             mi.maxBonesPerVertex = 4;
+        }
+
+        if (assetPath.StartsWith(ModelRootExterior))
+        {
+            // 300 piezas con varios materiales cada una: los materiales llegan por nombre y
+            // Dev_Nivel3Exterior los reasigna (AddRemap) a los URP de Materials/ExteriorUTEZ
+            mi.materialImportMode = ModelImporterMaterialImportMode.ImportStandard;
+            mi.materialLocation = ModelImporterMaterialLocation.InPrefab;
+            mi.generateSecondaryUV = false;           // terreno de 100 m y sin luz horneada
+            mi.importTangents = ModelImporterTangents.CalculateMikk;
         }
     }
 }

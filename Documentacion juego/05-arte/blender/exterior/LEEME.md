@@ -26,3 +26,24 @@ de aulas queda a la izquierda.
 | remate del pasillo (EXIT) | y = 17.78 | y = −37.78 (testero sur por dentro en −38.08) |
 | centro del acceso principal | y = −21.75 | y = 1.75 (centro de la bahía de acceso) |
 | eje del pasillo | x = 0 | x = −10.33 (acceso lateral) |
+
+## Nivel 3 (2026-11-21)
+
+| # | Script | Qué hace |
+| --- | --- | --- |
+| 02 | `02_nivel3_piezas.py` | **Guarda el .blend.** Lo de abajo, sin aplicarse dos veces (marcas `d4_*` en la escena). Respaldo previo: `_respaldos/TN_UTEZ_Docencia4_Exterior_2026-11-21_antes-nivel3.blend` |
+| 03 | `03_exportar_unity.py` | **No guarda.** Hornea 9 mosaicos repetibles, pone UV de caja en coordenadas de mundo y exporta `D4_Exterior.fbx`, `D4_PortonHoja.fbx` y `D4_Exterior.json` al proyecto de Unity |
+
+Qué hace `02_nivel3_piezas.py`:
+- **Arregla el modelo:**
+  - la malla del estacionamiento estaba girada 90°;
+  - el apron hacía z-fighting con el andador;
+  - la vialidad no seguía al norte;
+  - del andador no se podía bajar al estacionamiento: hay escalera nueva, con cortes en el muro de
+    contención y en el terreno;
+  - los topiarios tapaban la rampa.
+- **Agrega las piezas del juego** en la colección `Nivel3`: el portón corredizo, la cerca
+  perimetral, las barreras, los coches, los contenedores y el letrero del gabinete.
+
+Después, en Unity: `Tools → TurnoNocturno → Nivel 3 → 1`. Guía completa:
+`Documentacion juego/02-tecnico/26-nivel3-exterior.md`.

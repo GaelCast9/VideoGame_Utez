@@ -93,7 +93,7 @@ Detalle vivo: `02-tecnico/02-arquitectura-unity.md`
 | 4 | Enemigo IA (FSM + NavMesh) | **HECHA** (4.1–4.7 ✅) |
 | 5 | Tres escenarios + progresión (rúbrica) | **HECHA** (5.1–5.5 ✅) |
 | 6 | Menús, UI, victoria/derrota, guardado | **HECHA** (6.1–6.7 ✅; 6.7 = opciones de gráficos, 2026-11-21) |
-| 7 | Arte Blender + iluminación | **En curso** (7.1–7.6 ✅ + terror ✅ + baños y ala de soporte ✅, siguiente 7.7) |
+| 7 | Arte Blender + iluminación | **En curso** (7.1–7.7 ✅ + terror ✅ + baños y ala de soporte ✅; falta 7.x animaciones) |
 | 8 | Audio | **HECHA** (2026-09-18, ronda 7: 8.2–8.4 ✅; 8.1 con los volúmenes del banco) |
 | 9 | Pulido, testing, build `.exe` | Pendiente |
 | D | Documentación GDD 30 pts (en paralelo, sin bloquear código) | En curso parcial |
@@ -269,7 +269,7 @@ Fase 5. No hace falta inventar tres edificios.
 | 7.6d | **Puertas de verdad, paso libre y optimización** (streaming de salas, sombras, mipmaps) | ✅ 2026-09-23 — ronda 10 |
 | 7.6e | **Planta alta con salas**: Aula 201, Aula 202, Laboratorio 2 y baño, repetidas de las de abajo | ✅ 2026-11-21 — `20-fase7-interior-docencia4.md` ("Planta alta con salas") |
 | 7.6f | **Juego de la planta alta**: la llave arriba, casilleros, objetos, el monstruo sube por la escalera, ventana al fondo | ✅ 2026-11-21 — `20-fase7-interior-docencia4.md` ("Planta alta: el juego") |
-| 7.7 | Exterior conectado + Level_03 (salida al portón) | ← **SIGUIENTE** |
+| 7.7 | Exterior conectado + Level_03 (salida al portón) | ✅ 2026-11-21 — `02-tecnico/26-nivel3-exterior.md` |
 | 7.8 | Detalle de entorno + Docencia 3 con su desnivel | **Pospuesto a propósito** |
 | 7.9 | Resto del campus (extra, no rúbrica) | Pendiente |
 | 7.x | Animaciones mínimas (puerta, enemigo idle/walk/catch) | Pendiente |
@@ -336,7 +336,7 @@ riesgos serios son estos: **nunca se había hecho un `.exe`**, que es condición
 | --- | --- | --- |
 | 1 | **Primer build `.exe` + limpieza** (fuera SampleScene y restos de prueba, avisos obsoletos, scripts viejos que pisan la lista del build) | Build y estabilidad 7 pts + condición mínima |
 | 2 | **Nivel 2 — Apagón**: el mismo edificio a oscuras, luces de emergencia, monstruo más rápido, el fusible en el ala de Soporte. Reemplaza el bloque gris. ✅ 2026-11-21 (`02-tecnico/25-nivel2-apagon.md`), junto con **el monstruo que entra a las salas** | Materiales/iluminación, diseño 3D, "segundo nivel que modifique la experiencia" |
-| 3 | **Nivel 3 — Exterior (7.7)**: vestíbulo → estacionamiento → portón, con el exterior de Blender | Ídem + cierre de la run |
+| 3 | **Nivel 3 — Exterior (7.7)**: vestíbulo → estacionamiento → portón, con el exterior de Blender. ✅ 2026-11-21 (`02-tecnico/26-nivel3-exterior.md`) | Ídem + cierre de la run |
 | 4 | **Interfaz con identidad**: un tema propio para menús y HUD, y el menú principal con el pasillo de fondo | UI coherente con el arte (2 pts), legibilidad |
 | 5 | **Animaciones (7.x)**: estados claros del monstruo, puertas y manos | Modelos y animaciones (6 pts) |
 | 6 | **Bugs y balance (9.1-9.2)** con lo que reporte el equipo jugando el `.exe` | Estabilidad |
@@ -365,7 +365,10 @@ riesgos serios son estos: **nunca se había hecho un `.exe`**, que es condición
 - Fase 7: 7.1-7.6f ✅. Docencia 4 con **dos plantas jugables**: la llave está arriba, el
   monstruo sube por la escalera y hay ventana al fondo del pasillo de arriba. Occlusion culling
   re-horneado.
-- Siguiente: el orden de la "Recta final" (arriba).
+- 2026-11-21, segunda parte: el **nivel 2 (Apagón)** y el **nivel 3 (el estacionamiento, con el
+  exterior de Blender)** reemplazan los bloques grises. Las tres partes de la run ya son
+  Docencia 4. Además se arreglaron los cierres del editor: el GPU Resident Drawer quedó apagado.
+- Siguiente: el paso 4 de la "Recta final" (interfaz con identidad).
 
 ## Estado al 2026-09-09 (histórico)
 

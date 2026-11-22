@@ -1,0 +1,1073 @@
+{
+ "nota": "Coordenadas de Unity (x, y, z). Generado por exterior/03_exportar_unity.py",
+ "materiales": [
+  {
+   "nombre": "Mat_D4_Beige",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rugosidad": 0.9,
+   "metal": 0.0,
+   "emision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisionFuerza": 0.0,
+   "textura": "D4T_Beige",
+   "mosaico": 2.0
+  },
+  {
+   "nombre": "Mat_D4_Maroon",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rugosidad": 0.86,
+   "metal": 0.0,
+   "emision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisionFuerza": 0.0,
+   "textura": "D4T_Maroon",
+   "mosaico": 2.0
+  },
+  {
+   "nombre": "Mat_D4_Glass",
+   "color": [
+    0.02,
+    0.027,
+    0.038
+   ],
+   "rugosidad": 0.24,
+   "metal": 0.0,
+   "emision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisionFuerza": 0.0,
+   "textura": "",
+   "mosaico": 0.0
+  },
+  {
+   "nombre": "Mat_D4_Frame",
+   "color": [
+    0.02,
+    0.02,
+    0.023
+   ],
+   "rugosidad": 0.35,
+   "metal": 0.8,
+   "emision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisionFuerza": 0.0,
+   "textura": "",
+   "mosaico": 0.0
+  },
+  {
+   "nombre": "Mat_D4_Blanco",
+   "color": [
+    0.74,
+    0.74,
+    0.72
+   ],
+   "rugosidad": 0.72,
+   "metal": 0.0,
+   "emision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisionFuerza": 0.0,
+   "textura": "",
+   "mosaico": 0.0
+  },
+  {
+   "nombre": "Mat_D4_Interior",
+   "color": [
+    0.012,
+    0.012,
+    0.014
+   ],
+   "rugosidad": 0.85,
+   "metal": 0.0,
+   "emision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisionFuerza": 0.0,
+   "textura": "",
+   "mosaico": 0.0
+  },
+  {
+   "nombre": "Mat_D4_GlassEnt",
+   "color": [
+    0.022,
+    0.03,
+    0.042
+   ],
+   "rugosidad": 0.24,
+   "metal": 0.0,
+   "emision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisionFuerza": 0.0,
+   "textura": "",
+   "mosaico": 0.0
+  },
+  {
+   "nombre": "Mat_D4_Concrete",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rugosidad": 0.82,
+   "metal": 0.0,
+   "emision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisionFuerza": 0.0,
+   "textura": "D4T_Concrete",
+   "mosaico": 4.0
+  },
+  {
+   "nombre": "Mat_D4_Fixture",
+   "color": [
+    0.03,
+    0.03,
+    0.032
+   ],
+   "rugosidad": 0.45,
+   "metal": 0.6,
+   "emision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisionFuerza": 0.0,
+   "textura": "",
+   "mosaico": 0.0
+  },
+  {
+   "nombre": "Mat_D4_SignGold",
+   "color": [
+    0.78,
+    0.545,
+    0.075
+   ],
+   "rugosidad": 0.26,
+   "metal": 0.85,
+   "emision": [
+    1.0,
+    0.74,
+    0.16
+   ],
+   "emisionFuerza": 0.55,
+   "textura": "",
+   "mosaico": 0.0
+  },
+  {
+   "nombre": "Mat_D4_Metal",
+   "color": [
+    0.155,
+    0.155,
+    0.16
+   ],
+   "rugosidad": 0.45,
+   "metal": 0.7,
+   "emision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisionFuerza": 0.0,
+   "textura": "",
+   "mosaico": 0.0
+  },
+  {
+   "nombre": "Mat_D4_Grass",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rugosidad": 0.95,
+   "metal": 0.0,
+   "emision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisionFuerza": 0.0,
+   "textura": "D4T_Grass",
+   "mosaico": 4.0
+  },
+  {
+   "nombre": "Mat_D4_Asfalto",
+   "color": [
+    0.03,
+    0.03,
+    0.032
+   ],
+   "rugosidad": 0.92,
+   "metal": 0.0,
+   "emision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisionFuerza": 0.0,
+   "textura": "",
+   "mosaico": 0.0
+  },
+  {
+   "nombre": "Mat_D4_Stone",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rugosidad": 0.88,
+   "metal": 0.0,
+   "emision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisionFuerza": 0.0,
+   "textura": "D4T_Stone",
+   "mosaico": 2.0
+  },
+  {
+   "nombre": "Mat_D4_LampPole",
+   "color": [
+    0.15,
+    0.02,
+    0.03
+   ],
+   "rugosidad": 0.42,
+   "metal": 0.35,
+   "emision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisionFuerza": 0.0,
+   "textura": "",
+   "mosaico": 0.0
+  },
+  {
+   "nombre": "Mat_D4_Pintura",
+   "color": [
+    0.62,
+    0.6,
+    0.55
+   ],
+   "rugosidad": 0.8,
+   "metal": 0.0,
+   "emision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisionFuerza": 0.0,
+   "textura": "",
+   "mosaico": 0.0
+  },
+  {
+   "nombre": "Mat_D4_LampGlobe",
+   "color": [
+    0.85,
+    0.85,
+    0.82
+   ],
+   "rugosidad": 0.55,
+   "metal": 0.0,
+   "emision": [
+    1.0,
+    0.95,
+    0.85
+   ],
+   "emisionFuerza": 6.0,
+   "textura": "",
+   "mosaico": 0.0
+  },
+  {
+   "nombre": "Mat_D4_Foliage",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rugosidad": 0.88,
+   "metal": 0.0,
+   "emision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisionFuerza": 0.0,
+   "textura": "D4T_Foliage",
+   "mosaico": 2.0
+  },
+  {
+   "nombre": "Mat_D4_Trunk",
+   "color": [
+    0.075,
+    0.052,
+    0.034
+   ],
+   "rugosidad": 0.85,
+   "metal": 0.0,
+   "emision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisionFuerza": 0.0,
+   "textura": "",
+   "mosaico": 0.0
+  },
+  {
+   "nombre": "Mat_D4_ConcCap",
+   "color": [
+    0.3,
+    0.292,
+    0.272
+   ],
+   "rugosidad": 0.8,
+   "metal": 0.0,
+   "emision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisionFuerza": 0.0,
+   "textura": "",
+   "mosaico": 0.0
+  },
+  {
+   "nombre": "Mat_D4_Amarillo",
+   "color": [
+    0.64,
+    0.42,
+    0.03
+   ],
+   "rugosidad": 0.7,
+   "metal": 0.0,
+   "emision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisionFuerza": 0.0,
+   "textura": "",
+   "mosaico": 0.0
+  },
+  {
+   "nombre": "Mat_D4_Verde",
+   "color": [
+    0.02,
+    0.22,
+    0.09
+   ],
+   "rugosidad": 0.72,
+   "metal": 0.0,
+   "emision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisionFuerza": 0.0,
+   "textura": "",
+   "mosaico": 0.0
+  },
+  {
+   "nombre": "Mat_D4_Azul",
+   "color": [
+    0.02,
+    0.09,
+    0.33
+   ],
+   "rugosidad": 0.72,
+   "metal": 0.0,
+   "emision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisionFuerza": 0.0,
+   "textura": "",
+   "mosaico": 0.0
+  },
+  {
+   "nombre": "Mat_D4_Palm",
+   "color": [
+    0.175,
+    0.155,
+    0.12
+   ],
+   "rugosidad": 0.85,
+   "metal": 0.0,
+   "emision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisionFuerza": 0.0,
+   "textura": "",
+   "mosaico": 0.0
+  },
+  {
+   "nombre": "Mat_D4_Frond",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rugosidad": 0.86,
+   "metal": 0.0,
+   "emision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisionFuerza": 0.0,
+   "textura": "D4T_Frond",
+   "mosaico": 2.0
+  },
+  {
+   "nombre": "Mat_D4_Flor",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rugosidad": 0.85,
+   "metal": 0.0,
+   "emision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisionFuerza": 0.0,
+   "textura": "D4T_Flor",
+   "mosaico": 2.0
+  },
+  {
+   "nombre": "Mat_D4_Galv",
+   "color": [
+    0.33,
+    0.335,
+    0.345
+   ],
+   "rugosidad": 0.42,
+   "metal": 0.65,
+   "emision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisionFuerza": 0.0,
+   "textura": "",
+   "mosaico": 0.0
+  },
+  {
+   "nombre": "Mat_D4_Bugambilia",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rugosidad": 0.87,
+   "metal": 0.0,
+   "emision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisionFuerza": 0.0,
+   "textura": "D4T_Bugambilia",
+   "mosaico": 2.0
+  },
+  {
+   "nombre": "Mat_D4_Ambar",
+   "color": [
+    0.9,
+    0.45,
+    0.02
+   ],
+   "rugosidad": 0.3,
+   "metal": 0.0,
+   "emision": [
+    1.0,
+    0.5,
+    0.05
+   ],
+   "emisionFuerza": 0.0,
+   "textura": "",
+   "mosaico": 0.0
+  },
+  {
+   "nombre": "Mat_D4_Plastico",
+   "color": [
+    0.025,
+    0.025,
+    0.028
+   ],
+   "rugosidad": 0.65,
+   "metal": 0.0,
+   "emision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisionFuerza": 0.0,
+   "textura": "",
+   "mosaico": 0.0
+  },
+  {
+   "nombre": "Mat_D4_Auto_Blanco",
+   "color": [
+    0.78,
+    0.78,
+    0.76
+   ],
+   "rugosidad": 0.35,
+   "metal": 0.2,
+   "emision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisionFuerza": 0.0,
+   "textura": "",
+   "mosaico": 0.0
+  },
+  {
+   "nombre": "Mat_D4_Llanta",
+   "color": [
+    0.018,
+    0.018,
+    0.02
+   ],
+   "rugosidad": 0.9,
+   "metal": 0.0,
+   "emision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisionFuerza": 0.0,
+   "textura": "",
+   "mosaico": 0.0
+  },
+  {
+   "nombre": "Mat_D4_FaroDel",
+   "color": [
+    0.8,
+    0.82,
+    0.85
+   ],
+   "rugosidad": 0.15,
+   "metal": 0.0,
+   "emision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisionFuerza": 0.0,
+   "textura": "",
+   "mosaico": 0.0
+  },
+  {
+   "nombre": "Mat_D4_FaroTras",
+   "color": [
+    0.45,
+    0.02,
+    0.02
+   ],
+   "rugosidad": 0.25,
+   "metal": 0.0,
+   "emision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisionFuerza": 0.0,
+   "textura": "",
+   "mosaico": 0.0
+  },
+  {
+   "nombre": "Mat_D4_Auto_Plata",
+   "color": [
+    0.42,
+    0.43,
+    0.44
+   ],
+   "rugosidad": 0.3,
+   "metal": 0.7,
+   "emision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisionFuerza": 0.0,
+   "textura": "",
+   "mosaico": 0.0
+  },
+  {
+   "nombre": "Mat_D4_Auto_Azul",
+   "color": [
+    0.03,
+    0.06,
+    0.17
+   ],
+   "rugosidad": 0.3,
+   "metal": 0.5,
+   "emision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisionFuerza": 0.0,
+   "textura": "",
+   "mosaico": 0.0
+  },
+  {
+   "nombre": "Mat_D4_Auto_Gris",
+   "color": [
+    0.12,
+    0.125,
+    0.13
+   ],
+   "rugosidad": 0.35,
+   "metal": 0.5,
+   "emision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisionFuerza": 0.0,
+   "textura": "",
+   "mosaico": 0.0
+  },
+  {
+   "nombre": "Mat_D4_Auto_Negro",
+   "color": [
+    0.012,
+    0.012,
+    0.014
+   ],
+   "rugosidad": 0.3,
+   "metal": 0.4,
+   "emision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisionFuerza": 0.0,
+   "textura": "",
+   "mosaico": 0.0
+  },
+  {
+   "nombre": "Mat_D4_Auto_Arena",
+   "color": [
+    0.45,
+    0.36,
+    0.24
+   ],
+   "rugosidad": 0.4,
+   "metal": 0.3,
+   "emision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisionFuerza": 0.0,
+   "textura": "",
+   "mosaico": 0.0
+  },
+  {
+   "nombre": "Mat_D4_Auto_Rojo",
+   "color": [
+    0.3,
+    0.02,
+    0.02
+   ],
+   "rugosidad": 0.3,
+   "metal": 0.4,
+   "emision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisionFuerza": 0.0,
+   "textura": "",
+   "mosaico": 0.0
+  },
+  {
+   "nombre": "Mat_D4_Contenedor",
+   "color": [
+    0.04,
+    0.14,
+    0.07
+   ],
+   "rugosidad": 0.55,
+   "metal": 0.3,
+   "emision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emisionFuerza": 0.0,
+   "textura": "",
+   "mosaico": 0.0
+  }
+ ],
+ "luces": [
+  {
+   "tipo": "farolaLote",
+   "nombre": "FarolaLote_0",
+   "pos": [
+    -16.6745,
+    6.49,
+    53.32
+   ],
+   "dir": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "tipo": "farolaLote",
+   "nombre": "FarolaLote_1",
+   "pos": [
+    1.3255,
+    6.49,
+    53.32
+   ],
+   "dir": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "tipo": "farolaLote",
+   "nombre": "FarolaLote_2",
+   "pos": [
+    18.3255,
+    6.49,
+    47.32
+   ],
+   "dir": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "tipo": "farolaLote",
+   "nombre": "FarolaLote_3",
+   "pos": [
+    -8.3545,
+    6.49,
+    41.5
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "tipo": "farola",
+   "nombre": "Farola_0",
+   "pos": [
+    18.4755,
+    4.63,
+    -20.0
+   ],
+   "dir": [
+    -0.78,
+    0.52,
+    -0.347
+   ]
+  },
+  {
+   "tipo": "farola",
+   "nombre": "Farola_1",
+   "pos": [
+    18.4755,
+    4.63,
+    12.5
+   ],
+   "dir": [
+    -0.78,
+    0.52,
+    -0.347
+   ]
+  },
+  {
+   "tipo": "farola",
+   "nombre": "Farola_2",
+   "pos": [
+    18.4755,
+    4.63,
+    24.5
+   ],
+   "dir": [
+    -0.78,
+    0.52,
+    -0.347
+   ]
+  },
+  {
+   "tipo": "farola",
+   "nombre": "Farola_3",
+   "pos": [
+    18.4755,
+    4.63,
+    35.5
+   ],
+   "dir": [
+    -0.78,
+    0.52,
+    -0.347
+   ]
+  },
+  {
+   "tipo": "farola",
+   "nombre": "Farola_1_S",
+   "pos": [
+    18.4755,
+    4.63,
+    -8.5
+   ],
+   "dir": [
+    -0.78,
+    0.52,
+    -0.347
+   ]
+  }
+ ],
+ "coches": [
+  {
+   "nombre": "N3_Auto_00_Sedan",
+   "pos": [
+    -16.8123,
+    -0.7,
+    47.3953
+   ],
+   "yaw": 180.75,
+   "dim": [
+    4.66,
+    2.08,
+    1.45
+   ]
+  },
+  {
+   "nombre": "N3_Auto_01_Camioneta",
+   "pos": [
+    -14.2726,
+    -0.7,
+    47.5108
+   ],
+   "yaw": 179.33,
+   "dim": [
+    4.81,
+    2.16,
+    1.77
+   ]
+  },
+  {
+   "nombre": "N3_Auto_02_Sedan",
+   "pos": [
+    -6.4761,
+    -0.7,
+    47.5022
+   ],
+   "yaw": -2.31,
+   "dim": [
+    4.66,
+    2.08,
+    1.45
+   ]
+  },
+  {
+   "nombre": "N3_Auto_03_Sedan",
+   "pos": [
+    -1.1859,
+    -0.7,
+    47.371
+   ],
+   "yaw": 177.95,
+   "dim": [
+    4.66,
+    2.08,
+    1.45
+   ]
+  },
+  {
+   "nombre": "N3_Auto_04_Camioneta",
+   "pos": [
+    11.8119,
+    -0.7,
+    47.5981
+   ],
+   "yaw": 178.12,
+   "dim": [
+    4.81,
+    2.16,
+    1.77
+   ]
+  },
+  {
+   "nombre": "N3_Auto_05_Sedan",
+   "pos": [
+    16.9636,
+    -0.7,
+    47.5382
+   ],
+   "yaw": 2.24,
+   "dim": [
+    4.66,
+    2.08,
+    1.45
+   ]
+  },
+  {
+   "nombre": "N3_Auto_06_Sedan",
+   "pos": [
+    -7.5,
+    -0.7,
+    57.0
+   ],
+   "yaw": 62.0,
+   "dim": [
+    4.66,
+    2.08,
+    1.45
+   ]
+  },
+  {
+   "nombre": "N3_Auto_07_Camioneta",
+   "pos": [
+    11.0,
+    -0.7,
+    61.8
+   ],
+   "yaw": 90.0,
+   "dim": [
+    4.81,
+    2.16,
+    1.77
+   ]
+  },
+  {
+   "nombre": "N3_Auto_08_Pickup",
+   "pos": [
+    -27.3,
+    -0.7,
+    55.5
+   ],
+   "yaw": 4.0,
+   "dim": [
+    5.41,
+    2.18,
+    1.74
+   ]
+  },
+  {
+   "nombre": "N3_Auto_09_Sedan",
+   "pos": [
+    -25.2,
+    -0.7,
+    46.0
+   ],
+   "yaw": 182.0,
+   "dim": [
+    4.66,
+    2.08,
+    1.45
+   ]
+  }
+ ],
+ "contenedores": [
+  {
+   "nombre": "N3_Contenedor_0",
+   "pos": [
+    -20.3,
+    -0.7,
+    42.3
+   ],
+   "yaw": -0.0
+  },
+  {
+   "nombre": "N3_Contenedor_1",
+   "pos": [
+    21.6,
+    -0.7,
+    52.5
+   ],
+   "yaw": -90.0
+  }
+ ],
+ "porton": {
+  "hoja": [
+   -27.95,
+   -0.7,
+   65.3
+  ],
+  "largo": 8.4,
+  "abrir": [
+   8.9,
+   0.0,
+   0.0
+  ],
+  "baliza": [
+   -23.6,
+   2.23,
+   65.6
+  ],
+  "posteO": [
+   -32.3,
+   -0.7,
+   65.6
+  ],
+  "posteE": [
+   -23.6,
+   -0.7,
+   65.6
+  ]
+ },
+ "gabinete": {
+  "centro": [
+   20.3255,
+   0.35,
+   63.0
+  ],
+  "tam": [
+   1.32,
+   2.1,
+   0.78
+  ]
+ }
+}

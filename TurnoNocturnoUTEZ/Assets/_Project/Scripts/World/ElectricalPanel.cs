@@ -13,6 +13,9 @@ public class ElectricalPanel : MonoBehaviour, IInteractable
     [SerializeField] bool isPowered;
     [SerializeField] string promptNeedFuse = "E — Insertar fusible";
     [SerializeField] string promptPowered = "Energía restaurada";
+    [Tooltip("Aviso en pantalla al intentarlo sin fusible (antes solo iba a la consola).")]
+    [SerializeField] string mensajeSinFusible = "Necesitas el fusible.";
+    [SerializeField] string mensajeEncendido = "";
 
     public bool IsPowered => isPowered;
 
@@ -49,6 +52,7 @@ public class ElectricalPanel : MonoBehaviour, IInteractable
         if (!hasFuse)
         {
             Debug.Log("[ElectricalPanel] Necesitas el fusible industrial.", this);
+            Avisar(mensajeSinFusible);
             NoiseBus.Emit(transform.position, 3f, "panel_denied", gameObject);
             return;
         }
@@ -56,7 +60,15 @@ public class ElectricalPanel : MonoBehaviour, IInteractable
         isPowered = true;
         Debug.Log("[ElectricalPanel] Fusible insertado. Energía restaurada.", this);
         NoiseBus.Emit(transform.position, 8f, "power_restored", gameObject);
+        Avisar(mensajeEncendido);
         OnPowerRestored?.Invoke();
+    }
+
+    static void Avisar(string mensaje)
+    {
+        if (string.IsNullOrEmpty(mensaje)) return;
+        GameplayHud hud = FindAnyObjectByType<GameplayHud>();
+        if (hud != null) hud.ShowFeedback(mensaje, 3f);
     }
 
     static bool ConsumeById(Inventory inventory, string id)

@@ -13,6 +13,14 @@ public class ExitGate : MonoBehaviour, IInteractable
     [SerializeField] Vector3 openOffset = new Vector3(0f, 0f, 2.5f);
     [SerializeField] float openSpeed = 2f;
     [SerializeField] Collider winTrigger;
+    [Header("Nivel 3 (2026-11-21)")]
+    [Tooltip("Mientras abre, el motor hace ruido cada tanto: el monstruo lo oye.")]
+    [SerializeField] float ruidoMotorRadio = 0f;
+    [SerializeField] float ruidoMotorCada = 1.5f;
+    [Tooltip("Si está vacío, el portón se cruza con E en cuanto tiene corriente (el de la fase 5).")]
+    [SerializeField] string mensajeSinCorriente = "";
+    [SerializeField] string mensajeAbriendo = "";
+    float _proximoRuido;
 
     Vector3 _closedPosition;
     Vector3 _openPosition;
@@ -20,6 +28,7 @@ public class ExitGate : MonoBehaviour, IInteractable
 
     public bool HasEscaped => hasEscaped;
     public bool IsUnlocked => isUnlocked;
+    public bool IsOpening => _opening;
 
     void Awake()
     {
@@ -52,6 +61,11 @@ public class ExitGate : MonoBehaviour, IInteractable
         transform.position = Vector3.MoveTowards(transform.position, _openPosition, openSpeed * Time.deltaTime);
         if (Vector3.Distance(transform.position, _openPosition) < 0.01f)
             _opening = false;
+        if (_opening && ruidoMotorRadio > 0f && Time.time >= _proximoRuido)
+        {
+            _proximoRuido = Time.time + ruidoMotorCada;
+            NoiseBus.Emit(transform.position, ruidoMotorRadio, "gate_motor", gameObject);
+        }
     }
 
     void HandlePowerRestored()
@@ -82,11 +96,25 @@ public class ExitGate : MonoBehaviour, IInteractable
         if (!isUnlocked)
         {
             Debug.Log("[ExitGate] Sin energía. Usa el panel de la subestación.", this);
+            Avisar(mensajeSinCorriente);
             NoiseBus.Emit(transform.position, 3f, "gate_locked", gameObject);
             return;
         }
 
+        // nivel 3: la salida es cruzar (el trigger de atrás); tocar la hoja mientras abre no gana
+        if (!string.IsNullOrEmpty(mensajeAbriendo))
+        {
+            Avisar(mensajeAbriendo);
+            return;
+        }
         CompleteEscape(interactor);
+    }
+
+    static void Avisar(string mensaje)
+    {
+        if (string.IsNullOrEmpty(mensaje)) return;
+        GameplayHud hud = FindAnyObjectByType<GameplayHud>();
+        if (hud != null) hud.ShowFeedback(mensaje, 3f);
     }
 
     public void NotifyPlayerCrossed(GameObject player)
