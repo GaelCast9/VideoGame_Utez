@@ -22,6 +22,7 @@ Carpeta maestra del proyecto (Unity + C# + Blender).
 | **El sonido:** qué suena, cómo cambiarlo, dónde buscar más | [`05-arte/audio/LEEME.md`](05-arte/audio/LEEME.md) |
 | Créditos y licencias de los sonidos | [`05-arte/audio/CREDITOS.md`](05-arte/audio/CREDITOS.md) |
 | **Los niveles 2 y 3**, los gráficos ajustables, la interfaz, las animaciones y el balance (recta final, noviembre) | `02-tecnico/23`–`29` |
+| **El `.exe`**: cómo se compila, qué se comparte, cómo se prueba y cómo se reporta un bug | [`02-tecnico/30-build-exe.md`](02-tecnico/30-build-exe.md) |
 | Repartir la defensa entre el equipo | [`03-produccion/01-roles-audio-animacion.md`](03-produccion/01-roles-audio-animacion.md) (final) |
 | Capturas de las pruebas en Unity | `05-arte/exports-unity/` |
 | Fotos de referencia del campus | `05-arte/referencias-utez/` |
@@ -35,7 +36,7 @@ Carpeta maestra del proyecto (Unity + C# + Blender).
 | --- | --- |
 | `00-fuentes/` | Docs originales profesor/equipo (referencia) |
 | `01-definicion/` | Decisiones + GDD definitivo |
-| `02-tecnico/` | Unity, MCP, arquitectura, una guía por sistema (01–29) |
+| `02-tecnico/` | Unity, MCP, arquitectura, una guía por sistema (01–30) |
 | `03-produccion/` | Plan de fases, roles, lista de audio |
 | `04-rubrica/` | Checklist de la rúbrica, guía de defensa y el análisis de septiembre |
 | `05-arte/` | Blender (`blender/`, scripts en `blender/props/`), sonido (`audio/`), catálogo de objetos, referencias y capturas |
@@ -51,7 +52,7 @@ Carpeta maestra del proyecto (Unity + C# + Blender).
 | Tres niveles (Docencia 4, Apagón, El estacionamiento) | ✅ 2026-11-21 |
 | Interfaz propia, animaciones, balance | ✅ 2026-11-22 |
 | Fase 8 (audio) | ✅ 2026-09-18 (ronda 7) |
-| Fase 9 (pulido, QA, build `.exe`) | Revisión propia ✅; faltan extras baratos, el `.exe` y la prueba del equipo |
+| Fase 9 (pulido, QA, build `.exe`) | Revisión propia ✅, extras ✅, `.exe` ✅ 2026-11-22 (`02-tecnico/30-build-exe.md`); falta la prueba del equipo |
 | GDD definitivo 30/30 | ✅ 2026-11-22 |
 
 El detalle, en el plan maestro.

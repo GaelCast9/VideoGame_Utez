@@ -38,6 +38,25 @@ Ninguna escena pisa estos valores (comprobado en los tres niveles).
 | Menú principal en Muy bajo y Medio | 2 359 y 3 083 draw calls (es el pasillo completo, como el nivel 1) |
 | Pausa durante la atrapada | **Bug:** el segundo de la atrapada usa tiempo sin escala y la pausa se abría encima. Ya no se puede pausar ahí |
 
+## La IA, después de escribir la guía de defensa
+
+Al revisar el código para la guía (`04-rubrica/03-guia-defensa.md`) salieron dos cosas que la
+entidad hacía "con trampa". Se corrigieron en `EnemyBrain.cs`:
+
+| Qué | Antes | Ahora |
+| --- | --- | --- |
+| Perseguir sin verte | Seguía tu **posición real** aunque doblaras una esquina, hasta que te alejabas 1.25 veces su vista | Recuerda **dónde te vio por última vez**. Los primeros 2 s sin verte te sigue igual (te oye correr). Después va a ese punto y busca ahí (`memoriaPersecucion`) |
+| Buscar cuando te escondes | Buscaba alrededor de **donde estabas**: tu casillero siempre era el más cercano y te sacaba casi siempre | Busca alrededor de **donde te vio por última vez**. Solo va directo a tu escondite si te vio meterte, en los 0.6 s anteriores (`vioEsconderse`) |
+| Ruidos de otro piso | Pura distancia 3D: una lata arriba lo bajaba de piso | Un ruido de otro piso cuenta con el **35 %** de su rango (`oidoOtroPiso`): la losa lo apaga |
+
+**Probado en Play (nivel 1):**
+- Persiguiendo, con el jugador escondido en `Locker_Lab_02` y la última vista a 14 m, revisa
+  `Locker_Lab_01` y no el suyo.
+- Si lo vio entrar, revisa `Locker_Lab_02` primero.
+
+Así esconderse funciona como dice el GDD: si rompes la línea de vista antes de meterte, te puede
+perder.
+
 ## Para el equipo, al jugar el `.exe`
 
 Anoten aquí:

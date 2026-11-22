@@ -95,7 +95,7 @@ Detalle vivo: `02-tecnico/02-arquitectura-unity.md`
 | 6 | Menús, UI, victoria/derrota, guardado | **HECHA** (6.1–6.7 ✅; 6.7 = opciones de gráficos, 2026-11-21) |
 | 7 | Arte Blender + iluminación | **HECHA** (7.1–7.7 y 7.x ✅ + terror ✅ + baños y ala de soporte ✅; 7.8–7.9 pospuestas a propósito) |
 | 8 | Audio | **HECHA** (2026-09-18, ronda 7: 8.2–8.4 ✅; 8.1 con los volúmenes del banco) |
-| 9 | Pulido, testing, build `.exe` | Pendiente |
+| 9 | Pulido, testing, build `.exe` | `.exe` ✅ 2026-11-22; falta la prueba del equipo |
 | D | Documentación GDD 30 pts (en paralelo, sin bloquear código) | En curso parcial |
 
 ---
@@ -309,7 +309,7 @@ Lista de sonidos: `03-produccion/01-roles-audio-animacion.md`
 | --- | --- |
 | 9.1 | Pass de bugs (checklist rúbrica) |
 | 9.2 | Balance IA / batería / estamina |
-| 9.3 | Build Windows `.exe` |
+| 9.3 | Build Windows `.exe` ✅ 2026-11-22 (`02-tecnico/30-build-exe.md`) |
 | 9.4 | Ensayo de defensa (cada quién explica su módulo) |
 | 9.5 | Criterios GDD §30 cumplidos |
 
@@ -334,7 +334,7 @@ riesgos serios son estos: **nunca se había hecho un `.exe`**, que es condición
 
 | # | Qué | Por qué (rúbrica) |
 | --- | --- | --- |
-| 1 | **Primer build `.exe` + limpieza** (fuera SampleScene y restos de prueba, avisos obsoletos, scripts viejos que pisan la lista del build) | Build y estabilidad 7 pts + condición mínima |
+| 1 | **Primer build `.exe` + limpieza** (fuera SampleScene y restos de prueba, avisos obsoletos, scripts viejos que pisan la lista del build). ✅ 2026-11-22 (`02-tecnico/30-build-exe.md`): los tres niveles y el menú abren en el `.exe` sin excepciones | Build y estabilidad 7 pts + condición mínima |
 | 2 | **Nivel 2 — Apagón**: el mismo edificio a oscuras, luces de emergencia, monstruo más rápido, el fusible en el ala de Soporte. Reemplaza el bloque gris. ✅ 2026-11-21 (`02-tecnico/25-nivel2-apagon.md`), junto con **el monstruo que entra a las salas** | Materiales/iluminación, diseño 3D, "segundo nivel que modifique la experiencia" |
 | 3 | **Nivel 3 — Exterior (7.7)**: vestíbulo → estacionamiento → portón, con el exterior de Blender. ✅ 2026-11-21 (`02-tecnico/26-nivel3-exterior.md`) | Ídem + cierre de la run |
 | 4 | **Interfaz con identidad**: un tema propio para menús y HUD, y el menú principal con el pasillo de fondo. ✅ 2026-11-22 (`02-tecnico/27-interfaz-tema.md`) | UI coherente con el arte (2 pts), legibilidad |
@@ -374,7 +374,8 @@ riesgos serios son estos: **nunca se había hecho un `.exe`**, que es condición
 - 2026-11-22: **animaciones**. El monstruo tiene una postura por estado (oye, persigue agachado, olfatea, se lanza). La atrapada dura un segundo antes de la derrota y la puerta que abre el monstruo sale de golpe.
 - 2026-11-22: **balance y revisión propia**. Linterna 1.5/s con 40 al empezar. El monstruo ya alcanza caminando en Media y Difícil. Hay una segunda batería en el nivel 3 y no se puede pausar en la atrapada.
 - 2026-11-22: **GDD definitivo, checklist de rúbrica, guía de defensa**. Extras: sensibilidad del mouse, soporte de control y tutorial integrado.
-- Siguiente: **el build `.exe`** y que el equipo lo juegue en sus PCs (pasos 1 y 6 con sus reportes).
+- 2026-11-22: **el `.exe`** (282 MB, Windows 64). La IA ahora busca donde te vio por última vez y oye menos a través del piso.
+- Siguiente: que el equipo juegue el `.exe` en sus PCs y reporte (paso 6, `02-tecnico/30-build-exe.md`).
 
 ## Estado al 2026-09-09 (histórico)
 

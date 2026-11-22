@@ -11,11 +11,11 @@ columna **Mostrar** dice qué enseñar en la demostración para que el profesor 
 
 | # | Condición | Estado |
 | --- | --- | --- |
-| 1 | Build ejecutable y funcional | **Pendiente:** el `.exe` va al final de la recta (antes del 2026-12-05) |
+| 1 | Build ejecutable y funcional | ✅ 2026-11-22: `Builds/Windows/TurnoNocturnoUTEZ.exe` (`02-tecnico/30-build-exe.md`); falta que el equipo lo juegue en sus PCs |
 | 2 | Gameplay real | ✅ Tres niveles con objetivo, enemigo, escondites y objetos |
 | 3 | Iniciar y llegar a victoria, derrota o finalización | ✅ Menú → nivel 1 → 2 → 3 → "ESCAPASTE"; derrota "TE ENCONTRÓ" |
 | 4 | Mecánicas obligatorias del GDD implementadas | ✅ Las del GDD definitivo (las de la v2.0 que no se hicieron están marcadas ahí) |
-| 5 | Sin error crítico en la demostración | ✅ en el editor; confirmar con el `.exe` |
+| 5 | Sin error crítico en la demostración | ✅ en el editor y en el `.exe`: el menú y los tres niveles abren sin excepciones. Falta una partida completa en el `.exe` |
 | 6 | Los integrantes conocen el proyecto | Estudiar `03-guia-defensa.md` |
 
 ## A. Criterios generales (70)
@@ -48,9 +48,9 @@ columna **Mostrar** dice qué enseñar en la demostración para que el profesor 
 | Audio y feedback | Efectos de sonido de acciones importantes | 2 | 100 % | Puertas, casilleros, linterna, recoger, lanzar, tablero, portón | — |
 | | Música o ambientación | 1 | 100 % | Ambiente de terror, música de persecución | — |
 | | Feedback visual, sonoro o de animación | 2 | 100 % | Avistamiento, lámparas que enloquecen cerca de la entidad, postura por estado | — |
-| Build y estabilidad | Ejecutable funcional | 3 | **Pendiente** | Build al final de la recta | — |
-| | Comenzar y terminar sin errores que impidan seguir | 2 | 100 % en editor | Revisado nivel por nivel (`29-balance-y-revision.md`) | Confirmar en el `.exe` |
-| | Sin errores graves ni cierres | 2 | 100 % en editor | El cierre del editor (GPU Resident Drawer) se arregló | Confirmar en el `.exe` |
+| Build y estabilidad | Ejecutable funcional | 3 | 100 % | `TurnoNocturnoUTEZ.exe`, Windows 64, 282 MB (`30-build-exe.md`) | Abrir el `.exe` (no el editor) |
+| | Comenzar y terminar sin errores que impidan seguir | 2 | 100 % en editor | Revisado nivel por nivel (`29-balance-y-revision.md`); en el `.exe` cada nivel abre limpio | Una partida completa en el `.exe` |
+| | Sin errores graves ni cierres | 2 | 100 % en editor | El cierre del editor (GPU Resident Drawer) se arregló; el `.exe` no muestra excepciones en el `Player.log` | Que el equipo lo juegue en sus PCs |
 | Defensa | Conocer el código y las decisiones | 5 | Depende de cada uno | `03-guia-defensa.md` | — |
 
 ## B2. Criterios específicos 3D (30)
