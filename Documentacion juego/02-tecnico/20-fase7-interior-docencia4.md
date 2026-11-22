@@ -1606,7 +1606,9 @@ salas son escenas que se descargan, y lo que viviera en ellas reaparecería.
   través del techo. Se puede ver como pista o limitar al piso.
 - Al continuar una partida, los objetos del nivel reaparecen. Ya pasaba: la partida guarda el
   inventario, no lo que se recogió del mundo.
-- Falta hornear occlusion culling (`Rendimiento → 4`) con las escenas nuevas.
+- Occlusion culling re-horneado (`Rendimiento → 4`) con las 13 escenas, incluidas la planta alta
+  y sus salas. Frente a la puerta del Aula 202 hay 637 draw calls, en lugar de ~3 200 en el
+  pasillo.
 
 ---
 
