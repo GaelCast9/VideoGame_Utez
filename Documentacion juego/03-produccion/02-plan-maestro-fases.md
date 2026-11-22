@@ -93,7 +93,7 @@ Detalle vivo: `02-tecnico/02-arquitectura-unity.md`
 | 4 | Enemigo IA (FSM + NavMesh) | **HECHA** (4.1–4.7 ✅) |
 | 5 | Tres escenarios + progresión (rúbrica) | **HECHA** (5.1–5.5 ✅) |
 | 6 | Menús, UI, victoria/derrota, guardado | **HECHA** (6.1–6.7 ✅; 6.7 = opciones de gráficos, 2026-11-21) |
-| 7 | Arte Blender + iluminación | **En curso** (7.1–7.7 ✅ + terror ✅ + baños y ala de soporte ✅; falta 7.x animaciones) |
+| 7 | Arte Blender + iluminación | **HECHA** (7.1–7.7 y 7.x ✅ + terror ✅ + baños y ala de soporte ✅; 7.8–7.9 pospuestas a propósito) |
 | 8 | Audio | **HECHA** (2026-09-18, ronda 7: 8.2–8.4 ✅; 8.1 con los volúmenes del banco) |
 | 9 | Pulido, testing, build `.exe` | Pendiente |
 | D | Documentación GDD 30 pts (en paralelo, sin bloquear código) | En curso parcial |
@@ -272,7 +272,7 @@ Fase 5. No hace falta inventar tres edificios.
 | 7.7 | Exterior conectado + Level_03 (salida al portón) | ✅ 2026-11-21 — `02-tecnico/26-nivel3-exterior.md` |
 | 7.8 | Detalle de entorno + Docencia 3 con su desnivel | **Pospuesto a propósito** |
 | 7.9 | Resto del campus (extra, no rúbrica) | Pendiente |
-| 7.x | Animaciones mínimas (puerta, enemigo idle/walk/catch) | Pendiente |
+| 7.x | Animaciones mínimas (puerta, enemigo idle/walk/catch) | ✅ 2026-11-22 — posturas por estado, la atrapada, la puerta empujada (`02-tecnico/28-animaciones.md`) |
 
 **Por qué el interior va antes que el detalle del exterior:** el arte todavía no se juega
 (el pasillo vive en una escena de prueba), y el interior es lo que define la huella real del
@@ -338,7 +338,7 @@ riesgos serios son estos: **nunca se había hecho un `.exe`**, que es condición
 | 2 | **Nivel 2 — Apagón**: el mismo edificio a oscuras, luces de emergencia, monstruo más rápido, el fusible en el ala de Soporte. Reemplaza el bloque gris. ✅ 2026-11-21 (`02-tecnico/25-nivel2-apagon.md`), junto con **el monstruo que entra a las salas** | Materiales/iluminación, diseño 3D, "segundo nivel que modifique la experiencia" |
 | 3 | **Nivel 3 — Exterior (7.7)**: vestíbulo → estacionamiento → portón, con el exterior de Blender. ✅ 2026-11-21 (`02-tecnico/26-nivel3-exterior.md`) | Ídem + cierre de la run |
 | 4 | **Interfaz con identidad**: un tema propio para menús y HUD, y el menú principal con el pasillo de fondo. ✅ 2026-11-22 (`02-tecnico/27-interfaz-tema.md`) | UI coherente con el arte (2 pts), legibilidad |
-| 5 | **Animaciones (7.x)**: estados claros del monstruo, puertas y manos | Modelos y animaciones (6 pts) |
+| 5 | **Animaciones (7.x)**: estados claros del monstruo, puertas y manos. ✅ 2026-11-22 (`02-tecnico/28-animaciones.md`) | Modelos y animaciones (6 pts) |
 | 6 | **Bugs y balance (9.1-9.2)** con lo que reporte el equipo jugando el `.exe` | Estabilidad |
 | 7 | **GDD definitivo, checklist de rúbrica, roles y guía de defensa (D, 9.4)** | Defensa individual 5 pts + 30 % en preguntas |
 | 8 | Extras baratos: sensibilidad del mouse, control, tutorial de los primeros minutos | Sobresalientes |
@@ -371,7 +371,8 @@ riesgos serios son estos: **nunca se había hecho un `.exe`**, que es condición
 - 2026-11-22: **interfaz con identidad**. Una piel propia (vino UTEZ, hueso, fluorescente; Special
   Elite y Barlow Condensed) para menús, pausa, HUD y pantallas finales, y el menú principal con el
   pasillo de terror de fondo.
-- Siguiente: el paso 5 de la "Recta final" (animaciones).
+- 2026-11-22: **animaciones**. El monstruo tiene una postura por estado (oye, persigue agachado, olfatea, se lanza). La atrapada dura un segundo antes de la derrota y la puerta que abre el monstruo sale de golpe.
+- Siguiente: el paso 6 de la "Recta final" (bugs y balance).
 
 ## Estado al 2026-09-09 (histórico)
 

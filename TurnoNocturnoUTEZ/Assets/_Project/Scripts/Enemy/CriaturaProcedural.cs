@@ -88,6 +88,19 @@ public class CriaturaProcedural : MonoBehaviour
     readonly List<(Transform a, Transform b, float fase)> _tentaculos = new();
     Vector3 _caderaRepLocal, _ultimaPos, _vel, _mira;
     float _semilla;
+
+    // (2026-11-22, recta final paso 5) postura según lo que hace la IA, para que se lea sin HUD:
+    //   investiga: se yergue un poco y ladea la cabeza para oír,
+    //   persigue: se agacha, el pecho al frente, respira rápido,
+    //   busca: olfatea pegada al piso a tirones y barre a los lados con el cuello,
+    //   atrapa: se yergue, se lanza y los brazos de adelante van por el jugador.
+    // Cada peso entra y sale suave; el de atrapar sigue su propio reloj.
+    float _wInvestiga, _wPersigue, _wBusca;
+    float _tAtrapa = -1f;
+    float _erguir, _lanzar;
+
+    /// <summary>La cabeza (la mira la cámara del jugador cuando lo atrapan).</summary>
+    public Transform Cabeza => _cabeza;
     readonly RaycastHit[] _golpes = new RaycastHit[8];
 
     void Awake()
@@ -192,6 +205,20 @@ public class CriaturaProcedural : MonoBehaviour
         foreach (var kv in _reposo)
             kv.Key.localRotation = kv.Value;
 
+        // 1b) postura por estado
+        EnemyBrain.State estado = cerebro != null ? cerebro.CurrentState : EnemyBrain.State.Wander;
+        float suave = 1f - Mathf.Exp(-dt * 4f);
+        _wInvestiga = Mathf.Lerp(_wInvestiga, estado == EnemyBrain.State.Investigate ? 1f : 0f, suave);
+        _wPersigue = Mathf.Lerp(_wPersigue, estado == EnemyBrain.State.Chase ? 1f : 0f, suave);
+        _wBusca = Mathf.Lerp(_wBusca, estado == EnemyBrain.State.Search ? 1f : 0f, suave);
+        bool atrapa = estado == EnemyBrain.State.Catch;
+        if (atrapa && _tAtrapa < 0f) _tAtrapa = Time.time;
+        else if (!atrapa) _tAtrapa = -1f;
+        float tAtr = atrapa ? Time.time - _tAtrapa : 0f;
+        // 0 → 0.3 s se yergue; 0.3 → 0.55 s se lanza y se queda encima
+        _lanzar = atrapa ? Mathf.SmoothStep(0f, 1f, (tAtr - 0.3f) / 0.25f) : 0f;
+        _erguir = atrapa ? Mathf.SmoothStep(0f, 1f, tAtr / 0.3f) * (1f - _lanzar) : 0f;
+
         // 2) cuerpo: rebote al andar, respiración
         if (_cadera != null)
         {
@@ -199,9 +226,20 @@ public class CriaturaProcedural : MonoBehaviour
                            + 0.012f * Mathf.Sin(t * 1.3f);
             _cadera.localPosition = _caderaRepLocal;
             _cadera.position += Vector3.up * rebote;
+            // agachado al perseguir, erguido al oír, al ras al olfatear; al atrapar se levanta
+            // y luego se echa encima
+            float alto = -0.20f * _wPersigue + 0.06f * _wInvestiga - 0.07f * _wBusca + 0.30f * _erguir - 0.10f * _lanzar;
+            _cadera.position += Vector3.up * alto + raiz.forward * (0.38f * _lanzar - 0.06f * _erguir);
         }
         if (_pecho != null)
-            Girar(_pecho, raiz.right, respiracion * Mathf.Sin(t * 1.25f));
+        {
+            float exalta = _erguir + _lanzar;
+            float frecuencia = 1.25f * (1f + 1.4f * _wPersigue + 2.2f * exalta);
+            float aire = respiracion * (1f + 0.8f * _wPersigue + exalta);
+            Girar(_pecho, raiz.right, aire * Mathf.Sin(t * frecuencia)
+                                      + 20f * _wPersigue - 7f * _wInvestiga + 10f * _wBusca
+                                      - 28f * _erguir + 24f * _lanzar);
+        }
 
         // 3) cola, tentáculos, orejas, alas
         for (int k = 0; k < _cola.Length; k++)
@@ -209,7 +247,7 @@ public class CriaturaProcedural : MonoBehaviour
                 Girar(_cola[k], raiz.up, (5f + 4f * k) * Mathf.Sin(t * 1.4f - k * 0.7f) * (1f + rapidez * 0.3f));
         // tentáculos: se retuercen sin parar (tres ondas que no se sincronizan), más si caza
         bool cazando = cerebro != null && cerebro.CurrentState != EnemyBrain.State.Wander;
-        float ansia = cazando ? 1.6f : 1f;
+        float ansia = (cazando ? 1.6f : 1f) + 1.4f * (_erguir + _lanzar);
         foreach (var (ta, tb, fase) in _tentaculos)
         {
             if (ta != null)
@@ -240,7 +278,9 @@ public class CriaturaProcedural : MonoBehaviour
 
         // 4) mirada: al jugador si lo persigue o lo busca, si no hacia donde camina
         Transform obj = objetivo != null ? objetivo : (Camera.main != null ? Camera.main.transform : null);
-        bool alerta = cerebro == null || cazando;
+        // (2026-11-22) solo te clava la mirada cuando te persigue o te atrapa: buscando o
+        // investigando no sabe dónde estás, y antes la cabeza te seguía igual (te delataba)
+        bool alerta = cerebro == null || estado == EnemyBrain.State.Chase || atrapa;
         Vector3 deseo = raiz.forward;
         if (alerta && obj != null && _cabeza != null)
         {
@@ -255,6 +295,23 @@ public class CriaturaProcedural : MonoBehaviour
         if (_cuello2 != null) _cuello2.rotation = Quaternion.Slerp(Quaternion.identity, q, 0.3f) * _cuello2.rotation;
         if (_cuello3 != null) _cuello3.rotation = Quaternion.Slerp(Quaternion.identity, q, 0.3f) * _cuello3.rotation;
         if (_cabeza != null) _cabeza.rotation = Quaternion.Slerp(Quaternion.identity, q, 0.4f) * _cabeza.rotation;
+
+        // 4b) cabeza según el estado
+        if (_cabeza != null)
+        {
+            // investiga: ladea la cabeza para oír, con pausas (se queda quieta escuchando)
+            float escucha = Mathf.Clamp01(Mathf.Abs(Mathf.Sin(t * 0.35f)) * 1.6f);
+            Girar(_cabeza, raiz.forward, _wInvestiga * 24f * Mathf.Sin(t * 0.7f) * escucha);
+            // busca: nariz al piso, olfateo a tirones y barrido a los lados con el cuello
+            float olfateo = Mathf.Pow(Mathf.Abs(Mathf.Sin(t * 9f)), 8f) * 10f;
+            Girar(_cabeza, raiz.right, _wBusca * (24f + olfateo));
+            if (_cuello2 != null)
+            {
+                Girar(_cuello2, raiz.up, _wBusca * 34f * Mathf.Sin(t * 0.8f));
+                // persigue: el cuello se estira al frente (compensa el pecho que se inclinó)
+                Girar(_cuello2, raiz.right, -10f * _wPersigue - 18f * _erguir);
+            }
+        }
 
         // 5) patas: pasos en diagonal y IK
         float tPaso = Mathf.Lerp(tiempoPaso, tiempoPaso * 0.55f, Mathf.Clamp01(rapidez / 3f));
@@ -297,6 +354,14 @@ public class CriaturaProcedural : MonoBehaviour
                 float s = Mathf.SmoothStep(0f, 1f, p.t);
                 meta = Vector3.Lerp(p.desde, p.hacia, s) + Vector3.up * (Mathf.Sin(p.t * Mathf.PI) * alturaPaso);
             }
+            // atrapa: los brazos de adelante se despegan del piso y van por el jugador
+            if (p.mano && obj != null && (_erguir + _lanzar) > 0.001f)
+            {
+                float lado = p.casaLocal.x >= 0f ? 1f : -1f;
+                Vector3 agarre = obj.position + raiz.right * (0.28f * lado) + Vector3.down * (0.25f + 0.25f * _erguir);
+                Vector3 alzada = p.plantado + Vector3.up * 0.55f + raiz.forward * 0.2f;
+                meta = Vector3.Lerp(Vector3.Lerp(meta, alzada, _erguir), agarre, _lanzar);
+            }
             IK(p.a, p.b, p.c, meta, raiz.TransformPoint(p.poloLocal));
             p.c.rotation = raiz.rotation * p.cRel;
             if (p.moviendo)   // la mano se levanta de punta y se vuelve a plantar
@@ -322,7 +387,7 @@ public class CriaturaProcedural : MonoBehaviour
         Espasmos(Time.time, cazando);
         if (ojos != null && ojos.Length > 0)
         {
-            float luz = (0.55f + 0.45f * Mathf.PerlinNoise(t * 3f, 9.1f)) * (cazando ? 2.4f : 1.2f);
+            float luz = (0.55f + 0.45f * Mathf.PerlinNoise(t * 3f, 9.1f)) * (cazando ? 2.4f : 1.2f) * (1f + 1.5f * (_erguir + _lanzar));
             _bloque.SetColor("_BaseColor", brilloOjos * luz);
             foreach (var r in ojos)
                 if (r != null) r.SetPropertyBlock(_bloque);

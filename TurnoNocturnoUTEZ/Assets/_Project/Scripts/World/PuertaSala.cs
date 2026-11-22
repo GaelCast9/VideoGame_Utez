@@ -85,11 +85,13 @@ public class PuertaSala : MonoBehaviour, IInteractable
     public bool AbrirPorMonstruo()
     {
         if (conLlave) return false;
-        if (!abierta && !_moviendo) StartCoroutine(Girar(true, false));
+        if (!abierta && !_moviendo) StartCoroutine(Girar(true, false, true));
         return true;
     }
 
-    IEnumerator Girar(bool abrir, bool pedirSala)
+    // (2026-11-22, animaciones) el monstruo no abre: empuja. La hoja sale disparada en un tercio
+    // del tiempo, se pasa de su tope, rebota y se queda temblando: se sabe quién abrió sin verlo.
+    IEnumerator Girar(bool abrir, bool pedirSala, bool deGolpe = false)
     {
         _moviendo = true;
 
@@ -111,12 +113,30 @@ public class PuertaSala : MonoBehaviour, IInteractable
         Quaternion desde = transform.localRotation;
         Quaternion hasta = abrir ? _abierta : _cerrada;
         float t = 0f;
-        while (t < duracion)
+        float dur = deGolpe ? duracion * 0.35f : duracion;
+        while (t < dur)
         {
             t += Time.deltaTime;
-            float k = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t / duracion));
+            float s = Mathf.Clamp01(t / dur);
+            // de golpe: sale rápido (ease-out)
+            float k = deGolpe ? 1f - (1f - s) * (1f - s) * (1f - s) : Mathf.SmoothStep(0f, 1f, s);
             transform.localRotation = Quaternion.Slerp(desde, hasta, k);
             yield return null;
+        }
+        if (deGolpe)
+        {
+            // pega en el tope y rebota hacia cerrada (nunca más allá de abierta: no cruza el muro),
+            // cada vez menos, hasta quedarse
+            const float rebote = 0.7f;
+            float r = 0f;
+            while (r < rebote)
+            {
+                r += Time.deltaTime;
+                float u = Mathf.Clamp01(r / rebote);
+                float atras = 0.14f * Mathf.Abs(Mathf.Sin(u * Mathf.PI * 2.5f)) * (1f - u) * (1f - u);
+                transform.localRotation = Quaternion.Slerp(desde, hasta, 1f - atras);
+                yield return null;
+            }
         }
         transform.localRotation = hasta;
         abierta = abrir;
