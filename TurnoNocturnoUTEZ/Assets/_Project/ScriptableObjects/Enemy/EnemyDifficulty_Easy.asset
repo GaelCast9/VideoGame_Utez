@@ -20,7 +20,7 @@ MonoBehaviour:
   hearMultiplier: 0.8
   wanderSpeed: 1.35
   investigateSpeed: 1.85
-  chaseSpeed: 2.35
+  chaseSpeed: 3
   searchSpeed: 1.7
   investigateWait: 2.9
   catchDistance: 1.15

@@ -191,6 +191,10 @@ public class PauseMenuController : MonoBehaviour
 
     static bool IsEndScreenActive()
     {
+        // (2026-11-22) el segundo de la atrapada ya es el final: sin pausa encima
+        if (AtrapadaJugador.Activa)
+            return true;
+
         VictoryDirector victory = FindAnyObjectByType<VictoryDirector>();
         if (victory != null && victory.IsShowing)
             return true;

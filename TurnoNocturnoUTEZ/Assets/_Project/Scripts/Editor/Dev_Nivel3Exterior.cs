@@ -580,7 +580,16 @@ public static class Dev_Nivel3Exterior
 
         // objetos
         Mover(s, "Checkpoint_PC", new Vector3(11.6f, 0.045f, 24.6f), 90f);
-        Mover(s, "Pickup_Battery", new Vector3(-21.4f, -0.70f, 44.2f));
+        GameObject bateria = Mover(s, "Pickup_Battery", new Vector3(-21.4f, -0.70f, 44.2f));
+        // (2026-11-22, balance) el nivel más oscuro tenía una sola batería: otra en la esquina
+        // este, junto al contenedor, de camino al gabinete
+        if (bateria != null && Raiz(s, "Pickup_Battery_2") == null)
+        {
+            GameObject b2 = Object.Instantiate(bateria);
+            b2.name = "Pickup_Battery_2";
+            SceneManager.MoveGameObjectToScene(b2, s);
+        }
+        Mover(s, "Pickup_Battery_2", new Vector3(20.5f, -0.70f, 49.6f));
         Mover(s, "Pickup_Lata", new Vector3(10.6f, 0.03f, 38.6f));     // en el andén, junto a la rampa
         Mover(s, "Pickup_Piedra", new Vector3(13.8f, 0.03f, 30.0f));
         Mover(s, "Pickup_Ladrillo", new Vector3(-24.3f, -0.71f, 41.3f));

@@ -267,8 +267,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FlashlightController
   flashlightLight: {fileID: 6774863568502832322}
   maxBattery: 100
-  drainPerSecond: 4
-  startBattery: 20
+  drainPerSecond: 1.5
+  startBattery: 40
   onIntensity: 2.2
   range: 18
   spotAngle: 55

@@ -339,7 +339,7 @@ riesgos serios son estos: **nunca se había hecho un `.exe`**, que es condición
 | 3 | **Nivel 3 — Exterior (7.7)**: vestíbulo → estacionamiento → portón, con el exterior de Blender. ✅ 2026-11-21 (`02-tecnico/26-nivel3-exterior.md`) | Ídem + cierre de la run |
 | 4 | **Interfaz con identidad**: un tema propio para menús y HUD, y el menú principal con el pasillo de fondo. ✅ 2026-11-22 (`02-tecnico/27-interfaz-tema.md`) | UI coherente con el arte (2 pts), legibilidad |
 | 5 | **Animaciones (7.x)**: estados claros del monstruo, puertas y manos. ✅ 2026-11-22 (`02-tecnico/28-animaciones.md`) | Modelos y animaciones (6 pts) |
-| 6 | **Bugs y balance (9.1-9.2)** con lo que reporte el equipo jugando el `.exe` | Estabilidad |
+| 6 | **Bugs y balance (9.1-9.2)** con lo que reporte el equipo jugando el `.exe`. Revisión propia ✅ 2026-11-22 (`02-tecnico/29-balance-y-revision.md`); falta lo que reporte el equipo | Estabilidad |
 | 7 | **GDD definitivo, checklist de rúbrica, roles y guía de defensa (D, 9.4)** | Defensa individual 5 pts + 30 % en preguntas |
 | 8 | Extras baratos: sensibilidad del mouse, control, tutorial de los primeros minutos | Sobresalientes |
 
@@ -372,7 +372,8 @@ riesgos serios son estos: **nunca se había hecho un `.exe`**, que es condición
   Elite y Barlow Condensed) para menús, pausa, HUD y pantallas finales, y el menú principal con el
   pasillo de terror de fondo.
 - 2026-11-22: **animaciones**. El monstruo tiene una postura por estado (oye, persigue agachado, olfatea, se lanza). La atrapada dura un segundo antes de la derrota y la puerta que abre el monstruo sale de golpe.
-- Siguiente: el paso 6 de la "Recta final" (bugs y balance).
+- 2026-11-22: **balance y revisión propia**. Linterna 1.5/s con 40 al empezar. El monstruo ya alcanza caminando en Media y Difícil. Hay una segunda batería en el nivel 3 y no se puede pausar en la atrapada.
+- Siguiente: el paso 7 de la "Recta final" (GDD definitivo, checklist de rúbrica, roles y guía de defensa).
 
 ## Estado al 2026-09-09 (histórico)
 
