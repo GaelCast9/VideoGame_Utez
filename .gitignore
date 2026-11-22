@@ -8,6 +8,8 @@
 [Uu]ser[Ss]ettings/
 [Mm]emoryCaptures/
 [Rr]ecordings/
+# escenas que Unity guarda solo cuando se cierra de golpe (copias de rescate, no van al repo)
+[Aa]ssets/_Recovery/
 
 # Solución y proyectos que Unity regenera
 *.csproj
