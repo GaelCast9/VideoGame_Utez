@@ -326,14 +326,25 @@ Lista de sonidos: `03-produccion/01-roles-audio-animacion.md`
 
 ---
 
-## Orden de la próxima sesión (cuando digas “seguimos”)
+## Recta final: orden acordado el 2026-11-21 (entrega en 2 semanas, ~2026-12-05)
 
-1. **2.1** Prefab del Player  
-2. **2.2** Linterna + batería  
-3. Explicación de Light / consumo / tecla F  
-4. Playtest corto  
+Se revisó todo contra la rúbrica (`00-fuentes/rebrica-evaluacio-juego-profesor.md`). Los dos
+riesgos serios son estos: **nunca se había hecho un `.exe`**, que es condición para aprobar, y
+**los niveles 2 y 3 eran bloques grises**.
 
-No saltamos a enemigo ni a Blender hasta cerrar Fase 2 (salvo que acuerdes un desvío explícito).
+| # | Qué | Por qué (rúbrica) |
+| --- | --- | --- |
+| 1 | **Primer build `.exe` + limpieza** (fuera SampleScene y restos de prueba, avisos obsoletos, scripts viejos que pisan la lista del build) | Build y estabilidad 7 pts + condición mínima |
+| 2 | **Nivel 2 — Apagón**: el mismo edificio a oscuras, luces de emergencia, monstruo más rápido, el fusible en el ala de Soporte. Reemplaza el bloque gris | Materiales/iluminación, diseño 3D, "segundo nivel que modifique la experiencia" |
+| 3 | **Nivel 3 — Exterior (7.7)**: vestíbulo → estacionamiento → portón, con el exterior de Blender | Ídem + cierre de la run |
+| 4 | **Interfaz con identidad**: un tema propio para menús y HUD, y el menú principal con el pasillo de fondo | UI coherente con el arte (2 pts), legibilidad |
+| 5 | **Animaciones (7.x)**: estados claros del monstruo, puertas y manos | Modelos y animaciones (6 pts) |
+| 6 | **Bugs y balance (9.1-9.2)** con lo que reporte el equipo jugando el `.exe` | Estabilidad |
+| 7 | **GDD definitivo, checklist de rúbrica, roles y guía de defensa (D, 9.4)** | Defensa individual 5 pts + 30 % en preguntas |
+| 8 | Extras baratos: sensibilidad del mouse, control, tutorial de los primeros minutos | Sobresalientes |
+
+**Decisiones del 2026-11-21:** el nivel 2 es "Apagón". **El monstruo puede entrar a las salas**
+(cierra la decisión abierta desde 7.5). El experimento PSX se descartó: se borró su stash.
 
 ---
 
@@ -348,7 +359,15 @@ No saltamos a enemigo ni a Blender hasta cerrar Fase 2 (salvo que acuerdes un de
 
 ---
 
-## Estado al 2026-09-09
+## Estado al 2026-11-21
+
+- Fases 0-6 y 8: ✅. Además 6.7, las opciones de gráficos (5 niveles y detección de la PC).
+- Fase 7: 7.1-7.6f ✅. Docencia 4 con **dos plantas jugables**: la llave está arriba, el
+  monstruo sube por la escalera y hay ventana al fondo del pasillo de arriba. Occlusion culling
+  re-horneado.
+- Siguiente: el orden de la "Recta final" (arriba).
+
+## Estado al 2026-09-09 (histórico)
 
 - Fase 0–6: ✅  
 - Fase 7: **EN CURSO** — 7.1 a **7.6 cerradas**. Docencia 4 es recorrible: pasillo de planta

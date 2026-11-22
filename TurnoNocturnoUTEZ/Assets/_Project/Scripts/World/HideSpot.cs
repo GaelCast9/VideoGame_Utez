@@ -163,7 +163,7 @@ public class HideSpot : MonoBehaviour, IInteractable
 
     PlayerHideController FindHiddenPlayerHere()
     {
-        PlayerHideController[] players = FindObjectsByType<PlayerHideController>(FindObjectsSortMode.None);
+        PlayerHideController[] players = FindObjectsByType<PlayerHideController>();
         foreach (PlayerHideController p in players)
         {
             if (p.IsHidden && p.CurrentSpot == this)

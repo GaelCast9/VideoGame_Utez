@@ -59,10 +59,10 @@ public class DifficultyDirector : MonoBehaviour
 
     void Start()
     {
-        _enemies = FindObjectsByType<EnemyBrain>(FindObjectsSortMode.None);
+        _enemies = FindObjectsByType<EnemyBrain>();
 
         // Si hay LevelBootstrap, él define la dificultad inicial del nivel.
-        if (FindFirstObjectByType<LevelBootstrap>() != null)
+        if (FindAnyObjectByType<LevelBootstrap>() != null)
             return;
 
         SetTier(EnemyDifficultyProfile.Tier.Easy, "Inicio de partida", forceAlert: false);
@@ -131,7 +131,7 @@ public class DifficultyDirector : MonoBehaviour
     void ApplyToEnemies(EnemyDifficultyProfile profile)
     {
         if (_enemies == null || _enemies.Length == 0)
-            _enemies = FindObjectsByType<EnemyBrain>(FindObjectsSortMode.None);
+            _enemies = FindObjectsByType<EnemyBrain>();
 
         for (int i = 0; i < _enemies.Length; i++)
         {

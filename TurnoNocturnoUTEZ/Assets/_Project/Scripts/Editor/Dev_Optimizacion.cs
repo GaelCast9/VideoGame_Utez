@@ -184,7 +184,7 @@ public static class Dev_Optimizacion
         Scene s = SceneManager.GetActiveScene();
         if (s.path != Level01) s = EditorSceneManager.OpenScene(Level01, OpenSceneMode.Single);
 
-        var ya = Object.FindFirstObjectByType<GestorSombras>();
+        var ya = Object.FindAnyObjectByType<GestorSombras>();
         if (ya == null)
         {
             var padre = GameObject.Find("Sistemas") ?? GameObject.Find("Pasillo_UTEZ");

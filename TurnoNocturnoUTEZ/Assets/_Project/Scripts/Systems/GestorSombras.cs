@@ -75,7 +75,7 @@ public class GestorSombras : MonoBehaviour
         _luces.Clear();
         _parpadeo.Clear();
         // Include: algunas están desactivadas por este mismo gestor y tienen que volver.
-        var todas = FindObjectsByType<Light>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        var todas = FindObjectsByType<Light>(FindObjectsInactive.Include);
         foreach (Light l in todas)
         {
             if (l == null || l.type != LightType.Point) continue;

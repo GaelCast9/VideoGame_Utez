@@ -771,7 +771,7 @@ public static class Dev_SetupAulasUTEZ
 
         // --- fuera los triggers de teletransporte de la etapa anterior
         int viejos = 0;
-        foreach (var d in UnityEngine.Object.FindObjectsByType<AulaDoor>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        foreach (var d in UnityEngine.Object.FindObjectsByType<AulaDoor>(FindObjectsInactive.Include))
         {
             UnityEngine.Object.DestroyImmediate(d.gameObject);
             viejos++;
@@ -834,7 +834,7 @@ public static class Dev_SetupAulasUTEZ
             radioDescarga = 20f,
         });
 
-        var cargador = UnityEngine.Object.FindFirstObjectByType<CargadorSalas>();
+        var cargador = UnityEngine.Object.FindAnyObjectByType<CargadorSalas>();
         if (cargador == null)
         {
             var go = new GameObject("CargadorSalas");

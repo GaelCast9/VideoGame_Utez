@@ -322,7 +322,7 @@ public class EnemyBrain : MonoBehaviour
     void BuildSearchTargets(Vector3 around)
     {
         _searchTargets.Clear();
-        HideSpot[] spots = FindObjectsByType<HideSpot>(FindObjectsSortMode.None);
+        HideSpot[] spots = FindObjectsByType<HideSpot>();
         List<HideSpot> candidates = new List<HideSpot>();
 
         for (int i = 0; i < spots.Length; i++)

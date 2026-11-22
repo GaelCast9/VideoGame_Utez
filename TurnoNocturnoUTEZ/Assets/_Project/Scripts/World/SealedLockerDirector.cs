@@ -24,7 +24,7 @@ public class SealedLockerDirector : MonoBehaviour
 
     public void Apply()
     {
-        BuildingHideZone[] zones = FindObjectsByType<BuildingHideZone>(FindObjectsSortMode.None);
+        BuildingHideZone[] zones = FindObjectsByType<BuildingHideZone>();
 
         if (zones.Length == 0)
         {

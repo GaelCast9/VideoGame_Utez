@@ -16,7 +16,7 @@ public class ExitWinTrigger : MonoBehaviour
         if (gate == null)
             gate = GetComponentInParent<ExitGate>();
         if (gate == null)
-            gate = FindFirstObjectByType<ExitGate>();
+            gate = FindAnyObjectByType<ExitGate>();
     }
 
     void OnTriggerEnter(Collider other)
