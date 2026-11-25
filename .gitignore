@@ -39,6 +39,7 @@ crashlytics-build.properties
 
 # Respaldos locales (Git ya es el historial)
 _respaldos/
+*.blend1
 
 # Python de los scripts de Blender / audio
 **/__pycache__/

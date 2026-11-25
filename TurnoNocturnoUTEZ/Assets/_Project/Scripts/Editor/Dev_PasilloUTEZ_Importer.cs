@@ -29,13 +29,15 @@ public class Dev_PasilloUTEZ_Importer : AssetPostprocessor
     // son mosaicos que se repiten por metro, no atlas
     public const string TexRootExterior   = "Assets/_Project/Art/Textures/ExteriorUTEZ/";
     public const string ModelRootExterior = "Assets/_Project/Art/Models/ExteriorUTEZ/";
+    public const string TexRootPoolrooms   = "Assets/_Project/Art/Textures/PoolroomsUTEZ/";
+    public const string ModelRootPoolrooms = "Assets/_Project/Art/Models/PoolroomsUTEZ/";
 
     static bool EsTextura(string p) => p.StartsWith(TexRoot) || p.StartsWith(TexRootAulas) || p.StartsWith(TexRootProps)
                                        || p.StartsWith(TexRootPersonajes) || p.StartsWith(TexRootBasura)
-                                       || p.StartsWith(TexRootExterior);
+                                       || p.StartsWith(TexRootExterior) || p.StartsWith(TexRootPoolrooms);
     static bool EsModelo(string p)  => p.StartsWith(ModelRoot) || p.StartsWith(ModelRootAulas) || p.StartsWith(ModelRootProps)
                                        || p.StartsWith(ModelRootPersonajes) || p.StartsWith(ModelRootBasura)
-                                       || p.StartsWith(ModelRootExterior);
+                                       || p.StartsWith(ModelRootExterior) || p.StartsWith(ModelRootPoolrooms);
 
     void OnPreprocessTexture()
     {
@@ -78,7 +80,7 @@ public class Dev_PasilloUTEZ_Importer : AssetPostprocessor
             ti.sRGBTexture = true;
         }
 
-        if (assetPath.StartsWith(TexRootExterior))
+        if (assetPath.StartsWith(TexRootExterior) || assetPath.StartsWith(TexRootPoolrooms))
         {
             ti.wrapMode = TextureWrapMode.Repeat;     // mosaico de S metros: se repite sin costura
             ti.maxTextureSize = 1024;
@@ -116,7 +118,7 @@ public class Dev_PasilloUTEZ_Importer : AssetPostprocessor
         // UV2 para lightmaps, salvo en los objetos del juego: miden centimetros y el FBX los
         // trae a escala 1/100, y el desenvuelto de Unity dejaba la llave sin un solo triangulo.
         // Su UV de horneado ya no se encima, asi que sirve igual si algun dia se hornea luz.
-        mi.generateSecondaryUV = !assetPath.StartsWith(ModelRootProps) && !assetPath.StartsWith(ModelRootBasura);
+        mi.generateSecondaryUV = !assetPath.StartsWith(ModelRootProps) && !assetPath.StartsWith(ModelRootBasura) && !assetPath.StartsWith(ModelRootPoolrooms);
         mi.meshCompression = ModelImporterMeshCompression.Off;
         mi.isReadable = false;
         mi.addCollider = false;                             // los colliders se ponen en el prefab

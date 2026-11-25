@@ -196,6 +196,18 @@ public class FlashlightController : MonoBehaviour
             SetLightActive(false);
     }
 
+    /// <summary>Ajusta el gasto por segundo y el alcance en niveles amplios (como Poolrooms) sin afectar otros niveles.</summary>
+    public void ConfigurarConsumo(float nuevoDrainPerSecond, float nuevoAlcance = -1f)
+    {
+        drainPerSecond = Mathf.Max(0.05f, nuevoDrainPerSecond);
+        if (nuevoAlcance > 0f)
+        {
+            range = nuevoAlcance;
+            if (flashlightLight != null)
+                flashlightLight.range = range;
+        }
+    }
+
     public void SetLightActive(bool on)
     {
         IsOn = on && CurrentBattery > 0f && _equipped;

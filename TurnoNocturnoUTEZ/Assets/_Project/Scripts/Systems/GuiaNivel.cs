@@ -130,6 +130,27 @@ public class GuiaNivel : MonoBehaviour
                 break;
             }
 
+            case "Level_Poolrooms":
+            {
+                int totalValv = Mathf.Max(3, PoolValve.TotalValves);
+                if (Tiene("fuse_industrial"))
+                {
+                    objetivo = "Cruza la esclusa Norte para escapar de las Poolrooms";
+                    destino = salida;
+                }
+                else if (PoolValve.ValvesActivated >= totalValv)
+                {
+                    objetivo = "Esclusa abierta: recoge el Fusible Industrial en la Cámara Norte";
+                    destino = BuscarObjeto("fuse_industrial") ?? salida;
+                }
+                else
+                {
+                    objetivo = $"Explora las 3 alas y gira las válvulas en lo seco ({PoolValve.ValvesActivated}/{totalValv})";
+                    destino = BuscarValvulaPendiente(_jugador != null ? _jugador.position : Vector3.zero);
+                }
+                break;
+            }
+
             default:
                 objetivo = "Encuentra la salida";
                 destino = salida;
@@ -184,6 +205,23 @@ public class GuiaNivel : MonoBehaviour
             if (t.isActiveAndEnabled) return t.transform.position;
         ExitGate porton = FindAnyObjectByType<ExitGate>();
         return porton != null ? porton.transform.position : (Vector3?)null;
+    }
+
+    static Vector3? BuscarValvulaPendiente(Vector3 desde)
+    {
+        PoolValve mejor = null;
+        float mejorDist = float.MaxValue;
+        foreach (PoolValve v in FindObjectsByType<PoolValve>())
+        {
+            if (v == null || !v.isActiveAndEnabled || v.IsActivated) continue;
+            float d = (v.transform.position - desde).sqrMagnitude;
+            if (d < mejorDist)
+            {
+                mejorDist = d;
+                mejor = v;
+            }
+        }
+        return mejor != null ? mejor.transform.position : (Vector3?)null;
     }
 
     /// <summary>Distancia en planta del jugador al destino (o -1).</summary>

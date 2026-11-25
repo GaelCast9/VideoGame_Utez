@@ -201,6 +201,22 @@ public class Prologo : MonoBehaviour
                     nota = "Escóndete en un contenedor de basura o entre los coches mientras abre, y crúzalo en cuanto puedas.",
                 });
                 break;
+
+            case "Level_Poolrooms":
+                p.Add(new Pagina
+                {
+                    encabezado = "SUBSUELO INUNDADO  ·  UTEZ",
+                    titulo = "Las Poolrooms",
+                    cuerpo = "Caíste al complejo subterráneo de cisternas y albercas bajo el campus. Una Araña Gigante habita en la oscuridad: camina por las pasarelas secas, trepa las paredes y deambula por el techo, pero jamás entra al agua.",
+                });
+                p.Add(new Pagina
+                {
+                    encabezado = "TU OBJETIVO",
+                    titulo = "Abre las 3 válvulas",
+                    cuerpo = "Explora las alas Oeste, Este y el Santuario Norte para girar las 3 válvulas hidráulicas en lo seco. Al activarlas todas se abrirá la esclusa láser del Fusible Industrial y la salida Norte.",
+                    nota = "El agua es tu refugio: si la araña te persigue en lo seco, salta al agua para obligarla a subir al techo y marcharse a otra ala.",
+                });
+                break;
         }
         return p;
     }

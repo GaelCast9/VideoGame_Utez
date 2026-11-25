@@ -1,0 +1,16008 @@
+{
+ "proyecto": "Turno Nocturno: UTEZ - Complejo No Lineal Poolrooms + Jefe Arana",
+ "unidades": "metros",
+ "ejes": "coordenadas de BLENDER (Z arriba). Misma conversion que el pasillo.",
+ "instancias": [
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0001",
+   "pos": [
+    -32.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0001",
+   "pos": [
+    -32.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0001",
+   "pos": [
+    -32.0,
+    -18.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0002",
+   "pos": [
+    -34.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0002",
+   "pos": [
+    -32.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0002",
+   "pos": [
+    -32.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0003",
+   "pos": [
+    -34.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0003",
+   "pos": [
+    -32.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0003",
+   "pos": [
+    -32.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0004",
+   "pos": [
+    -34.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0004",
+   "pos": [
+    -32.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0004",
+   "pos": [
+    -32.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0005",
+   "pos": [
+    -34.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0005",
+   "pos": [
+    -32.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0005",
+   "pos": [
+    -32.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0006",
+   "pos": [
+    -34.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0006",
+   "pos": [
+    -32.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0006",
+   "pos": [
+    -32.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0007",
+   "pos": [
+    -34.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0007",
+   "pos": [
+    -32.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0007",
+   "pos": [
+    -32.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0008",
+   "pos": [
+    -34.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0008",
+   "pos": [
+    -32.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0008",
+   "pos": [
+    -32.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0009",
+   "pos": [
+    -34.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0009",
+   "pos": [
+    -32.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0009",
+   "pos": [
+    -32.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0010",
+   "pos": [
+    -32.0,
+    18.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0011",
+   "pos": [
+    -34.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0010",
+   "pos": [
+    -28.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0010",
+   "pos": [
+    -28.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0012",
+   "pos": [
+    -28.0,
+    -22.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0013",
+   "pos": [
+    -30.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0011",
+   "pos": [
+    -28.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0011",
+   "pos": [
+    -28.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0012",
+   "pos": [
+    -28.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0012",
+   "pos": [
+    -28.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0001",
+   "pos": [
+    -28.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0001",
+   "pos": [
+    -28.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0001",
+   "pos": [
+    -28.0,
+    -9.72,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0002",
+   "pos": [
+    -29.72,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolSkylight",
+   "nombre": "PoolSkylight_0001",
+   "pos": [
+    -28.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0002",
+   "pos": [
+    -28.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0002",
+   "pos": [
+    -28.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0003",
+   "pos": [
+    -29.72,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0013",
+   "pos": [
+    -28.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0003",
+   "pos": [
+    -28.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0003",
+   "pos": [
+    -28.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0004",
+   "pos": [
+    -28.0,
+    1.72,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0005",
+   "pos": [
+    -29.72,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0014",
+   "pos": [
+    -28.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0004",
+   "pos": [
+    -28.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0004",
+   "pos": [
+    -28.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolBridge",
+   "nombre": "PoolBridge_0001",
+   "pos": [
+    -28.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0015",
+   "pos": [
+    -28.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0005",
+   "pos": [
+    -28.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0005",
+   "pos": [
+    -28.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0006",
+   "pos": [
+    -28.0,
+    6.28,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0007",
+   "pos": [
+    -29.72,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolSkylight",
+   "nombre": "PoolSkylight_0002",
+   "pos": [
+    -28.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0006",
+   "pos": [
+    -28.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0006",
+   "pos": [
+    -28.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0008",
+   "pos": [
+    -28.0,
+    13.72,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0009",
+   "pos": [
+    -29.72,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0016",
+   "pos": [
+    -28.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0013",
+   "pos": [
+    -28.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0017",
+   "pos": [
+    -28.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0014",
+   "pos": [
+    -28.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0018",
+   "pos": [
+    -28.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0014",
+   "pos": [
+    -30.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0015",
+   "pos": [
+    -28.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0019",
+   "pos": [
+    -28.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0015",
+   "pos": [
+    -28.0,
+    26.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0016",
+   "pos": [
+    -30.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0016",
+   "pos": [
+    -24.0,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0020",
+   "pos": [
+    -24.0,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0017",
+   "pos": [
+    -24.0,
+    -30.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0018",
+   "pos": [
+    -26.0,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0017",
+   "pos": [
+    -24.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0021",
+   "pos": [
+    -24.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0019",
+   "pos": [
+    -26.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0018",
+   "pos": [
+    -24.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0022",
+   "pos": [
+    -24.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0019",
+   "pos": [
+    -24.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolSkylight",
+   "nombre": "PoolSkylight_0003",
+   "pos": [
+    -24.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0007",
+   "pos": [
+    -24.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0007",
+   "pos": [
+    -24.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0010",
+   "pos": [
+    -24.0,
+    -13.72,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0011",
+   "pos": [
+    -25.72,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0023",
+   "pos": [
+    -24.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0008",
+   "pos": [
+    -24.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0008",
+   "pos": [
+    -24.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolPillarRound",
+   "nombre": "PoolPillarRound_0001",
+   "pos": [
+    -24.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0024",
+   "pos": [
+    -24.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0009",
+   "pos": [
+    -24.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0009",
+   "pos": [
+    -24.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0025",
+   "pos": [
+    -24.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0010",
+   "pos": [
+    -24.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0010",
+   "pos": [
+    -24.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolPillarRound",
+   "nombre": "PoolPillarRound_0002",
+   "pos": [
+    -24.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0012",
+   "pos": [
+    -24.0,
+    1.72,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolSkylight",
+   "nombre": "PoolSkylight_0004",
+   "pos": [
+    -24.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0011",
+   "pos": [
+    -24.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0011",
+   "pos": [
+    -24.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolBridge",
+   "nombre": "PoolBridge_0002",
+   "pos": [
+    -24.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0026",
+   "pos": [
+    -24.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0012",
+   "pos": [
+    -24.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0012",
+   "pos": [
+    -24.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolPillarRound",
+   "nombre": "PoolPillarRound_0003",
+   "pos": [
+    -24.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0013",
+   "pos": [
+    -24.0,
+    6.28,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0027",
+   "pos": [
+    -24.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0013",
+   "pos": [
+    -24.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0013",
+   "pos": [
+    -24.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0028",
+   "pos": [
+    -24.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0014",
+   "pos": [
+    -24.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0014",
+   "pos": [
+    -24.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0014",
+   "pos": [
+    -25.72,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolSkylight",
+   "nombre": "PoolSkylight_0005",
+   "pos": [
+    -24.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0015",
+   "pos": [
+    -24.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0015",
+   "pos": [
+    -24.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0015",
+   "pos": [
+    -24.0,
+    21.72,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0016",
+   "pos": [
+    -25.72,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0029",
+   "pos": [
+    -24.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0020",
+   "pos": [
+    -24.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0030",
+   "pos": [
+    -24.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0021",
+   "pos": [
+    -24.0,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0031",
+   "pos": [
+    -24.0,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0020",
+   "pos": [
+    -24.0,
+    30.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0021",
+   "pos": [
+    -26.0,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0022",
+   "pos": [
+    -20.0,
+    -32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0032",
+   "pos": [
+    -20.0,
+    -32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0022",
+   "pos": [
+    -20.0,
+    -34.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0023",
+   "pos": [
+    -22.0,
+    -32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0023",
+   "pos": [
+    -20.0,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0033",
+   "pos": [
+    -20.0,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0016",
+   "pos": [
+    -20.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0016",
+   "pos": [
+    -20.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0017",
+   "pos": [
+    -20.0,
+    -25.72,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0018",
+   "pos": [
+    -21.72,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0034",
+   "pos": [
+    -20.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0017",
+   "pos": [
+    -20.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0017",
+   "pos": [
+    -20.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0019",
+   "pos": [
+    -21.72,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0035",
+   "pos": [
+    -20.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0018",
+   "pos": [
+    -20.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0018",
+   "pos": [
+    -20.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0020",
+   "pos": [
+    -21.72,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0036",
+   "pos": [
+    -20.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0019",
+   "pos": [
+    -20.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0019",
+   "pos": [
+    -20.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0037",
+   "pos": [
+    -20.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0020",
+   "pos": [
+    -20.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0020",
+   "pos": [
+    -20.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0038",
+   "pos": [
+    -20.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0024",
+   "pos": [
+    -18.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0021",
+   "pos": [
+    -20.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0021",
+   "pos": [
+    -20.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0039",
+   "pos": [
+    -20.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0025",
+   "pos": [
+    -18.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0022",
+   "pos": [
+    -20.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0022",
+   "pos": [
+    -20.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0021",
+   "pos": [
+    -20.0,
+    1.72,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0022",
+   "pos": [
+    -18.28,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0040",
+   "pos": [
+    -20.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0023",
+   "pos": [
+    -20.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0023",
+   "pos": [
+    -20.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolBridge",
+   "nombre": "PoolBridge_0003",
+   "pos": [
+    -20.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0041",
+   "pos": [
+    -20.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0026",
+   "pos": [
+    -18.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0024",
+   "pos": [
+    -20.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0024",
+   "pos": [
+    -20.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0023",
+   "pos": [
+    -20.0,
+    6.28,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0042",
+   "pos": [
+    -20.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0027",
+   "pos": [
+    -18.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0025",
+   "pos": [
+    -20.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0025",
+   "pos": [
+    -20.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0043",
+   "pos": [
+    -20.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0026",
+   "pos": [
+    -20.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0026",
+   "pos": [
+    -20.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolPillarRound",
+   "nombre": "PoolPillarRound_0004",
+   "pos": [
+    -20.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0044",
+   "pos": [
+    -20.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0027",
+   "pos": [
+    -20.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0027",
+   "pos": [
+    -20.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0045",
+   "pos": [
+    -20.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0028",
+   "pos": [
+    -20.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0028",
+   "pos": [
+    -20.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0024",
+   "pos": [
+    -20.0,
+    25.72,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0025",
+   "pos": [
+    -21.72,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0046",
+   "pos": [
+    -20.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0024",
+   "pos": [
+    -20.0,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0047",
+   "pos": [
+    -20.0,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0028",
+   "pos": [
+    -20.0,
+    30.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0025",
+   "pos": [
+    -16.0,
+    -32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0048",
+   "pos": [
+    -16.0,
+    -32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0029",
+   "pos": [
+    -16.0,
+    -34.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0029",
+   "pos": [
+    -16.0,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0029",
+   "pos": [
+    -16.0,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0026",
+   "pos": [
+    -16.0,
+    -29.72,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0027",
+   "pos": [
+    -17.72,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0049",
+   "pos": [
+    -16.0,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0030",
+   "pos": [
+    -16.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0030",
+   "pos": [
+    -16.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0050",
+   "pos": [
+    -16.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0031",
+   "pos": [
+    -16.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0031",
+   "pos": [
+    -16.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0051",
+   "pos": [
+    -16.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0032",
+   "pos": [
+    -16.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0032",
+   "pos": [
+    -16.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolPillarRound",
+   "nombre": "PoolPillarRound_0005",
+   "pos": [
+    -16.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0052",
+   "pos": [
+    -16.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0033",
+   "pos": [
+    -16.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0033",
+   "pos": [
+    -16.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0053",
+   "pos": [
+    -16.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0030",
+   "pos": [
+    -16.0,
+    -10.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0034",
+   "pos": [
+    -16.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0034",
+   "pos": [
+    -16.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolBridge",
+   "nombre": "PoolBridge_0004",
+   "pos": [
+    -16.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0054",
+   "pos": [
+    -16.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0031",
+   "pos": [
+    -16.0,
+    -2.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0032",
+   "pos": [
+    -16.0,
+    2.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0035",
+   "pos": [
+    -16.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0035",
+   "pos": [
+    -16.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0055",
+   "pos": [
+    -16.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0033",
+   "pos": [
+    -16.0,
+    10.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0036",
+   "pos": [
+    -16.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0036",
+   "pos": [
+    -16.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0056",
+   "pos": [
+    -16.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0037",
+   "pos": [
+    -16.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0037",
+   "pos": [
+    -16.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0057",
+   "pos": [
+    -16.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0038",
+   "pos": [
+    -16.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0038",
+   "pos": [
+    -16.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0058",
+   "pos": [
+    -16.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0039",
+   "pos": [
+    -16.0,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0039",
+   "pos": [
+    -16.0,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0028",
+   "pos": [
+    -16.0,
+    29.72,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0029",
+   "pos": [
+    -17.72,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0059",
+   "pos": [
+    -16.0,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0026",
+   "pos": [
+    -16.0,
+    32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0060",
+   "pos": [
+    -16.0,
+    32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0034",
+   "pos": [
+    -16.0,
+    34.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0035",
+   "pos": [
+    -18.0,
+    32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0027",
+   "pos": [
+    -12.0,
+    -32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0061",
+   "pos": [
+    -12.0,
+    -32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0036",
+   "pos": [
+    -12.0,
+    -34.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0040",
+   "pos": [
+    -12.0,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0040",
+   "pos": [
+    -12.0,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0030",
+   "pos": [
+    -12.0,
+    -29.72,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0062",
+   "pos": [
+    -12.0,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0041",
+   "pos": [
+    -12.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0041",
+   "pos": [
+    -12.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolPillar",
+   "nombre": "PoolPillar_0001",
+   "pos": [
+    -12.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0063",
+   "pos": [
+    -12.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0042",
+   "pos": [
+    -12.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0042",
+   "pos": [
+    -12.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0064",
+   "pos": [
+    -12.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0043",
+   "pos": [
+    -12.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0043",
+   "pos": [
+    -12.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0065",
+   "pos": [
+    -12.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0044",
+   "pos": [
+    -12.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0044",
+   "pos": [
+    -12.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0066",
+   "pos": [
+    -12.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0045",
+   "pos": [
+    -12.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0045",
+   "pos": [
+    -12.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0067",
+   "pos": [
+    -12.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0037",
+   "pos": [
+    -14.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0046",
+   "pos": [
+    -12.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0046",
+   "pos": [
+    -12.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0031",
+   "pos": [
+    -12.0,
+    -2.28,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0032",
+   "pos": [
+    -10.28,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0068",
+   "pos": [
+    -12.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0038",
+   "pos": [
+    -14.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0047",
+   "pos": [
+    -12.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0047",
+   "pos": [
+    -12.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolBridge",
+   "nombre": "PoolBridge_0005",
+   "pos": [
+    -12.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0069",
+   "pos": [
+    -12.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0048",
+   "pos": [
+    -12.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0048",
+   "pos": [
+    -12.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0033",
+   "pos": [
+    -12.0,
+    2.28,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0034",
+   "pos": [
+    -10.28,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0070",
+   "pos": [
+    -12.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0039",
+   "pos": [
+    -14.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0049",
+   "pos": [
+    -12.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0049",
+   "pos": [
+    -12.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0071",
+   "pos": [
+    -12.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0040",
+   "pos": [
+    -14.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0050",
+   "pos": [
+    -12.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0050",
+   "pos": [
+    -12.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0072",
+   "pos": [
+    -12.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0051",
+   "pos": [
+    -12.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0051",
+   "pos": [
+    -12.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0073",
+   "pos": [
+    -12.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0052",
+   "pos": [
+    -12.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0052",
+   "pos": [
+    -12.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0074",
+   "pos": [
+    -12.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0053",
+   "pos": [
+    -12.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0053",
+   "pos": [
+    -12.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolPillarRound",
+   "nombre": "PoolPillarRound_0006",
+   "pos": [
+    -12.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0075",
+   "pos": [
+    -12.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0054",
+   "pos": [
+    -12.0,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0054",
+   "pos": [
+    -12.0,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0035",
+   "pos": [
+    -12.0,
+    29.72,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0076",
+   "pos": [
+    -12.0,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0028",
+   "pos": [
+    -12.0,
+    32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0077",
+   "pos": [
+    -12.0,
+    32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0041",
+   "pos": [
+    -12.0,
+    34.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0029",
+   "pos": [
+    -8.0,
+    -36.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0078",
+   "pos": [
+    -8.0,
+    -36.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0042",
+   "pos": [
+    -8.0,
+    -38.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0043",
+   "pos": [
+    -10.0,
+    -36.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0030",
+   "pos": [
+    -8.0,
+    -32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0079",
+   "pos": [
+    -8.0,
+    -32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0055",
+   "pos": [
+    -8.0,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0055",
+   "pos": [
+    -8.0,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0036",
+   "pos": [
+    -8.0,
+    -29.72,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0080",
+   "pos": [
+    -8.0,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0056",
+   "pos": [
+    -8.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0056",
+   "pos": [
+    -8.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolSkylight",
+   "nombre": "PoolSkylight_0006",
+   "pos": [
+    -8.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0057",
+   "pos": [
+    -8.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0057",
+   "pos": [
+    -8.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0081",
+   "pos": [
+    -8.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0058",
+   "pos": [
+    -8.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0058",
+   "pos": [
+    -8.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0082",
+   "pos": [
+    -8.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0059",
+   "pos": [
+    -8.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0059",
+   "pos": [
+    -8.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0037",
+   "pos": [
+    -6.28,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0083",
+   "pos": [
+    -8.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0060",
+   "pos": [
+    -8.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0060",
+   "pos": [
+    -8.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0038",
+   "pos": [
+    -8.0,
+    -6.28,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0039",
+   "pos": [
+    -6.28,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "pieza": "PoolSkylight",
+   "nombre": "PoolSkylight_0007",
+   "pos": [
+    -8.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0031",
+   "pos": [
+    -8.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0084",
+   "pos": [
+    -8.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0061",
+   "pos": [
+    -8.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0061",
+   "pos": [
+    -8.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolBridge",
+   "nombre": "PoolBridge_0006",
+   "pos": [
+    -8.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0085",
+   "pos": [
+    -8.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0032",
+   "pos": [
+    -8.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0086",
+   "pos": [
+    -8.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0062",
+   "pos": [
+    -8.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0062",
+   "pos": [
+    -8.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0040",
+   "pos": [
+    -8.0,
+    6.28,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0041",
+   "pos": [
+    -6.28,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "pieza": "PoolSkylight",
+   "nombre": "PoolSkylight_0008",
+   "pos": [
+    -8.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0063",
+   "pos": [
+    -8.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0063",
+   "pos": [
+    -8.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0087",
+   "pos": [
+    -8.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0064",
+   "pos": [
+    -8.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0064",
+   "pos": [
+    -8.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0088",
+   "pos": [
+    -8.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0065",
+   "pos": [
+    -8.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0065",
+   "pos": [
+    -8.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0042",
+   "pos": [
+    -6.28,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0089",
+   "pos": [
+    -8.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0066",
+   "pos": [
+    -8.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0066",
+   "pos": [
+    -8.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolSkylight",
+   "nombre": "PoolSkylight_0009",
+   "pos": [
+    -8.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0067",
+   "pos": [
+    -8.0,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0067",
+   "pos": [
+    -8.0,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0043",
+   "pos": [
+    -8.0,
+    29.72,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0090",
+   "pos": [
+    -8.0,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0033",
+   "pos": [
+    -8.0,
+    32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0091",
+   "pos": [
+    -8.0,
+    32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0034",
+   "pos": [
+    -8.0,
+    36.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0092",
+   "pos": [
+    -8.0,
+    36.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0044",
+   "pos": [
+    -8.0,
+    38.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0045",
+   "pos": [
+    -10.0,
+    36.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0035",
+   "pos": [
+    -4.0,
+    -36.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0093",
+   "pos": [
+    -4.0,
+    -36.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0046",
+   "pos": [
+    -4.0,
+    -38.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0036",
+   "pos": [
+    -4.0,
+    -32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0094",
+   "pos": [
+    -4.0,
+    -32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0068",
+   "pos": [
+    -4.0,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0068",
+   "pos": [
+    -4.0,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0044",
+   "pos": [
+    -4.0,
+    -29.72,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0045",
+   "pos": [
+    -2.28,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0095",
+   "pos": [
+    -4.0,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0069",
+   "pos": [
+    -4.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0069",
+   "pos": [
+    -4.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0046",
+   "pos": [
+    -2.28,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0096",
+   "pos": [
+    -4.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0070",
+   "pos": [
+    -4.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0070",
+   "pos": [
+    -4.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0047",
+   "pos": [
+    -2.28,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0097",
+   "pos": [
+    -4.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0071",
+   "pos": [
+    -4.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0071",
+   "pos": [
+    -4.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0048",
+   "pos": [
+    -4.0,
+    -14.28,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0049",
+   "pos": [
+    -2.28,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0098",
+   "pos": [
+    -4.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0072",
+   "pos": [
+    -4.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0072",
+   "pos": [
+    -4.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolBridge",
+   "nombre": "PoolBridge_0007",
+   "pos": [
+    -4.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0099",
+   "pos": [
+    -4.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0037",
+   "pos": [
+    -4.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0100",
+   "pos": [
+    -4.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0038",
+   "pos": [
+    -4.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0101",
+   "pos": [
+    -4.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0039",
+   "pos": [
+    -4.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0102",
+   "pos": [
+    -4.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0040",
+   "pos": [
+    -4.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0103",
+   "pos": [
+    -4.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0041",
+   "pos": [
+    -4.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0104",
+   "pos": [
+    -4.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0073",
+   "pos": [
+    -4.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0073",
+   "pos": [
+    -4.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0050",
+   "pos": [
+    -4.0,
+    10.28,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0051",
+   "pos": [
+    -2.28,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0105",
+   "pos": [
+    -4.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0074",
+   "pos": [
+    -4.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0074",
+   "pos": [
+    -4.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0052",
+   "pos": [
+    -4.0,
+    17.72,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0053",
+   "pos": [
+    -2.28,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0106",
+   "pos": [
+    -4.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0075",
+   "pos": [
+    -4.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0075",
+   "pos": [
+    -4.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolBridge",
+   "nombre": "PoolBridge_0008",
+   "pos": [
+    -4.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0107",
+   "pos": [
+    -4.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0076",
+   "pos": [
+    -4.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0076",
+   "pos": [
+    -4.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0054",
+   "pos": [
+    -4.0,
+    22.28,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0055",
+   "pos": [
+    -2.28,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0108",
+   "pos": [
+    -4.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0077",
+   "pos": [
+    -4.0,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0077",
+   "pos": [
+    -4.0,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0056",
+   "pos": [
+    -4.0,
+    29.72,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0057",
+   "pos": [
+    -2.28,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0109",
+   "pos": [
+    -4.0,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0042",
+   "pos": [
+    -4.0,
+    32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0110",
+   "pos": [
+    -4.0,
+    32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0043",
+   "pos": [
+    -4.0,
+    36.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0111",
+   "pos": [
+    -4.0,
+    36.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0047",
+   "pos": [
+    -4.0,
+    38.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0044",
+   "pos": [
+    0.0,
+    -36.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0112",
+   "pos": [
+    0.0,
+    -36.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0048",
+   "pos": [
+    0.0,
+    -38.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0045",
+   "pos": [
+    0.0,
+    -32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolSkylight",
+   "nombre": "PoolSkylight_0010",
+   "pos": [
+    0.0,
+    -32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0078",
+   "pos": [
+    0.0,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0078",
+   "pos": [
+    0.0,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolBridge",
+   "nombre": "PoolBridge_0009",
+   "pos": [
+    0.0,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0113",
+   "pos": [
+    0.0,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0079",
+   "pos": [
+    0.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0079",
+   "pos": [
+    0.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolBridge",
+   "nombre": "PoolBridge_0010",
+   "pos": [
+    0.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0114",
+   "pos": [
+    0.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0080",
+   "pos": [
+    0.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0080",
+   "pos": [
+    0.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolBridge",
+   "nombre": "PoolBridge_0011",
+   "pos": [
+    0.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0115",
+   "pos": [
+    0.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0081",
+   "pos": [
+    0.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0081",
+   "pos": [
+    0.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolBridge",
+   "nombre": "PoolBridge_0012",
+   "pos": [
+    0.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolSkylight",
+   "nombre": "PoolSkylight_0011",
+   "pos": [
+    0.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0082",
+   "pos": [
+    0.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0082",
+   "pos": [
+    0.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolBridge",
+   "nombre": "PoolBridge_0013",
+   "pos": [
+    0.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0116",
+   "pos": [
+    0.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0046",
+   "pos": [
+    0.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0117",
+   "pos": [
+    0.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0047",
+   "pos": [
+    0.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0118",
+   "pos": [
+    0.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0048",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolSkylight",
+   "nombre": "PoolSkylight_0012",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0049",
+   "pos": [
+    0.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0119",
+   "pos": [
+    0.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0050",
+   "pos": [
+    0.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0120",
+   "pos": [
+    0.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0083",
+   "pos": [
+    0.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0083",
+   "pos": [
+    0.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolBridge",
+   "nombre": "PoolBridge_0014",
+   "pos": [
+    0.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0121",
+   "pos": [
+    0.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0084",
+   "pos": [
+    0.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0084",
+   "pos": [
+    0.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolBridge",
+   "nombre": "PoolBridge_0015",
+   "pos": [
+    0.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolSkylight",
+   "nombre": "PoolSkylight_0013",
+   "pos": [
+    0.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0085",
+   "pos": [
+    0.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0085",
+   "pos": [
+    0.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolBridge",
+   "nombre": "PoolBridge_0016",
+   "pos": [
+    0.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0122",
+   "pos": [
+    0.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0086",
+   "pos": [
+    0.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0086",
+   "pos": [
+    0.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolBridge",
+   "nombre": "PoolBridge_0017",
+   "pos": [
+    0.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0123",
+   "pos": [
+    0.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0087",
+   "pos": [
+    0.0,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0087",
+   "pos": [
+    0.0,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolBridge",
+   "nombre": "PoolBridge_0018",
+   "pos": [
+    0.0,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0124",
+   "pos": [
+    0.0,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0051",
+   "pos": [
+    0.0,
+    32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolSkylight",
+   "nombre": "PoolSkylight_0014",
+   "pos": [
+    0.0,
+    32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0052",
+   "pos": [
+    0.0,
+    36.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0125",
+   "pos": [
+    0.0,
+    36.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0049",
+   "pos": [
+    0.0,
+    38.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0053",
+   "pos": [
+    4.0,
+    -36.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0126",
+   "pos": [
+    4.0,
+    -36.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0050",
+   "pos": [
+    4.0,
+    -38.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0054",
+   "pos": [
+    4.0,
+    -32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0127",
+   "pos": [
+    4.0,
+    -32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0088",
+   "pos": [
+    4.0,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0088",
+   "pos": [
+    4.0,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0058",
+   "pos": [
+    4.0,
+    -29.72,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0059",
+   "pos": [
+    2.28,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0128",
+   "pos": [
+    4.0,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0089",
+   "pos": [
+    4.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0089",
+   "pos": [
+    4.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0060",
+   "pos": [
+    2.28,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0129",
+   "pos": [
+    4.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0090",
+   "pos": [
+    4.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0090",
+   "pos": [
+    4.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0061",
+   "pos": [
+    2.28,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0130",
+   "pos": [
+    4.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0091",
+   "pos": [
+    4.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0091",
+   "pos": [
+    4.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0062",
+   "pos": [
+    4.0,
+    -14.28,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0063",
+   "pos": [
+    2.28,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0131",
+   "pos": [
+    4.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0092",
+   "pos": [
+    4.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0092",
+   "pos": [
+    4.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolBridge",
+   "nombre": "PoolBridge_0019",
+   "pos": [
+    4.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0132",
+   "pos": [
+    4.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0055",
+   "pos": [
+    4.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0133",
+   "pos": [
+    4.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0056",
+   "pos": [
+    4.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0134",
+   "pos": [
+    4.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0057",
+   "pos": [
+    4.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0135",
+   "pos": [
+    4.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0058",
+   "pos": [
+    4.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0136",
+   "pos": [
+    4.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0059",
+   "pos": [
+    4.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0137",
+   "pos": [
+    4.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0093",
+   "pos": [
+    4.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0093",
+   "pos": [
+    4.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0064",
+   "pos": [
+    4.0,
+    10.28,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0065",
+   "pos": [
+    2.28,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0138",
+   "pos": [
+    4.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0094",
+   "pos": [
+    4.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0094",
+   "pos": [
+    4.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0066",
+   "pos": [
+    4.0,
+    17.72,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0067",
+   "pos": [
+    2.28,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0139",
+   "pos": [
+    4.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0095",
+   "pos": [
+    4.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0095",
+   "pos": [
+    4.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolBridge",
+   "nombre": "PoolBridge_0020",
+   "pos": [
+    4.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0140",
+   "pos": [
+    4.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0096",
+   "pos": [
+    4.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0096",
+   "pos": [
+    4.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0068",
+   "pos": [
+    4.0,
+    22.28,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0069",
+   "pos": [
+    2.28,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0141",
+   "pos": [
+    4.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0097",
+   "pos": [
+    4.0,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0097",
+   "pos": [
+    4.0,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0070",
+   "pos": [
+    4.0,
+    29.72,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0071",
+   "pos": [
+    2.28,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0142",
+   "pos": [
+    4.0,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0060",
+   "pos": [
+    4.0,
+    32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0143",
+   "pos": [
+    4.0,
+    32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0061",
+   "pos": [
+    4.0,
+    36.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0144",
+   "pos": [
+    4.0,
+    36.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0051",
+   "pos": [
+    4.0,
+    38.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0062",
+   "pos": [
+    8.0,
+    -36.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0145",
+   "pos": [
+    8.0,
+    -36.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0052",
+   "pos": [
+    8.0,
+    -38.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0053",
+   "pos": [
+    10.0,
+    -36.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0063",
+   "pos": [
+    8.0,
+    -32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0146",
+   "pos": [
+    8.0,
+    -32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0098",
+   "pos": [
+    8.0,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0098",
+   "pos": [
+    8.0,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0072",
+   "pos": [
+    8.0,
+    -29.72,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0147",
+   "pos": [
+    8.0,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0099",
+   "pos": [
+    8.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0099",
+   "pos": [
+    8.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolSkylight",
+   "nombre": "PoolSkylight_0015",
+   "pos": [
+    8.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0100",
+   "pos": [
+    8.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0100",
+   "pos": [
+    8.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0148",
+   "pos": [
+    8.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0101",
+   "pos": [
+    8.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0101",
+   "pos": [
+    8.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0149",
+   "pos": [
+    8.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0102",
+   "pos": [
+    8.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0102",
+   "pos": [
+    8.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0073",
+   "pos": [
+    6.28,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0150",
+   "pos": [
+    8.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0103",
+   "pos": [
+    8.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0103",
+   "pos": [
+    8.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0074",
+   "pos": [
+    8.0,
+    -6.28,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0075",
+   "pos": [
+    6.28,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolSkylight",
+   "nombre": "PoolSkylight_0016",
+   "pos": [
+    8.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0064",
+   "pos": [
+    8.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0151",
+   "pos": [
+    8.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0104",
+   "pos": [
+    8.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0104",
+   "pos": [
+    8.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolBridge",
+   "nombre": "PoolBridge_0021",
+   "pos": [
+    8.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0152",
+   "pos": [
+    8.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0065",
+   "pos": [
+    8.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0153",
+   "pos": [
+    8.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0105",
+   "pos": [
+    8.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0105",
+   "pos": [
+    8.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0076",
+   "pos": [
+    8.0,
+    6.28,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0077",
+   "pos": [
+    6.28,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolSkylight",
+   "nombre": "PoolSkylight_0017",
+   "pos": [
+    8.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0106",
+   "pos": [
+    8.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0106",
+   "pos": [
+    8.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0154",
+   "pos": [
+    8.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0107",
+   "pos": [
+    8.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0107",
+   "pos": [
+    8.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0155",
+   "pos": [
+    8.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0108",
+   "pos": [
+    8.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0108",
+   "pos": [
+    8.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0078",
+   "pos": [
+    6.28,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0156",
+   "pos": [
+    8.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0109",
+   "pos": [
+    8.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0109",
+   "pos": [
+    8.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolSkylight",
+   "nombre": "PoolSkylight_0018",
+   "pos": [
+    8.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0110",
+   "pos": [
+    8.0,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0110",
+   "pos": [
+    8.0,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0079",
+   "pos": [
+    8.0,
+    29.72,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0157",
+   "pos": [
+    8.0,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0066",
+   "pos": [
+    8.0,
+    32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0158",
+   "pos": [
+    8.0,
+    32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0067",
+   "pos": [
+    8.0,
+    36.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0159",
+   "pos": [
+    8.0,
+    36.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0054",
+   "pos": [
+    8.0,
+    38.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0055",
+   "pos": [
+    10.0,
+    36.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0068",
+   "pos": [
+    12.0,
+    -32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0160",
+   "pos": [
+    12.0,
+    -32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0056",
+   "pos": [
+    12.0,
+    -34.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0111",
+   "pos": [
+    12.0,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0111",
+   "pos": [
+    12.0,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0080",
+   "pos": [
+    12.0,
+    -29.72,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0161",
+   "pos": [
+    12.0,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0112",
+   "pos": [
+    12.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0112",
+   "pos": [
+    12.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolPillar",
+   "nombre": "PoolPillar_0002",
+   "pos": [
+    12.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0162",
+   "pos": [
+    12.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0113",
+   "pos": [
+    12.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0113",
+   "pos": [
+    12.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0163",
+   "pos": [
+    12.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0114",
+   "pos": [
+    12.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0114",
+   "pos": [
+    12.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0164",
+   "pos": [
+    12.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0115",
+   "pos": [
+    12.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0115",
+   "pos": [
+    12.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0165",
+   "pos": [
+    12.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0116",
+   "pos": [
+    12.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0116",
+   "pos": [
+    12.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0166",
+   "pos": [
+    12.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0057",
+   "pos": [
+    14.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0117",
+   "pos": [
+    12.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0117",
+   "pos": [
+    12.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0081",
+   "pos": [
+    12.0,
+    -2.28,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0082",
+   "pos": [
+    10.28,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0167",
+   "pos": [
+    12.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0058",
+   "pos": [
+    14.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0118",
+   "pos": [
+    12.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0118",
+   "pos": [
+    12.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolBridge",
+   "nombre": "PoolBridge_0022",
+   "pos": [
+    12.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0168",
+   "pos": [
+    12.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0119",
+   "pos": [
+    12.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0119",
+   "pos": [
+    12.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0083",
+   "pos": [
+    12.0,
+    2.28,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0084",
+   "pos": [
+    10.28,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0169",
+   "pos": [
+    12.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0059",
+   "pos": [
+    14.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0120",
+   "pos": [
+    12.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0120",
+   "pos": [
+    12.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0170",
+   "pos": [
+    12.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0060",
+   "pos": [
+    14.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0121",
+   "pos": [
+    12.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0121",
+   "pos": [
+    12.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0171",
+   "pos": [
+    12.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0122",
+   "pos": [
+    12.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0122",
+   "pos": [
+    12.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0172",
+   "pos": [
+    12.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0123",
+   "pos": [
+    12.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0123",
+   "pos": [
+    12.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0173",
+   "pos": [
+    12.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0124",
+   "pos": [
+    12.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0124",
+   "pos": [
+    12.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolPillarRound",
+   "nombre": "PoolPillarRound_0007",
+   "pos": [
+    12.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0174",
+   "pos": [
+    12.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0125",
+   "pos": [
+    12.0,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0125",
+   "pos": [
+    12.0,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0085",
+   "pos": [
+    12.0,
+    29.72,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0175",
+   "pos": [
+    12.0,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0069",
+   "pos": [
+    12.0,
+    32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0176",
+   "pos": [
+    12.0,
+    32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0061",
+   "pos": [
+    12.0,
+    34.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0070",
+   "pos": [
+    16.0,
+    -32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0177",
+   "pos": [
+    16.0,
+    -32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0062",
+   "pos": [
+    16.0,
+    -34.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0126",
+   "pos": [
+    16.0,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0126",
+   "pos": [
+    16.0,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0086",
+   "pos": [
+    16.0,
+    -29.72,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0087",
+   "pos": [
+    17.72,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0178",
+   "pos": [
+    16.0,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0127",
+   "pos": [
+    16.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0127",
+   "pos": [
+    16.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0179",
+   "pos": [
+    16.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0128",
+   "pos": [
+    16.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0128",
+   "pos": [
+    16.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0180",
+   "pos": [
+    16.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0129",
+   "pos": [
+    16.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0129",
+   "pos": [
+    16.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolPillarRound",
+   "nombre": "PoolPillarRound_0008",
+   "pos": [
+    16.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0181",
+   "pos": [
+    16.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0130",
+   "pos": [
+    16.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0130",
+   "pos": [
+    16.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0182",
+   "pos": [
+    16.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0063",
+   "pos": [
+    16.0,
+    -10.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0131",
+   "pos": [
+    16.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0131",
+   "pos": [
+    16.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolBridge",
+   "nombre": "PoolBridge_0023",
+   "pos": [
+    16.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0183",
+   "pos": [
+    16.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0064",
+   "pos": [
+    16.0,
+    -2.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0065",
+   "pos": [
+    16.0,
+    2.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0132",
+   "pos": [
+    16.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0132",
+   "pos": [
+    16.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0184",
+   "pos": [
+    16.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0066",
+   "pos": [
+    16.0,
+    10.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0133",
+   "pos": [
+    16.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0133",
+   "pos": [
+    16.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0185",
+   "pos": [
+    16.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0134",
+   "pos": [
+    16.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0134",
+   "pos": [
+    16.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0186",
+   "pos": [
+    16.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0135",
+   "pos": [
+    16.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0135",
+   "pos": [
+    16.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0187",
+   "pos": [
+    16.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0136",
+   "pos": [
+    16.0,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0136",
+   "pos": [
+    16.0,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0088",
+   "pos": [
+    16.0,
+    29.72,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0089",
+   "pos": [
+    17.72,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0188",
+   "pos": [
+    16.0,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0071",
+   "pos": [
+    16.0,
+    32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0189",
+   "pos": [
+    16.0,
+    32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0067",
+   "pos": [
+    16.0,
+    34.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0068",
+   "pos": [
+    18.0,
+    32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0072",
+   "pos": [
+    20.0,
+    -32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0190",
+   "pos": [
+    20.0,
+    -32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0069",
+   "pos": [
+    20.0,
+    -34.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0070",
+   "pos": [
+    22.0,
+    -32.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0073",
+   "pos": [
+    20.0,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0191",
+   "pos": [
+    20.0,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0137",
+   "pos": [
+    20.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0137",
+   "pos": [
+    20.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0090",
+   "pos": [
+    20.0,
+    -25.72,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0091",
+   "pos": [
+    21.72,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0192",
+   "pos": [
+    20.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0138",
+   "pos": [
+    20.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0138",
+   "pos": [
+    20.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0092",
+   "pos": [
+    21.72,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0193",
+   "pos": [
+    20.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0139",
+   "pos": [
+    20.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0139",
+   "pos": [
+    20.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0093",
+   "pos": [
+    21.72,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0194",
+   "pos": [
+    20.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0140",
+   "pos": [
+    20.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0140",
+   "pos": [
+    20.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0195",
+   "pos": [
+    20.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0141",
+   "pos": [
+    20.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0141",
+   "pos": [
+    20.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0196",
+   "pos": [
+    20.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0071",
+   "pos": [
+    18.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0142",
+   "pos": [
+    20.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0142",
+   "pos": [
+    20.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0197",
+   "pos": [
+    20.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0072",
+   "pos": [
+    18.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0143",
+   "pos": [
+    20.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0143",
+   "pos": [
+    20.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0094",
+   "pos": [
+    20.0,
+    1.72,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0095",
+   "pos": [
+    18.28,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0198",
+   "pos": [
+    20.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0144",
+   "pos": [
+    20.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0144",
+   "pos": [
+    20.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolBridge",
+   "nombre": "PoolBridge_0024",
+   "pos": [
+    20.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0199",
+   "pos": [
+    20.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0073",
+   "pos": [
+    18.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0145",
+   "pos": [
+    20.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0145",
+   "pos": [
+    20.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0096",
+   "pos": [
+    20.0,
+    6.28,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0200",
+   "pos": [
+    20.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0074",
+   "pos": [
+    18.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0146",
+   "pos": [
+    20.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0146",
+   "pos": [
+    20.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0201",
+   "pos": [
+    20.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0147",
+   "pos": [
+    20.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0147",
+   "pos": [
+    20.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolPillarRound",
+   "nombre": "PoolPillarRound_0009",
+   "pos": [
+    20.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0202",
+   "pos": [
+    20.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0148",
+   "pos": [
+    20.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0148",
+   "pos": [
+    20.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0203",
+   "pos": [
+    20.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0149",
+   "pos": [
+    20.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0149",
+   "pos": [
+    20.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0097",
+   "pos": [
+    20.0,
+    25.72,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0098",
+   "pos": [
+    21.72,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0204",
+   "pos": [
+    20.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0074",
+   "pos": [
+    20.0,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0205",
+   "pos": [
+    20.0,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0075",
+   "pos": [
+    20.0,
+    30.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0075",
+   "pos": [
+    24.0,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0206",
+   "pos": [
+    24.0,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0076",
+   "pos": [
+    24.0,
+    -30.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0077",
+   "pos": [
+    26.0,
+    -28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0076",
+   "pos": [
+    24.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0207",
+   "pos": [
+    24.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0078",
+   "pos": [
+    26.0,
+    -24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0077",
+   "pos": [
+    24.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0208",
+   "pos": [
+    24.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0078",
+   "pos": [
+    24.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolSkylight",
+   "nombre": "PoolSkylight_0019",
+   "pos": [
+    24.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0150",
+   "pos": [
+    24.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0150",
+   "pos": [
+    24.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0099",
+   "pos": [
+    24.0,
+    -13.72,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0100",
+   "pos": [
+    25.72,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0209",
+   "pos": [
+    24.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0151",
+   "pos": [
+    24.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0151",
+   "pos": [
+    24.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolPillarRound",
+   "nombre": "PoolPillarRound_0010",
+   "pos": [
+    24.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0210",
+   "pos": [
+    24.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0152",
+   "pos": [
+    24.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0152",
+   "pos": [
+    24.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0211",
+   "pos": [
+    24.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0153",
+   "pos": [
+    24.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0153",
+   "pos": [
+    24.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolPillarRound",
+   "nombre": "PoolPillarRound_0011",
+   "pos": [
+    24.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0101",
+   "pos": [
+    24.0,
+    1.72,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolSkylight",
+   "nombre": "PoolSkylight_0020",
+   "pos": [
+    24.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0154",
+   "pos": [
+    24.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0154",
+   "pos": [
+    24.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolBridge",
+   "nombre": "PoolBridge_0025",
+   "pos": [
+    24.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0212",
+   "pos": [
+    24.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0155",
+   "pos": [
+    24.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0155",
+   "pos": [
+    24.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolPillarRound",
+   "nombre": "PoolPillarRound_0012",
+   "pos": [
+    24.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0102",
+   "pos": [
+    24.0,
+    6.28,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0213",
+   "pos": [
+    24.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0156",
+   "pos": [
+    24.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0156",
+   "pos": [
+    24.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0214",
+   "pos": [
+    24.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0157",
+   "pos": [
+    24.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0157",
+   "pos": [
+    24.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0103",
+   "pos": [
+    25.72,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "pieza": "PoolSkylight",
+   "nombre": "PoolSkylight_0021",
+   "pos": [
+    24.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0158",
+   "pos": [
+    24.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0158",
+   "pos": [
+    24.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0104",
+   "pos": [
+    24.0,
+    21.72,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0105",
+   "pos": [
+    25.72,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0215",
+   "pos": [
+    24.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0079",
+   "pos": [
+    24.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0216",
+   "pos": [
+    24.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0080",
+   "pos": [
+    24.0,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0217",
+   "pos": [
+    24.0,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0079",
+   "pos": [
+    24.0,
+    30.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0080",
+   "pos": [
+    26.0,
+    28.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0081",
+   "pos": [
+    28.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0218",
+   "pos": [
+    28.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0081",
+   "pos": [
+    28.0,
+    -22.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0082",
+   "pos": [
+    30.0,
+    -20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0082",
+   "pos": [
+    28.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0219",
+   "pos": [
+    28.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0083",
+   "pos": [
+    28.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0220",
+   "pos": [
+    28.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0159",
+   "pos": [
+    28.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0159",
+   "pos": [
+    28.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0106",
+   "pos": [
+    28.0,
+    -9.72,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0107",
+   "pos": [
+    29.72,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "pieza": "PoolSkylight",
+   "nombre": "PoolSkylight_0022",
+   "pos": [
+    28.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0160",
+   "pos": [
+    28.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0160",
+   "pos": [
+    28.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0108",
+   "pos": [
+    29.72,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0221",
+   "pos": [
+    28.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0161",
+   "pos": [
+    28.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0161",
+   "pos": [
+    28.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0109",
+   "pos": [
+    28.0,
+    1.72,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0110",
+   "pos": [
+    29.72,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0222",
+   "pos": [
+    28.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0162",
+   "pos": [
+    28.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0162",
+   "pos": [
+    28.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolBridge",
+   "nombre": "PoolBridge_0026",
+   "pos": [
+    28.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0223",
+   "pos": [
+    28.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0163",
+   "pos": [
+    28.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0163",
+   "pos": [
+    28.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0111",
+   "pos": [
+    28.0,
+    6.28,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0112",
+   "pos": [
+    29.72,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "pieza": "PoolSkylight",
+   "nombre": "PoolSkylight_0023",
+   "pos": [
+    28.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolFloor",
+   "nombre": "PoolFloor_0164",
+   "pos": [
+    28.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWater",
+   "nombre": "PoolWater_0164",
+   "pos": [
+    28.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0113",
+   "pos": [
+    28.0,
+    13.72,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolStepEdge",
+   "nombre": "PoolStepEdge_0114",
+   "pos": [
+    29.72,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0224",
+   "pos": [
+    28.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0084",
+   "pos": [
+    28.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0225",
+   "pos": [
+    28.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0085",
+   "pos": [
+    28.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0226",
+   "pos": [
+    28.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0083",
+   "pos": [
+    30.0,
+    20.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0086",
+   "pos": [
+    28.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0227",
+   "pos": [
+    28.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0084",
+   "pos": [
+    28.0,
+    26.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0085",
+   "pos": [
+    30.0,
+    24.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0087",
+   "pos": [
+    32.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0228",
+   "pos": [
+    32.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0086",
+   "pos": [
+    32.0,
+    -18.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0087",
+   "pos": [
+    34.0,
+    -16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0088",
+   "pos": [
+    32.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0229",
+   "pos": [
+    32.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0088",
+   "pos": [
+    34.0,
+    -12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0089",
+   "pos": [
+    32.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0230",
+   "pos": [
+    32.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0089",
+   "pos": [
+    34.0,
+    -8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0090",
+   "pos": [
+    32.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0231",
+   "pos": [
+    32.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0090",
+   "pos": [
+    34.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0091",
+   "pos": [
+    32.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0232",
+   "pos": [
+    32.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0091",
+   "pos": [
+    34.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0092",
+   "pos": [
+    32.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0233",
+   "pos": [
+    32.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0092",
+   "pos": [
+    34.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0093",
+   "pos": [
+    32.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0234",
+   "pos": [
+    32.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0093",
+   "pos": [
+    34.0,
+    8.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0094",
+   "pos": [
+    32.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0235",
+   "pos": [
+    32.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0094",
+   "pos": [
+    34.0,
+    12.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWalkway",
+   "nombre": "PoolWalkway_0095",
+   "pos": [
+    32.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolCeil",
+   "nombre": "PoolCeil_0236",
+   "pos": [
+    32.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0095",
+   "pos": [
+    32.0,
+    18.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWall",
+   "nombre": "PoolWall_0096",
+   "pos": [
+    34.0,
+    16.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWallArch",
+   "nombre": "PoolWallArch_0001",
+   "pos": [
+    -12.0,
+    18.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWallArch",
+   "nombre": "PoolWallArch_0002",
+   "pos": [
+    -12.0,
+    -14.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWallArch",
+   "nombre": "PoolWallArch_0003",
+   "pos": [
+    -4.0,
+    18.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWallArch",
+   "nombre": "PoolWallArch_0004",
+   "pos": [
+    -4.0,
+    -14.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWallArch",
+   "nombre": "PoolWallArch_0005",
+   "pos": [
+    0.0,
+    18.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWallArch",
+   "nombre": "PoolWallArch_0006",
+   "pos": [
+    0.0,
+    -14.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWallArch",
+   "nombre": "PoolWallArch_0007",
+   "pos": [
+    4.0,
+    18.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWallArch",
+   "nombre": "PoolWallArch_0008",
+   "pos": [
+    4.0,
+    -14.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWallArch",
+   "nombre": "PoolWallArch_0009",
+   "pos": [
+    12.0,
+    18.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWallArch",
+   "nombre": "PoolWallArch_0010",
+   "pos": [
+    12.0,
+    -14.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWallArch",
+   "nombre": "PoolWallArch_0011",
+   "pos": [
+    -24.0,
+    10.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWallWindow",
+   "nombre": "PoolWallWindow_0001",
+   "pos": [
+    -28.0,
+    10.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWallArch",
+   "nombre": "PoolWallArch_0012",
+   "pos": [
+    -28.0,
+    2.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWallWindow",
+   "nombre": "PoolWallWindow_0002",
+   "pos": [
+    -24.0,
+    -6.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWallArch",
+   "nombre": "PoolWallArch_0013",
+   "pos": [
+    -28.0,
+    -6.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWallArch",
+   "nombre": "PoolWallArch_0014",
+   "pos": [
+    -14.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWallArch",
+   "nombre": "PoolWallArch_0015",
+   "pos": [
+    -18.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWallArch",
+   "nombre": "PoolWallArch_0016",
+   "pos": [
+    24.0,
+    10.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWallWindow",
+   "nombre": "PoolWallWindow_0003",
+   "pos": [
+    28.0,
+    10.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWallArch",
+   "nombre": "PoolWallArch_0017",
+   "pos": [
+    28.0,
+    2.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWallWindow",
+   "nombre": "PoolWallWindow_0004",
+   "pos": [
+    24.0,
+    -6.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWallArch",
+   "nombre": "PoolWallArch_0018",
+   "pos": [
+    28.0,
+    -6.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWallArch",
+   "nombre": "PoolWallArch_0019",
+   "pos": [
+    14.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWallArch",
+   "nombre": "PoolWallArch_0020",
+   "pos": [
+    18.0,
+    0.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolWallArch",
+   "nombre": "PoolWallArch_0021",
+   "pos": [
+    -4.0,
+    10.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWallArch",
+   "nombre": "PoolWallArch_0022",
+   "pos": [
+    -4.0,
+    -10.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWallArch",
+   "nombre": "PoolWallArch_0023",
+   "pos": [
+    0.0,
+    10.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWallArch",
+   "nombre": "PoolWallArch_0024",
+   "pos": [
+    0.0,
+    -10.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWallArch",
+   "nombre": "PoolWallArch_0025",
+   "pos": [
+    4.0,
+    10.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolWallArch",
+   "nombre": "PoolWallArch_0026",
+   "pos": [
+    4.0,
+    -10.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolLadder",
+   "nombre": "PoolLadder_0001",
+   "pos": [
+    -8.0,
+    30.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolLadder",
+   "nombre": "PoolLadder_0002",
+   "pos": [
+    8.0,
+    30.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pieza": "PoolLadder",
+   "nombre": "PoolLadder_0003",
+   "pos": [
+    -6.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "pieza": "PoolLadder",
+   "nombre": "PoolLadder_0004",
+   "pos": [
+    6.0,
+    4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolLadder",
+   "nombre": "PoolLadder_0005",
+   "pos": [
+    -6.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "pieza": "PoolLadder",
+   "nombre": "PoolLadder_0006",
+   "pos": [
+    6.0,
+    -4.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "pieza": "PoolLadder",
+   "nombre": "PoolLadder_0007",
+   "pos": [
+    -8.0,
+    -30.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "pieza": "PoolLadder",
+   "nombre": "PoolLadder_0008",
+   "pos": [
+    8.0,
+    -30.0,
+    0.0
+   ],
+   "rot_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  }
+ ],
+ "luces": [
+  {
+   "nombre": "Skylight_-7_-2",
+   "pos": [
+    -28.0,
+    -8.0,
+    3.92
+   ],
+   "color": [
+    0.76,
+    0.96,
+    1.0
+   ],
+   "intensity": 2.5,
+   "range": 14.5
+  },
+  {
+   "nombre": "Skylight_-7_2",
+   "pos": [
+    -28.0,
+    8.0,
+    3.92
+   ],
+   "color": [
+    0.76,
+    0.96,
+    1.0
+   ],
+   "intensity": 2.5,
+   "range": 14.5
+  },
+  {
+   "nombre": "Skylight_-6_-4",
+   "pos": [
+    -24.0,
+    -16.0,
+    3.92
+   ],
+   "color": [
+    0.76,
+    0.96,
+    1.0
+   ],
+   "intensity": 2.5,
+   "range": 14.5
+  },
+  {
+   "nombre": "Skylight_-6_0",
+   "pos": [
+    -24.0,
+    0.0,
+    3.92
+   ],
+   "color": [
+    0.76,
+    0.96,
+    1.0
+   ],
+   "intensity": 2.5,
+   "range": 14.5
+  },
+  {
+   "nombre": "Skylight_-6_4",
+   "pos": [
+    -24.0,
+    16.0,
+    3.92
+   ],
+   "color": [
+    0.76,
+    0.96,
+    1.0
+   ],
+   "intensity": 2.5,
+   "range": 14.5
+  },
+  {
+   "nombre": "Skylight_-2_-6",
+   "pos": [
+    -8.0,
+    -24.0,
+    3.92
+   ],
+   "color": [
+    0.76,
+    0.96,
+    1.0
+   ],
+   "intensity": 2.5,
+   "range": 14.5
+  },
+  {
+   "nombre": "Skylight_-2_-2",
+   "pos": [
+    -8.0,
+    -8.0,
+    3.92
+   ],
+   "color": [
+    0.76,
+    0.96,
+    1.0
+   ],
+   "intensity": 2.5,
+   "range": 14.5
+  },
+  {
+   "nombre": "Skylight_-2_2",
+   "pos": [
+    -8.0,
+    8.0,
+    3.92
+   ],
+   "color": [
+    0.76,
+    0.96,
+    1.0
+   ],
+   "intensity": 2.5,
+   "range": 14.5
+  },
+  {
+   "nombre": "Skylight_-2_6",
+   "pos": [
+    -8.0,
+    24.0,
+    3.92
+   ],
+   "color": [
+    0.76,
+    0.96,
+    1.0
+   ],
+   "intensity": 2.5,
+   "range": 14.5
+  },
+  {
+   "nombre": "Skylight_0_-8",
+   "pos": [
+    0.0,
+    -32.0,
+    3.92
+   ],
+   "color": [
+    0.76,
+    0.96,
+    1.0
+   ],
+   "intensity": 2.5,
+   "range": 14.5
+  },
+  {
+   "nombre": "Skylight_0_-4",
+   "pos": [
+    0.0,
+    -16.0,
+    3.92
+   ],
+   "color": [
+    0.76,
+    0.96,
+    1.0
+   ],
+   "intensity": 2.5,
+   "range": 14.5
+  },
+  {
+   "nombre": "Skylight_0_0",
+   "pos": [
+    0.0,
+    0.0,
+    3.92
+   ],
+   "color": [
+    0.76,
+    0.96,
+    1.0
+   ],
+   "intensity": 2.5,
+   "range": 14.5
+  },
+  {
+   "nombre": "Skylight_0_4",
+   "pos": [
+    0.0,
+    16.0,
+    3.92
+   ],
+   "color": [
+    0.76,
+    0.96,
+    1.0
+   ],
+   "intensity": 2.5,
+   "range": 14.5
+  },
+  {
+   "nombre": "Skylight_0_8",
+   "pos": [
+    0.0,
+    32.0,
+    3.92
+   ],
+   "color": [
+    0.76,
+    0.96,
+    1.0
+   ],
+   "intensity": 2.5,
+   "range": 14.5
+  },
+  {
+   "nombre": "Skylight_2_-6",
+   "pos": [
+    8.0,
+    -24.0,
+    3.92
+   ],
+   "color": [
+    0.76,
+    0.96,
+    1.0
+   ],
+   "intensity": 2.5,
+   "range": 14.5
+  },
+  {
+   "nombre": "Skylight_2_-2",
+   "pos": [
+    8.0,
+    -8.0,
+    3.92
+   ],
+   "color": [
+    0.76,
+    0.96,
+    1.0
+   ],
+   "intensity": 2.5,
+   "range": 14.5
+  },
+  {
+   "nombre": "Skylight_2_2",
+   "pos": [
+    8.0,
+    8.0,
+    3.92
+   ],
+   "color": [
+    0.76,
+    0.96,
+    1.0
+   ],
+   "intensity": 2.5,
+   "range": 14.5
+  },
+  {
+   "nombre": "Skylight_2_6",
+   "pos": [
+    8.0,
+    24.0,
+    3.92
+   ],
+   "color": [
+    0.76,
+    0.96,
+    1.0
+   ],
+   "intensity": 2.5,
+   "range": 14.5
+  },
+  {
+   "nombre": "Skylight_6_-4",
+   "pos": [
+    24.0,
+    -16.0,
+    3.92
+   ],
+   "color": [
+    0.76,
+    0.96,
+    1.0
+   ],
+   "intensity": 2.5,
+   "range": 14.5
+  },
+  {
+   "nombre": "Skylight_6_0",
+   "pos": [
+    24.0,
+    0.0,
+    3.92
+   ],
+   "color": [
+    0.76,
+    0.96,
+    1.0
+   ],
+   "intensity": 2.5,
+   "range": 14.5
+  },
+  {
+   "nombre": "Skylight_6_4",
+   "pos": [
+    24.0,
+    16.0,
+    3.92
+   ],
+   "color": [
+    0.76,
+    0.96,
+    1.0
+   ],
+   "intensity": 2.5,
+   "range": 14.5
+  },
+  {
+   "nombre": "Skylight_7_-2",
+   "pos": [
+    28.0,
+    -8.0,
+    3.92
+   ],
+   "color": [
+    0.76,
+    0.96,
+    1.0
+   ],
+   "intensity": 2.5,
+   "range": 14.5
+  },
+  {
+   "nombre": "Skylight_7_2",
+   "pos": [
+    28.0,
+    8.0,
+    3.92
+   ],
+   "color": [
+    0.76,
+    0.96,
+    1.0
+   ],
+   "intensity": 2.5,
+   "range": 14.5
+  }
+ ],
+ "celdas": [
+  {
+   "ix": -8,
+   "iy": -4,
+   "tipo": "D",
+   "seco": true,
+   "x": -32.0,
+   "y": -16.0
+  },
+  {
+   "ix": -8,
+   "iy": -3,
+   "tipo": "D",
+   "seco": true,
+   "x": -32.0,
+   "y": -12.0
+  },
+  {
+   "ix": -8,
+   "iy": -2,
+   "tipo": "D",
+   "seco": true,
+   "x": -32.0,
+   "y": -8.0
+  },
+  {
+   "ix": -8,
+   "iy": -1,
+   "tipo": "D",
+   "seco": true,
+   "x": -32.0,
+   "y": -4.0
+  },
+  {
+   "ix": -8,
+   "iy": 0,
+   "tipo": "D",
+   "seco": true,
+   "x": -32.0,
+   "y": 0.0
+  },
+  {
+   "ix": -8,
+   "iy": 1,
+   "tipo": "D",
+   "seco": true,
+   "x": -32.0,
+   "y": 4.0
+  },
+  {
+   "ix": -8,
+   "iy": 2,
+   "tipo": "D",
+   "seco": true,
+   "x": -32.0,
+   "y": 8.0
+  },
+  {
+   "ix": -8,
+   "iy": 3,
+   "tipo": "D",
+   "seco": true,
+   "x": -32.0,
+   "y": 12.0
+  },
+  {
+   "ix": -8,
+   "iy": 4,
+   "tipo": "D",
+   "seco": true,
+   "x": -32.0,
+   "y": 16.0
+  },
+  {
+   "ix": -7,
+   "iy": -5,
+   "tipo": "D",
+   "seco": true,
+   "x": -28.0,
+   "y": -20.0
+  },
+  {
+   "ix": -7,
+   "iy": -4,
+   "tipo": "D",
+   "seco": true,
+   "x": -28.0,
+   "y": -16.0
+  },
+  {
+   "ix": -7,
+   "iy": -3,
+   "tipo": "D",
+   "seco": true,
+   "x": -28.0,
+   "y": -12.0
+  },
+  {
+   "ix": -7,
+   "iy": -2,
+   "tipo": "W",
+   "seco": false,
+   "x": -28.0,
+   "y": -8.0
+  },
+  {
+   "ix": -7,
+   "iy": -1,
+   "tipo": "W",
+   "seco": false,
+   "x": -28.0,
+   "y": -4.0
+  },
+  {
+   "ix": -7,
+   "iy": 0,
+   "tipo": "W",
+   "seco": false,
+   "x": -28.0,
+   "y": 0.0
+  },
+  {
+   "ix": -7,
+   "iy": 1,
+   "tipo": "B",
+   "seco": true,
+   "x": -28.0,
+   "y": 4.0
+  },
+  {
+   "ix": -7,
+   "iy": 2,
+   "tipo": "W",
+   "seco": false,
+   "x": -28.0,
+   "y": 8.0
+  },
+  {
+   "ix": -7,
+   "iy": 3,
+   "tipo": "W",
+   "seco": false,
+   "x": -28.0,
+   "y": 12.0
+  },
+  {
+   "ix": -7,
+   "iy": 4,
+   "tipo": "D",
+   "seco": true,
+   "x": -28.0,
+   "y": 16.0
+  },
+  {
+   "ix": -7,
+   "iy": 5,
+   "tipo": "D",
+   "seco": true,
+   "x": -28.0,
+   "y": 20.0
+  },
+  {
+   "ix": -7,
+   "iy": 6,
+   "tipo": "D",
+   "seco": true,
+   "x": -28.0,
+   "y": 24.0
+  },
+  {
+   "ix": -6,
+   "iy": -7,
+   "tipo": "D",
+   "seco": true,
+   "x": -24.0,
+   "y": -28.0
+  },
+  {
+   "ix": -6,
+   "iy": -6,
+   "tipo": "D",
+   "seco": true,
+   "x": -24.0,
+   "y": -24.0
+  },
+  {
+   "ix": -6,
+   "iy": -5,
+   "tipo": "D",
+   "seco": true,
+   "x": -24.0,
+   "y": -20.0
+  },
+  {
+   "ix": -6,
+   "iy": -4,
+   "tipo": "D",
+   "seco": true,
+   "x": -24.0,
+   "y": -16.0
+  },
+  {
+   "ix": -6,
+   "iy": -3,
+   "tipo": "W",
+   "seco": false,
+   "x": -24.0,
+   "y": -12.0
+  },
+  {
+   "ix": -6,
+   "iy": -2,
+   "tipo": "P",
+   "seco": false,
+   "x": -24.0,
+   "y": -8.0
+  },
+  {
+   "ix": -6,
+   "iy": -1,
+   "tipo": "W",
+   "seco": false,
+   "x": -24.0,
+   "y": -4.0
+  },
+  {
+   "ix": -6,
+   "iy": 0,
+   "tipo": "P",
+   "seco": false,
+   "x": -24.0,
+   "y": 0.0
+  },
+  {
+   "ix": -6,
+   "iy": 1,
+   "tipo": "B",
+   "seco": true,
+   "x": -24.0,
+   "y": 4.0
+  },
+  {
+   "ix": -6,
+   "iy": 2,
+   "tipo": "P",
+   "seco": false,
+   "x": -24.0,
+   "y": 8.0
+  },
+  {
+   "ix": -6,
+   "iy": 3,
+   "tipo": "W",
+   "seco": false,
+   "x": -24.0,
+   "y": 12.0
+  },
+  {
+   "ix": -6,
+   "iy": 4,
+   "tipo": "W",
+   "seco": false,
+   "x": -24.0,
+   "y": 16.0
+  },
+  {
+   "ix": -6,
+   "iy": 5,
+   "tipo": "W",
+   "seco": false,
+   "x": -24.0,
+   "y": 20.0
+  },
+  {
+   "ix": -6,
+   "iy": 6,
+   "tipo": "D",
+   "seco": true,
+   "x": -24.0,
+   "y": 24.0
+  },
+  {
+   "ix": -6,
+   "iy": 7,
+   "tipo": "D",
+   "seco": true,
+   "x": -24.0,
+   "y": 28.0
+  },
+  {
+   "ix": -5,
+   "iy": -8,
+   "tipo": "D",
+   "seco": true,
+   "x": -20.0,
+   "y": -32.0
+  },
+  {
+   "ix": -5,
+   "iy": -7,
+   "tipo": "D",
+   "seco": true,
+   "x": -20.0,
+   "y": -28.0
+  },
+  {
+   "ix": -5,
+   "iy": -6,
+   "tipo": "W",
+   "seco": false,
+   "x": -20.0,
+   "y": -24.0
+  },
+  {
+   "ix": -5,
+   "iy": -5,
+   "tipo": "W",
+   "seco": false,
+   "x": -20.0,
+   "y": -20.0
+  },
+  {
+   "ix": -5,
+   "iy": -4,
+   "tipo": "W",
+   "seco": false,
+   "x": -20.0,
+   "y": -16.0
+  },
+  {
+   "ix": -5,
+   "iy": -3,
+   "tipo": "W",
+   "seco": false,
+   "x": -20.0,
+   "y": -12.0
+  },
+  {
+   "ix": -5,
+   "iy": -2,
+   "tipo": "W",
+   "seco": false,
+   "x": -20.0,
+   "y": -8.0
+  },
+  {
+   "ix": -5,
+   "iy": -1,
+   "tipo": "W",
+   "seco": false,
+   "x": -20.0,
+   "y": -4.0
+  },
+  {
+   "ix": -5,
+   "iy": 0,
+   "tipo": "W",
+   "seco": false,
+   "x": -20.0,
+   "y": 0.0
+  },
+  {
+   "ix": -5,
+   "iy": 1,
+   "tipo": "B",
+   "seco": true,
+   "x": -20.0,
+   "y": 4.0
+  },
+  {
+   "ix": -5,
+   "iy": 2,
+   "tipo": "W",
+   "seco": false,
+   "x": -20.0,
+   "y": 8.0
+  },
+  {
+   "ix": -5,
+   "iy": 3,
+   "tipo": "W",
+   "seco": false,
+   "x": -20.0,
+   "y": 12.0
+  },
+  {
+   "ix": -5,
+   "iy": 4,
+   "tipo": "P",
+   "seco": false,
+   "x": -20.0,
+   "y": 16.0
+  },
+  {
+   "ix": -5,
+   "iy": 5,
+   "tipo": "W",
+   "seco": false,
+   "x": -20.0,
+   "y": 20.0
+  },
+  {
+   "ix": -5,
+   "iy": 6,
+   "tipo": "W",
+   "seco": false,
+   "x": -20.0,
+   "y": 24.0
+  },
+  {
+   "ix": -5,
+   "iy": 7,
+   "tipo": "D",
+   "seco": true,
+   "x": -20.0,
+   "y": 28.0
+  },
+  {
+   "ix": -4,
+   "iy": -8,
+   "tipo": "D",
+   "seco": true,
+   "x": -16.0,
+   "y": -32.0
+  },
+  {
+   "ix": -4,
+   "iy": -7,
+   "tipo": "W",
+   "seco": false,
+   "x": -16.0,
+   "y": -28.0
+  },
+  {
+   "ix": -4,
+   "iy": -6,
+   "tipo": "W",
+   "seco": false,
+   "x": -16.0,
+   "y": -24.0
+  },
+  {
+   "ix": -4,
+   "iy": -5,
+   "tipo": "W",
+   "seco": false,
+   "x": -16.0,
+   "y": -20.0
+  },
+  {
+   "ix": -4,
+   "iy": -4,
+   "tipo": "P",
+   "seco": false,
+   "x": -16.0,
+   "y": -16.0
+  },
+  {
+   "ix": -4,
+   "iy": -3,
+   "tipo": "W",
+   "seco": false,
+   "x": -16.0,
+   "y": -12.0
+  },
+  {
+   "ix": -4,
+   "iy": 0,
+   "tipo": "B",
+   "seco": true,
+   "x": -16.0,
+   "y": 0.0
+  },
+  {
+   "ix": -4,
+   "iy": 3,
+   "tipo": "W",
+   "seco": false,
+   "x": -16.0,
+   "y": 12.0
+  },
+  {
+   "ix": -4,
+   "iy": 4,
+   "tipo": "W",
+   "seco": false,
+   "x": -16.0,
+   "y": 16.0
+  },
+  {
+   "ix": -4,
+   "iy": 5,
+   "tipo": "W",
+   "seco": false,
+   "x": -16.0,
+   "y": 20.0
+  },
+  {
+   "ix": -4,
+   "iy": 6,
+   "tipo": "W",
+   "seco": false,
+   "x": -16.0,
+   "y": 24.0
+  },
+  {
+   "ix": -4,
+   "iy": 7,
+   "tipo": "W",
+   "seco": false,
+   "x": -16.0,
+   "y": 28.0
+  },
+  {
+   "ix": -4,
+   "iy": 8,
+   "tipo": "D",
+   "seco": true,
+   "x": -16.0,
+   "y": 32.0
+  },
+  {
+   "ix": -3,
+   "iy": -8,
+   "tipo": "D",
+   "seco": true,
+   "x": -12.0,
+   "y": -32.0
+  },
+  {
+   "ix": -3,
+   "iy": -7,
+   "tipo": "W",
+   "seco": false,
+   "x": -12.0,
+   "y": -28.0
+  },
+  {
+   "ix": -3,
+   "iy": -6,
+   "tipo": "Q",
+   "seco": false,
+   "x": -12.0,
+   "y": -24.0
+  },
+  {
+   "ix": -3,
+   "iy": -5,
+   "tipo": "W",
+   "seco": false,
+   "x": -12.0,
+   "y": -20.0
+  },
+  {
+   "ix": -3,
+   "iy": -4,
+   "tipo": "W",
+   "seco": false,
+   "x": -12.0,
+   "y": -16.0
+  },
+  {
+   "ix": -3,
+   "iy": -3,
+   "tipo": "W",
+   "seco": false,
+   "x": -12.0,
+   "y": -12.0
+  },
+  {
+   "ix": -3,
+   "iy": -2,
+   "tipo": "W",
+   "seco": false,
+   "x": -12.0,
+   "y": -8.0
+  },
+  {
+   "ix": -3,
+   "iy": -1,
+   "tipo": "W",
+   "seco": false,
+   "x": -12.0,
+   "y": -4.0
+  },
+  {
+   "ix": -3,
+   "iy": 0,
+   "tipo": "B",
+   "seco": true,
+   "x": -12.0,
+   "y": 0.0
+  },
+  {
+   "ix": -3,
+   "iy": 1,
+   "tipo": "W",
+   "seco": false,
+   "x": -12.0,
+   "y": 4.0
+  },
+  {
+   "ix": -3,
+   "iy": 2,
+   "tipo": "W",
+   "seco": false,
+   "x": -12.0,
+   "y": 8.0
+  },
+  {
+   "ix": -3,
+   "iy": 3,
+   "tipo": "W",
+   "seco": false,
+   "x": -12.0,
+   "y": 12.0
+  },
+  {
+   "ix": -3,
+   "iy": 4,
+   "tipo": "W",
+   "seco": false,
+   "x": -12.0,
+   "y": 16.0
+  },
+  {
+   "ix": -3,
+   "iy": 5,
+   "tipo": "W",
+   "seco": false,
+   "x": -12.0,
+   "y": 20.0
+  },
+  {
+   "ix": -3,
+   "iy": 6,
+   "tipo": "P",
+   "seco": false,
+   "x": -12.0,
+   "y": 24.0
+  },
+  {
+   "ix": -3,
+   "iy": 7,
+   "tipo": "W",
+   "seco": false,
+   "x": -12.0,
+   "y": 28.0
+  },
+  {
+   "ix": -3,
+   "iy": 8,
+   "tipo": "D",
+   "seco": true,
+   "x": -12.0,
+   "y": 32.0
+  },
+  {
+   "ix": -2,
+   "iy": -9,
+   "tipo": "D",
+   "seco": true,
+   "x": -8.0,
+   "y": -36.0
+  },
+  {
+   "ix": -2,
+   "iy": -8,
+   "tipo": "D",
+   "seco": true,
+   "x": -8.0,
+   "y": -32.0
+  },
+  {
+   "ix": -2,
+   "iy": -7,
+   "tipo": "W",
+   "seco": false,
+   "x": -8.0,
+   "y": -28.0
+  },
+  {
+   "ix": -2,
+   "iy": -6,
+   "tipo": "W",
+   "seco": false,
+   "x": -8.0,
+   "y": -24.0
+  },
+  {
+   "ix": -2,
+   "iy": -5,
+   "tipo": "W",
+   "seco": false,
+   "x": -8.0,
+   "y": -20.0
+  },
+  {
+   "ix": -2,
+   "iy": -4,
+   "tipo": "W",
+   "seco": false,
+   "x": -8.0,
+   "y": -16.0
+  },
+  {
+   "ix": -2,
+   "iy": -3,
+   "tipo": "W",
+   "seco": false,
+   "x": -8.0,
+   "y": -12.0
+  },
+  {
+   "ix": -2,
+   "iy": -2,
+   "tipo": "W",
+   "seco": false,
+   "x": -8.0,
+   "y": -8.0
+  },
+  {
+   "ix": -2,
+   "iy": -1,
+   "tipo": "D",
+   "seco": true,
+   "x": -8.0,
+   "y": -4.0
+  },
+  {
+   "ix": -2,
+   "iy": 0,
+   "tipo": "B",
+   "seco": true,
+   "x": -8.0,
+   "y": 0.0
+  },
+  {
+   "ix": -2,
+   "iy": 1,
+   "tipo": "D",
+   "seco": true,
+   "x": -8.0,
+   "y": 4.0
+  },
+  {
+   "ix": -2,
+   "iy": 2,
+   "tipo": "W",
+   "seco": false,
+   "x": -8.0,
+   "y": 8.0
+  },
+  {
+   "ix": -2,
+   "iy": 3,
+   "tipo": "W",
+   "seco": false,
+   "x": -8.0,
+   "y": 12.0
+  },
+  {
+   "ix": -2,
+   "iy": 4,
+   "tipo": "W",
+   "seco": false,
+   "x": -8.0,
+   "y": 16.0
+  },
+  {
+   "ix": -2,
+   "iy": 5,
+   "tipo": "W",
+   "seco": false,
+   "x": -8.0,
+   "y": 20.0
+  },
+  {
+   "ix": -2,
+   "iy": 6,
+   "tipo": "W",
+   "seco": false,
+   "x": -8.0,
+   "y": 24.0
+  },
+  {
+   "ix": -2,
+   "iy": 7,
+   "tipo": "W",
+   "seco": false,
+   "x": -8.0,
+   "y": 28.0
+  },
+  {
+   "ix": -2,
+   "iy": 8,
+   "tipo": "D",
+   "seco": true,
+   "x": -8.0,
+   "y": 32.0
+  },
+  {
+   "ix": -2,
+   "iy": 9,
+   "tipo": "D",
+   "seco": true,
+   "x": -8.0,
+   "y": 36.0
+  },
+  {
+   "ix": -1,
+   "iy": -9,
+   "tipo": "D",
+   "seco": true,
+   "x": -4.0,
+   "y": -36.0
+  },
+  {
+   "ix": -1,
+   "iy": -8,
+   "tipo": "D",
+   "seco": true,
+   "x": -4.0,
+   "y": -32.0
+  },
+  {
+   "ix": -1,
+   "iy": -7,
+   "tipo": "W",
+   "seco": false,
+   "x": -4.0,
+   "y": -28.0
+  },
+  {
+   "ix": -1,
+   "iy": -6,
+   "tipo": "W",
+   "seco": false,
+   "x": -4.0,
+   "y": -24.0
+  },
+  {
+   "ix": -1,
+   "iy": -5,
+   "tipo": "W",
+   "seco": false,
+   "x": -4.0,
+   "y": -20.0
+  },
+  {
+   "ix": -1,
+   "iy": -4,
+   "tipo": "W",
+   "seco": false,
+   "x": -4.0,
+   "y": -16.0
+  },
+  {
+   "ix": -1,
+   "iy": -3,
+   "tipo": "B",
+   "seco": true,
+   "x": -4.0,
+   "y": -12.0
+  },
+  {
+   "ix": -1,
+   "iy": -2,
+   "tipo": "D",
+   "seco": true,
+   "x": -4.0,
+   "y": -8.0
+  },
+  {
+   "ix": -1,
+   "iy": -1,
+   "tipo": "D",
+   "seco": true,
+   "x": -4.0,
+   "y": -4.0
+  },
+  {
+   "ix": -1,
+   "iy": 0,
+   "tipo": "D",
+   "seco": true,
+   "x": -4.0,
+   "y": 0.0
+  },
+  {
+   "ix": -1,
+   "iy": 1,
+   "tipo": "D",
+   "seco": true,
+   "x": -4.0,
+   "y": 4.0
+  },
+  {
+   "ix": -1,
+   "iy": 2,
+   "tipo": "D",
+   "seco": true,
+   "x": -4.0,
+   "y": 8.0
+  },
+  {
+   "ix": -1,
+   "iy": 3,
+   "tipo": "W",
+   "seco": false,
+   "x": -4.0,
+   "y": 12.0
+  },
+  {
+   "ix": -1,
+   "iy": 4,
+   "tipo": "W",
+   "seco": false,
+   "x": -4.0,
+   "y": 16.0
+  },
+  {
+   "ix": -1,
+   "iy": 5,
+   "tipo": "B",
+   "seco": true,
+   "x": -4.0,
+   "y": 20.0
+  },
+  {
+   "ix": -1,
+   "iy": 6,
+   "tipo": "W",
+   "seco": false,
+   "x": -4.0,
+   "y": 24.0
+  },
+  {
+   "ix": -1,
+   "iy": 7,
+   "tipo": "W",
+   "seco": false,
+   "x": -4.0,
+   "y": 28.0
+  },
+  {
+   "ix": -1,
+   "iy": 8,
+   "tipo": "D",
+   "seco": true,
+   "x": -4.0,
+   "y": 32.0
+  },
+  {
+   "ix": -1,
+   "iy": 9,
+   "tipo": "D",
+   "seco": true,
+   "x": -4.0,
+   "y": 36.0
+  },
+  {
+   "ix": 0,
+   "iy": -9,
+   "tipo": "D",
+   "seco": true,
+   "x": 0.0,
+   "y": -36.0
+  },
+  {
+   "ix": 0,
+   "iy": -8,
+   "tipo": "D",
+   "seco": true,
+   "x": 0.0,
+   "y": -32.0
+  },
+  {
+   "ix": 0,
+   "iy": -7,
+   "tipo": "B",
+   "seco": true,
+   "x": 0.0,
+   "y": -28.0
+  },
+  {
+   "ix": 0,
+   "iy": -6,
+   "tipo": "B",
+   "seco": true,
+   "x": 0.0,
+   "y": -24.0
+  },
+  {
+   "ix": 0,
+   "iy": -5,
+   "tipo": "B",
+   "seco": true,
+   "x": 0.0,
+   "y": -20.0
+  },
+  {
+   "ix": 0,
+   "iy": -4,
+   "tipo": "B",
+   "seco": true,
+   "x": 0.0,
+   "y": -16.0
+  },
+  {
+   "ix": 0,
+   "iy": -3,
+   "tipo": "B",
+   "seco": true,
+   "x": 0.0,
+   "y": -12.0
+  },
+  {
+   "ix": 0,
+   "iy": -2,
+   "tipo": "D",
+   "seco": true,
+   "x": 0.0,
+   "y": -8.0
+  },
+  {
+   "ix": 0,
+   "iy": -1,
+   "tipo": "D",
+   "seco": true,
+   "x": 0.0,
+   "y": -4.0
+  },
+  {
+   "ix": 0,
+   "iy": 0,
+   "tipo": "D",
+   "seco": true,
+   "x": 0.0,
+   "y": 0.0
+  },
+  {
+   "ix": 0,
+   "iy": 1,
+   "tipo": "D",
+   "seco": true,
+   "x": 0.0,
+   "y": 4.0
+  },
+  {
+   "ix": 0,
+   "iy": 2,
+   "tipo": "D",
+   "seco": true,
+   "x": 0.0,
+   "y": 8.0
+  },
+  {
+   "ix": 0,
+   "iy": 3,
+   "tipo": "B",
+   "seco": true,
+   "x": 0.0,
+   "y": 12.0
+  },
+  {
+   "ix": 0,
+   "iy": 4,
+   "tipo": "B",
+   "seco": true,
+   "x": 0.0,
+   "y": 16.0
+  },
+  {
+   "ix": 0,
+   "iy": 5,
+   "tipo": "B",
+   "seco": true,
+   "x": 0.0,
+   "y": 20.0
+  },
+  {
+   "ix": 0,
+   "iy": 6,
+   "tipo": "B",
+   "seco": true,
+   "x": 0.0,
+   "y": 24.0
+  },
+  {
+   "ix": 0,
+   "iy": 7,
+   "tipo": "B",
+   "seco": true,
+   "x": 0.0,
+   "y": 28.0
+  },
+  {
+   "ix": 0,
+   "iy": 8,
+   "tipo": "D",
+   "seco": true,
+   "x": 0.0,
+   "y": 32.0
+  },
+  {
+   "ix": 0,
+   "iy": 9,
+   "tipo": "D",
+   "seco": true,
+   "x": 0.0,
+   "y": 36.0
+  },
+  {
+   "ix": 1,
+   "iy": -9,
+   "tipo": "D",
+   "seco": true,
+   "x": 4.0,
+   "y": -36.0
+  },
+  {
+   "ix": 1,
+   "iy": -8,
+   "tipo": "D",
+   "seco": true,
+   "x": 4.0,
+   "y": -32.0
+  },
+  {
+   "ix": 1,
+   "iy": -7,
+   "tipo": "W",
+   "seco": false,
+   "x": 4.0,
+   "y": -28.0
+  },
+  {
+   "ix": 1,
+   "iy": -6,
+   "tipo": "W",
+   "seco": false,
+   "x": 4.0,
+   "y": -24.0
+  },
+  {
+   "ix": 1,
+   "iy": -5,
+   "tipo": "W",
+   "seco": false,
+   "x": 4.0,
+   "y": -20.0
+  },
+  {
+   "ix": 1,
+   "iy": -4,
+   "tipo": "W",
+   "seco": false,
+   "x": 4.0,
+   "y": -16.0
+  },
+  {
+   "ix": 1,
+   "iy": -3,
+   "tipo": "B",
+   "seco": true,
+   "x": 4.0,
+   "y": -12.0
+  },
+  {
+   "ix": 1,
+   "iy": -2,
+   "tipo": "D",
+   "seco": true,
+   "x": 4.0,
+   "y": -8.0
+  },
+  {
+   "ix": 1,
+   "iy": -1,
+   "tipo": "D",
+   "seco": true,
+   "x": 4.0,
+   "y": -4.0
+  },
+  {
+   "ix": 1,
+   "iy": 0,
+   "tipo": "D",
+   "seco": true,
+   "x": 4.0,
+   "y": 0.0
+  },
+  {
+   "ix": 1,
+   "iy": 1,
+   "tipo": "D",
+   "seco": true,
+   "x": 4.0,
+   "y": 4.0
+  },
+  {
+   "ix": 1,
+   "iy": 2,
+   "tipo": "D",
+   "seco": true,
+   "x": 4.0,
+   "y": 8.0
+  },
+  {
+   "ix": 1,
+   "iy": 3,
+   "tipo": "W",
+   "seco": false,
+   "x": 4.0,
+   "y": 12.0
+  },
+  {
+   "ix": 1,
+   "iy": 4,
+   "tipo": "W",
+   "seco": false,
+   "x": 4.0,
+   "y": 16.0
+  },
+  {
+   "ix": 1,
+   "iy": 5,
+   "tipo": "B",
+   "seco": true,
+   "x": 4.0,
+   "y": 20.0
+  },
+  {
+   "ix": 1,
+   "iy": 6,
+   "tipo": "W",
+   "seco": false,
+   "x": 4.0,
+   "y": 24.0
+  },
+  {
+   "ix": 1,
+   "iy": 7,
+   "tipo": "W",
+   "seco": false,
+   "x": 4.0,
+   "y": 28.0
+  },
+  {
+   "ix": 1,
+   "iy": 8,
+   "tipo": "D",
+   "seco": true,
+   "x": 4.0,
+   "y": 32.0
+  },
+  {
+   "ix": 1,
+   "iy": 9,
+   "tipo": "D",
+   "seco": true,
+   "x": 4.0,
+   "y": 36.0
+  },
+  {
+   "ix": 2,
+   "iy": -9,
+   "tipo": "D",
+   "seco": true,
+   "x": 8.0,
+   "y": -36.0
+  },
+  {
+   "ix": 2,
+   "iy": -8,
+   "tipo": "D",
+   "seco": true,
+   "x": 8.0,
+   "y": -32.0
+  },
+  {
+   "ix": 2,
+   "iy": -7,
+   "tipo": "W",
+   "seco": false,
+   "x": 8.0,
+   "y": -28.0
+  },
+  {
+   "ix": 2,
+   "iy": -6,
+   "tipo": "W",
+   "seco": false,
+   "x": 8.0,
+   "y": -24.0
+  },
+  {
+   "ix": 2,
+   "iy": -5,
+   "tipo": "W",
+   "seco": false,
+   "x": 8.0,
+   "y": -20.0
+  },
+  {
+   "ix": 2,
+   "iy": -4,
+   "tipo": "W",
+   "seco": false,
+   "x": 8.0,
+   "y": -16.0
+  },
+  {
+   "ix": 2,
+   "iy": -3,
+   "tipo": "W",
+   "seco": false,
+   "x": 8.0,
+   "y": -12.0
+  },
+  {
+   "ix": 2,
+   "iy": -2,
+   "tipo": "W",
+   "seco": false,
+   "x": 8.0,
+   "y": -8.0
+  },
+  {
+   "ix": 2,
+   "iy": -1,
+   "tipo": "D",
+   "seco": true,
+   "x": 8.0,
+   "y": -4.0
+  },
+  {
+   "ix": 2,
+   "iy": 0,
+   "tipo": "B",
+   "seco": true,
+   "x": 8.0,
+   "y": 0.0
+  },
+  {
+   "ix": 2,
+   "iy": 1,
+   "tipo": "D",
+   "seco": true,
+   "x": 8.0,
+   "y": 4.0
+  },
+  {
+   "ix": 2,
+   "iy": 2,
+   "tipo": "W",
+   "seco": false,
+   "x": 8.0,
+   "y": 8.0
+  },
+  {
+   "ix": 2,
+   "iy": 3,
+   "tipo": "W",
+   "seco": false,
+   "x": 8.0,
+   "y": 12.0
+  },
+  {
+   "ix": 2,
+   "iy": 4,
+   "tipo": "W",
+   "seco": false,
+   "x": 8.0,
+   "y": 16.0
+  },
+  {
+   "ix": 2,
+   "iy": 5,
+   "tipo": "W",
+   "seco": false,
+   "x": 8.0,
+   "y": 20.0
+  },
+  {
+   "ix": 2,
+   "iy": 6,
+   "tipo": "W",
+   "seco": false,
+   "x": 8.0,
+   "y": 24.0
+  },
+  {
+   "ix": 2,
+   "iy": 7,
+   "tipo": "W",
+   "seco": false,
+   "x": 8.0,
+   "y": 28.0
+  },
+  {
+   "ix": 2,
+   "iy": 8,
+   "tipo": "D",
+   "seco": true,
+   "x": 8.0,
+   "y": 32.0
+  },
+  {
+   "ix": 2,
+   "iy": 9,
+   "tipo": "D",
+   "seco": true,
+   "x": 8.0,
+   "y": 36.0
+  },
+  {
+   "ix": 3,
+   "iy": -8,
+   "tipo": "D",
+   "seco": true,
+   "x": 12.0,
+   "y": -32.0
+  },
+  {
+   "ix": 3,
+   "iy": -7,
+   "tipo": "W",
+   "seco": false,
+   "x": 12.0,
+   "y": -28.0
+  },
+  {
+   "ix": 3,
+   "iy": -6,
+   "tipo": "Q",
+   "seco": false,
+   "x": 12.0,
+   "y": -24.0
+  },
+  {
+   "ix": 3,
+   "iy": -5,
+   "tipo": "W",
+   "seco": false,
+   "x": 12.0,
+   "y": -20.0
+  },
+  {
+   "ix": 3,
+   "iy": -4,
+   "tipo": "W",
+   "seco": false,
+   "x": 12.0,
+   "y": -16.0
+  },
+  {
+   "ix": 3,
+   "iy": -3,
+   "tipo": "W",
+   "seco": false,
+   "x": 12.0,
+   "y": -12.0
+  },
+  {
+   "ix": 3,
+   "iy": -2,
+   "tipo": "W",
+   "seco": false,
+   "x": 12.0,
+   "y": -8.0
+  },
+  {
+   "ix": 3,
+   "iy": -1,
+   "tipo": "W",
+   "seco": false,
+   "x": 12.0,
+   "y": -4.0
+  },
+  {
+   "ix": 3,
+   "iy": 0,
+   "tipo": "B",
+   "seco": true,
+   "x": 12.0,
+   "y": 0.0
+  },
+  {
+   "ix": 3,
+   "iy": 1,
+   "tipo": "W",
+   "seco": false,
+   "x": 12.0,
+   "y": 4.0
+  },
+  {
+   "ix": 3,
+   "iy": 2,
+   "tipo": "W",
+   "seco": false,
+   "x": 12.0,
+   "y": 8.0
+  },
+  {
+   "ix": 3,
+   "iy": 3,
+   "tipo": "W",
+   "seco": false,
+   "x": 12.0,
+   "y": 12.0
+  },
+  {
+   "ix": 3,
+   "iy": 4,
+   "tipo": "W",
+   "seco": false,
+   "x": 12.0,
+   "y": 16.0
+  },
+  {
+   "ix": 3,
+   "iy": 5,
+   "tipo": "W",
+   "seco": false,
+   "x": 12.0,
+   "y": 20.0
+  },
+  {
+   "ix": 3,
+   "iy": 6,
+   "tipo": "P",
+   "seco": false,
+   "x": 12.0,
+   "y": 24.0
+  },
+  {
+   "ix": 3,
+   "iy": 7,
+   "tipo": "W",
+   "seco": false,
+   "x": 12.0,
+   "y": 28.0
+  },
+  {
+   "ix": 3,
+   "iy": 8,
+   "tipo": "D",
+   "seco": true,
+   "x": 12.0,
+   "y": 32.0
+  },
+  {
+   "ix": 4,
+   "iy": -8,
+   "tipo": "D",
+   "seco": true,
+   "x": 16.0,
+   "y": -32.0
+  },
+  {
+   "ix": 4,
+   "iy": -7,
+   "tipo": "W",
+   "seco": false,
+   "x": 16.0,
+   "y": -28.0
+  },
+  {
+   "ix": 4,
+   "iy": -6,
+   "tipo": "W",
+   "seco": false,
+   "x": 16.0,
+   "y": -24.0
+  },
+  {
+   "ix": 4,
+   "iy": -5,
+   "tipo": "W",
+   "seco": false,
+   "x": 16.0,
+   "y": -20.0
+  },
+  {
+   "ix": 4,
+   "iy": -4,
+   "tipo": "P",
+   "seco": false,
+   "x": 16.0,
+   "y": -16.0
+  },
+  {
+   "ix": 4,
+   "iy": -3,
+   "tipo": "W",
+   "seco": false,
+   "x": 16.0,
+   "y": -12.0
+  },
+  {
+   "ix": 4,
+   "iy": 0,
+   "tipo": "B",
+   "seco": true,
+   "x": 16.0,
+   "y": 0.0
+  },
+  {
+   "ix": 4,
+   "iy": 3,
+   "tipo": "W",
+   "seco": false,
+   "x": 16.0,
+   "y": 12.0
+  },
+  {
+   "ix": 4,
+   "iy": 4,
+   "tipo": "W",
+   "seco": false,
+   "x": 16.0,
+   "y": 16.0
+  },
+  {
+   "ix": 4,
+   "iy": 5,
+   "tipo": "W",
+   "seco": false,
+   "x": 16.0,
+   "y": 20.0
+  },
+  {
+   "ix": 4,
+   "iy": 6,
+   "tipo": "W",
+   "seco": false,
+   "x": 16.0,
+   "y": 24.0
+  },
+  {
+   "ix": 4,
+   "iy": 7,
+   "tipo": "W",
+   "seco": false,
+   "x": 16.0,
+   "y": 28.0
+  },
+  {
+   "ix": 4,
+   "iy": 8,
+   "tipo": "D",
+   "seco": true,
+   "x": 16.0,
+   "y": 32.0
+  },
+  {
+   "ix": 5,
+   "iy": -8,
+   "tipo": "D",
+   "seco": true,
+   "x": 20.0,
+   "y": -32.0
+  },
+  {
+   "ix": 5,
+   "iy": -7,
+   "tipo": "D",
+   "seco": true,
+   "x": 20.0,
+   "y": -28.0
+  },
+  {
+   "ix": 5,
+   "iy": -6,
+   "tipo": "W",
+   "seco": false,
+   "x": 20.0,
+   "y": -24.0
+  },
+  {
+   "ix": 5,
+   "iy": -5,
+   "tipo": "W",
+   "seco": false,
+   "x": 20.0,
+   "y": -20.0
+  },
+  {
+   "ix": 5,
+   "iy": -4,
+   "tipo": "W",
+   "seco": false,
+   "x": 20.0,
+   "y": -16.0
+  },
+  {
+   "ix": 5,
+   "iy": -3,
+   "tipo": "W",
+   "seco": false,
+   "x": 20.0,
+   "y": -12.0
+  },
+  {
+   "ix": 5,
+   "iy": -2,
+   "tipo": "W",
+   "seco": false,
+   "x": 20.0,
+   "y": -8.0
+  },
+  {
+   "ix": 5,
+   "iy": -1,
+   "tipo": "W",
+   "seco": false,
+   "x": 20.0,
+   "y": -4.0
+  },
+  {
+   "ix": 5,
+   "iy": 0,
+   "tipo": "W",
+   "seco": false,
+   "x": 20.0,
+   "y": 0.0
+  },
+  {
+   "ix": 5,
+   "iy": 1,
+   "tipo": "B",
+   "seco": true,
+   "x": 20.0,
+   "y": 4.0
+  },
+  {
+   "ix": 5,
+   "iy": 2,
+   "tipo": "W",
+   "seco": false,
+   "x": 20.0,
+   "y": 8.0
+  },
+  {
+   "ix": 5,
+   "iy": 3,
+   "tipo": "W",
+   "seco": false,
+   "x": 20.0,
+   "y": 12.0
+  },
+  {
+   "ix": 5,
+   "iy": 4,
+   "tipo": "P",
+   "seco": false,
+   "x": 20.0,
+   "y": 16.0
+  },
+  {
+   "ix": 5,
+   "iy": 5,
+   "tipo": "W",
+   "seco": false,
+   "x": 20.0,
+   "y": 20.0
+  },
+  {
+   "ix": 5,
+   "iy": 6,
+   "tipo": "W",
+   "seco": false,
+   "x": 20.0,
+   "y": 24.0
+  },
+  {
+   "ix": 5,
+   "iy": 7,
+   "tipo": "D",
+   "seco": true,
+   "x": 20.0,
+   "y": 28.0
+  },
+  {
+   "ix": 6,
+   "iy": -7,
+   "tipo": "D",
+   "seco": true,
+   "x": 24.0,
+   "y": -28.0
+  },
+  {
+   "ix": 6,
+   "iy": -6,
+   "tipo": "D",
+   "seco": true,
+   "x": 24.0,
+   "y": -24.0
+  },
+  {
+   "ix": 6,
+   "iy": -5,
+   "tipo": "D",
+   "seco": true,
+   "x": 24.0,
+   "y": -20.0
+  },
+  {
+   "ix": 6,
+   "iy": -4,
+   "tipo": "D",
+   "seco": true,
+   "x": 24.0,
+   "y": -16.0
+  },
+  {
+   "ix": 6,
+   "iy": -3,
+   "tipo": "W",
+   "seco": false,
+   "x": 24.0,
+   "y": -12.0
+  },
+  {
+   "ix": 6,
+   "iy": -2,
+   "tipo": "P",
+   "seco": false,
+   "x": 24.0,
+   "y": -8.0
+  },
+  {
+   "ix": 6,
+   "iy": -1,
+   "tipo": "W",
+   "seco": false,
+   "x": 24.0,
+   "y": -4.0
+  },
+  {
+   "ix": 6,
+   "iy": 0,
+   "tipo": "P",
+   "seco": false,
+   "x": 24.0,
+   "y": 0.0
+  },
+  {
+   "ix": 6,
+   "iy": 1,
+   "tipo": "B",
+   "seco": true,
+   "x": 24.0,
+   "y": 4.0
+  },
+  {
+   "ix": 6,
+   "iy": 2,
+   "tipo": "P",
+   "seco": false,
+   "x": 24.0,
+   "y": 8.0
+  },
+  {
+   "ix": 6,
+   "iy": 3,
+   "tipo": "W",
+   "seco": false,
+   "x": 24.0,
+   "y": 12.0
+  },
+  {
+   "ix": 6,
+   "iy": 4,
+   "tipo": "W",
+   "seco": false,
+   "x": 24.0,
+   "y": 16.0
+  },
+  {
+   "ix": 6,
+   "iy": 5,
+   "tipo": "W",
+   "seco": false,
+   "x": 24.0,
+   "y": 20.0
+  },
+  {
+   "ix": 6,
+   "iy": 6,
+   "tipo": "D",
+   "seco": true,
+   "x": 24.0,
+   "y": 24.0
+  },
+  {
+   "ix": 6,
+   "iy": 7,
+   "tipo": "D",
+   "seco": true,
+   "x": 24.0,
+   "y": 28.0
+  },
+  {
+   "ix": 7,
+   "iy": -5,
+   "tipo": "D",
+   "seco": true,
+   "x": 28.0,
+   "y": -20.0
+  },
+  {
+   "ix": 7,
+   "iy": -4,
+   "tipo": "D",
+   "seco": true,
+   "x": 28.0,
+   "y": -16.0
+  },
+  {
+   "ix": 7,
+   "iy": -3,
+   "tipo": "D",
+   "seco": true,
+   "x": 28.0,
+   "y": -12.0
+  },
+  {
+   "ix": 7,
+   "iy": -2,
+   "tipo": "W",
+   "seco": false,
+   "x": 28.0,
+   "y": -8.0
+  },
+  {
+   "ix": 7,
+   "iy": -1,
+   "tipo": "W",
+   "seco": false,
+   "x": 28.0,
+   "y": -4.0
+  },
+  {
+   "ix": 7,
+   "iy": 0,
+   "tipo": "W",
+   "seco": false,
+   "x": 28.0,
+   "y": 0.0
+  },
+  {
+   "ix": 7,
+   "iy": 1,
+   "tipo": "B",
+   "seco": true,
+   "x": 28.0,
+   "y": 4.0
+  },
+  {
+   "ix": 7,
+   "iy": 2,
+   "tipo": "W",
+   "seco": false,
+   "x": 28.0,
+   "y": 8.0
+  },
+  {
+   "ix": 7,
+   "iy": 3,
+   "tipo": "W",
+   "seco": false,
+   "x": 28.0,
+   "y": 12.0
+  },
+  {
+   "ix": 7,
+   "iy": 4,
+   "tipo": "D",
+   "seco": true,
+   "x": 28.0,
+   "y": 16.0
+  },
+  {
+   "ix": 7,
+   "iy": 5,
+   "tipo": "D",
+   "seco": true,
+   "x": 28.0,
+   "y": 20.0
+  },
+  {
+   "ix": 7,
+   "iy": 6,
+   "tipo": "D",
+   "seco": true,
+   "x": 28.0,
+   "y": 24.0
+  },
+  {
+   "ix": 8,
+   "iy": -4,
+   "tipo": "D",
+   "seco": true,
+   "x": 32.0,
+   "y": -16.0
+  },
+  {
+   "ix": 8,
+   "iy": -3,
+   "tipo": "D",
+   "seco": true,
+   "x": 32.0,
+   "y": -12.0
+  },
+  {
+   "ix": 8,
+   "iy": -2,
+   "tipo": "D",
+   "seco": true,
+   "x": 32.0,
+   "y": -8.0
+  },
+  {
+   "ix": 8,
+   "iy": -1,
+   "tipo": "D",
+   "seco": true,
+   "x": 32.0,
+   "y": -4.0
+  },
+  {
+   "ix": 8,
+   "iy": 0,
+   "tipo": "D",
+   "seco": true,
+   "x": 32.0,
+   "y": 0.0
+  },
+  {
+   "ix": 8,
+   "iy": 1,
+   "tipo": "D",
+   "seco": true,
+   "x": 32.0,
+   "y": 4.0
+  },
+  {
+   "ix": 8,
+   "iy": 2,
+   "tipo": "D",
+   "seco": true,
+   "x": 32.0,
+   "y": 8.0
+  },
+  {
+   "ix": 8,
+   "iy": 3,
+   "tipo": "D",
+   "seco": true,
+   "x": 32.0,
+   "y": 12.0
+  },
+  {
+   "ix": 8,
+   "iy": 4,
+   "tipo": "D",
+   "seco": true,
+   "x": 32.0,
+   "y": 16.0
+  }
+ ]
+}

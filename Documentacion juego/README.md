@@ -24,6 +24,7 @@ Carpeta maestra del proyecto (Unity + C# + Blender).
 | **Los niveles 2 y 3**, los gráficos ajustables, la interfaz, las animaciones y el balance (recta final, noviembre) | `02-tecnico/23`–`29` |
 | **El `.exe`**: cómo se compila, qué se comparte, cómo se prueba y cómo se reporta un bug | [`02-tecnico/30-build-exe.md`](02-tecnico/30-build-exe.md) |
 | **Guía del jugador**: introducción de cada nivel, objetivo en pantalla, mapa, brillo de objetos y FPS | [`02-tecnico/31-guia-del-jugador.md`](02-tecnico/31-guia-del-jugador.md) |
+| **Nivel Poolrooms UTEZ y Jefe Araña**: complejo no lineal de 6 alas, 3 válvulas hidráulicas, IA en suelo seco/paredes/techo y kit de Blender | [`02-tecnico/32-nivel-poolrooms.md`](02-tecnico/32-nivel-poolrooms.md) · [`05-arte/blender/poolrooms/LEEME.md`](05-arte/blender/poolrooms/LEEME.md) |
 | Repartir la defensa entre el equipo | [`03-produccion/01-roles-audio-animacion.md`](03-produccion/01-roles-audio-animacion.md) (final) |
 | Capturas de las pruebas en Unity | `05-arte/exports-unity/` |
 | Fotos de referencia del campus | `05-arte/referencias-utez/` |
