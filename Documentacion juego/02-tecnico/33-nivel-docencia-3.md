@@ -12,7 +12,7 @@ Prototipo de un ala del edificio gemelo. Desde `Level_03`, toma el andador entre
 
 ## Archivos y regeneración
 
-- `Level_Docencia3.unity` contiene el pasillo, la placa, la reja y el Vigilante. Reutiliza el jugador, los materiales de terror de Docencia 4 y la malla de la criatura del equipo.
+- `Level_Docencia3.unity` contiene el pasillo, la placa, la reja y el Vigilante. Reutiliza el jugador y los materiales de terror de Docencia 4. El Vigilante lleva una capucha y una máscara propia, y su figura se construye en `Dev_ModeloVigilante.cs`.
 - `VigilanteMirada.cs` controla la línea de visión, el avance y la activación de la placa. `GuiaNivel` cambia el objetivo y coloca el marcador del mapa.
 - `Level_03.unity` contiene la puerta exterior. Al activar el gabinete eléctrico, la puerta deja de aceptar la entrada para conservar la progresión al portón.
 - **Tools → TurnoNocturno → Docencia 3 → Construir nivel y conectar acceso** vuelve a generar el prototipo a partir de `Level_01` y actualiza el acceso del exterior. El generador reemplaza los cambios manuales en `Level_Docencia3`.

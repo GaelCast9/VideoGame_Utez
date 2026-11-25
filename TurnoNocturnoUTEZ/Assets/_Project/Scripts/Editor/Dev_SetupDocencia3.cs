@@ -87,17 +87,14 @@ public static class Dev_SetupDocencia3
         colision.center = new Vector3(0, 1.6f, 15.6f);
         colision.size = new Vector3(7, 3.2f, 0.2f);
 
-        var modelo = AssetDatabase.LoadAssetAtPath<GameObject>(Arte + "Models/Personajes/SM_Monstruo.fbx");
         var vigilante = new GameObject("El_Vigilante");
         vigilante.transform.SetPositionAndRotation(new Vector3(0, 0, 13.4f), Quaternion.Euler(0, 180, 0));
-        var visual = (GameObject)PrefabUtility.InstantiatePrefab(modelo, vigilante.transform);
-        foreach (Collider collider in visual.GetComponentsInChildren<Collider>())
-            collider.enabled = false;
-        Iluminar(vigilante.transform, new Vector3(0, 1.5f, 0.9f), new Color(1f, 0.24f, 0.16f), 5f, 3f);
+        Transform visual = Dev_ModeloVigilante.Crear(vigilante.transform);
+        Iluminar(vigilante.transform, new Vector3(0, 1.85f, 0.95f), new Color(0.86f, 0.91f, 1f), 1.6f, 3f);
         Transform salida = CrearPortal(edificio, "Salida_Docencia3", new Vector3(2, 1.2f, 18.6f), "Level_03",
             "E — Volver al exterior de la UTEZ", "SALIDA");
         vigilante.AddComponent<VigilanteMirada>().Configurar(placa.transform, barrera.gameObject,
-            placa.GetComponent<Renderer>(), encendida, salida);
+            placa.GetComponent<Renderer>(), encendida, salida, visual);
         EditorSceneManager.SaveScene(escena);
 
         Scene exterior = EditorSceneManager.OpenScene(Exterior);

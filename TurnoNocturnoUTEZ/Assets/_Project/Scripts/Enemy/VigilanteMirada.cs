@@ -8,20 +8,24 @@ public sealed class VigilanteMirada : MonoBehaviour
     [SerializeField] Renderer indicador;
     [SerializeField] Material luzActiva;
     [SerializeField] Transform salida;
+    [SerializeField] Transform figura;
     [SerializeField] float velocidad = 1.8f;
 
     public bool EnLaPlaca { get; private set; }
     public Vector3 PosicionPlaca => placa.position;
     public Vector3 PosicionSalida => salida.position;
     bool _atrapado;
+    float _paso;
 
-    public void Configurar(Transform destino, GameObject bloqueo, Renderer luz, Material material, Transform puerta)
+    public void Configurar(Transform destino, GameObject bloqueo, Renderer luz, Material material,
+        Transform puerta, Transform visual)
     {
         placa = destino;
         reja = bloqueo;
         indicador = luz;
         luzActiva = material;
         salida = puerta;
+        figura = visual;
     }
 
     void LateUpdate()
@@ -43,6 +47,12 @@ public sealed class VigilanteMirada : MonoBehaviour
 
         Vector3 destino = new Vector3(placa.position.x, transform.position.y, placa.position.z);
         transform.position = Vector3.MoveTowards(transform.position, destino, velocidad * Time.deltaTime);
+        if (figura != null)
+        {
+            _paso += 8f * Time.deltaTime;
+            figura.localPosition = Vector3.up * (0.045f * Mathf.Abs(Mathf.Sin(_paso)));
+            figura.localRotation = Quaternion.Euler(0, 0, 3f * Mathf.Sin(_paso));
+        }
 
         Vector3 alJugador = camara.transform.position - transform.position;
         alJugador.y = 0f;
@@ -65,6 +75,8 @@ public sealed class VigilanteMirada : MonoBehaviour
         Vector3 destino = placa.position;
         destino.y = transform.position.y;
         transform.position = destino;
+        if (figura != null)
+            figura.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
         EnLaPlaca = true;
         indicador.sharedMaterial = luzActiva;
         reja.SetActive(false);
