@@ -74,7 +74,9 @@ public class GuiaNivel : MonoBehaviour
         GameplayHud hud = FindAnyObjectByType<GameplayHud>();
         if (hud == null || MapaNivel.Abierto)
             return;
-        string pista = _pistas % 2 == 0
+        string pista = _escena == "Level_Docencia3"
+            ? "Desde el andén derecho, mantén al Vigilante en el centro de la vista hasta que pise la placa."
+            : _pistas % 2 == 0
             ? $"¿No sabes a dónde ir? Abre el mapa ({TeclaMapa}): el círculo rojo es tu objetivo."
             : "Los objetos que brillan se pueden recoger. Si la entidad te ve, rompe la línea de vista y escóndete.";
         hud.ShowFeedback(pista, 6.5f);
@@ -127,6 +129,23 @@ public class GuiaNivel : MonoBehaviour
                     destino = gabinete != null ? gabinete.transform.position : (Vector3?)null;
                 }
                 else { objetivo = "Busca el fusible de repuesto en el estacionamiento"; destino = BuscarObjeto("fuse_industrial"); }
+                break;
+            }
+
+            case "Level_Docencia3":
+            {
+                VigilanteMirada vigilante = FindAnyObjectByType<VigilanteMirada>();
+                salida = vigilante != null ? vigilante.PosicionSalida : null;
+                if (vigilante != null && !vigilante.EnLaPlaca)
+                {
+                    objetivo = "Desde el andén derecho, mira al Vigilante hasta que pise la placa";
+                    destino = vigilante.PosicionPlaca;
+                }
+                else
+                {
+                    objetivo = "Reja abierta: vuelve al exterior";
+                    destino = salida;
+                }
                 break;
             }
 

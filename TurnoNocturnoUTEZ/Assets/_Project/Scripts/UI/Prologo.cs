@@ -202,6 +202,16 @@ public class Prologo : MonoBehaviour
                 });
                 break;
 
+            case "Level_Docencia3":
+                p.Add(new Pagina
+                {
+                    encabezado = "DOCENCIA 3  ·  UTEZ",
+                    titulo = "El Vigilante",
+                    cuerpo = "La reja solo abre cuando el Vigilante pisa la placa. La figura avanza mientras la miras y se detiene si apartas la vista.",
+                    nota = "Mantente en el andén de la derecha y apunta al torso. Si entras en su camino, puede alcanzarte.",
+                });
+                break;
+
             case "Level_Poolrooms":
                 p.Add(new Pagina
                 {

@@ -18,6 +18,7 @@ public static class SaveSystem
     const string KeyBattery = "tn_cp_battery";
     const string KeyStamina = "tn_cp_stamina";
     const string KeyPending = "tn_cp_pending";
+    const string KeyVigilantePlaca = "tn_cp_vigilante_placa";
 
     [Serializable]
     public class CheckpointData
@@ -40,6 +41,7 @@ public static class SaveSystem
         PlayerPrefs.DeleteKey(KeyBattery);
         PlayerPrefs.DeleteKey(KeyStamina);
         PlayerPrefs.DeleteKey(KeyPending);
+        PlayerPrefs.DeleteKey(KeyVigilantePlaca);
         PlayerPrefs.Save();
     }
 
@@ -50,6 +52,8 @@ public static class SaveSystem
 
         PlayerPrefs.SetInt(KeyHas, 1);
         PlayerPrefs.SetString(KeyScene, SceneManager.GetActiveScene().name);
+        VigilanteMirada vigilante = UnityEngine.Object.FindAnyObjectByType<VigilanteMirada>();
+        PlayerPrefs.SetInt(KeyVigilantePlaca, vigilante != null && vigilante.EnLaPlaca ? 1 : 0);
         Vector3 p = player.position;
         PlayerPrefs.SetString(KeyPos,
             p.x.ToString("R", CultureInfo.InvariantCulture) + "|" +
@@ -170,6 +174,13 @@ public static class SaveSystem
 
         if (player == null)
             return false;
+
+        if (PlayerPrefs.GetInt(KeyVigilantePlaca, 0) == 1)
+        {
+            VigilanteMirada vigilante = UnityEngine.Object.FindAnyObjectByType<VigilanteMirada>();
+            if (vigilante != null)
+                vigilante.RestaurarPlaca();
+        }
 
         string posRaw = PlayerPrefs.GetString(KeyPos, string.Empty);
         if (!string.IsNullOrEmpty(posRaw))

@@ -15,11 +15,14 @@ public class BuildingPortalDoor : MonoBehaviour, IInteractable
     [SerializeField] string lockedPrompt = "E — Bloqueado";
     [SerializeField] string enterPrompt = "E — Entrar a Poolrooms";
     [SerializeField] string lockedFeedback = "La puerta está cerrada con llave.";
+    [SerializeField] ElectricalPanel cerrarSiTieneCorriente;
 
     Inventory _cachedInventory;
 
     bool HasAccess(GameObject interactor)
     {
+        if (cerrarSiTieneCorriente != null && cerrarSiTieneCorriente.IsPowered)
+            return false;
         if (string.IsNullOrEmpty(requiredItemId))
             return true;
 
@@ -31,6 +34,13 @@ public class BuildingPortalDoor : MonoBehaviour, IInteractable
         }
 
         return inv != null && inv.HasItemId(requiredItemId);
+    }
+
+    public void CerrarAlActivar(ElectricalPanel gabinete, string aviso)
+    {
+        cerrarSiTieneCorriente = gabinete;
+        lockedPrompt = aviso;
+        lockedFeedback = aviso;
     }
 
     public void Configurar(string nombre, string escenaDestino, string itemRequerido, string promptBloqueado, string promptEntrar)
