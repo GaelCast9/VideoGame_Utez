@@ -24,113 +24,53 @@ public static class Dev_SetupDocencia3
         File.Copy(Scenes + "Level_01.unity", Nivel, overwrite: true);
         AssetDatabase.ImportAsset(Nivel, ImportAssetOptions.ForceSynchronousImport);
         Scene escena = EditorSceneManager.OpenScene(Nivel);
-        string[] conservar = { "Player", "Directional Light", "GameOverDirector",
-            "LevelBootstrap", "PauseMenu", "GameplayHud", "Global Volume" };
-        foreach (GameObject raiz in escena.GetRootGameObjects())
-        {
-            if (!conservar.Contains(raiz.name))
-                Object.DestroyImmediate(raiz);
-        }
-
-        var jugador = escena.GetRootGameObjects().Single(o => o.name == "Player");
-        jugador.transform.SetPositionAndRotation(new Vector3(2.2f, 0.05f, 1f), Quaternion.identity);
-        // La escena base conserva datos de oclusión horneados para Docencia 4.
-        var camara = jugador.GetComponentInChildren<Camera>(true);
-        camara.useOcclusionCulling = false;
-        PrefabUtility.RecordPrefabInstancePropertyModifications(camara);
-        escena.GetRootGameObjects().Single(o => o.name == "Directional Light").SetActive(false);
-        RenderSettings.skybox = null;
-        RenderSettings.fog = false;
-        RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
-        RenderSettings.ambientLight = new Color(0.19f, 0.19f, 0.22f);
-
-        var bootstrap = escena.GetRootGameObjects().Single(o => o.name == "LevelBootstrap");
-        bootstrap.GetComponent<LevelObjectiveHud>().SetLines(TemaUI.NombreNivel("Level_Docencia3"),
-            new[] { "Pisa la placa para abrir la reja", "Cruza la reja y vuelve al exterior" });
+        // Se conserva el edificio original, incluidas las salas aditivas y el NavMesh de ambas plantas.
+        string[] quitar = { "Enemy_Espectro", "EnemyWaypoints", "LevelComplete_L01", "TutorialInicial",
+            "SealedLockerDirector", "DifficultyDirector", "Pickup_Key_Aula", "Exit_WinTrigger",
+            "ExitGate_Porton", "ElectricalPanel_Substation", "JammedLocker_Spawner_OBSOLETE" };
+        foreach (var raiz in escena.GetRootGameObjects().Where(o => quitar.Contains(o.name)))
+            Object.DestroyImmediate(raiz);
+        var bootstrap = GameObject.Find("LevelBootstrap");
         Object.DestroyImmediate(bootstrap.GetComponent<TutorialInicial>());
+        bootstrap.GetComponent<LevelObjectiveHud>().SetLines(TemaUI.NombreNivel("Level_Docencia3"),
+            new[] { "Registra tu paso en el aula 101", "Activa el control de evacuación en el laboratorio superior", "Evacúa por una salida habilitada" });
         var nivel = new SerializedObject(bootstrap.GetComponent<LevelBootstrap>());
         nivel.FindProperty("levelId").stringValue = "Level_Docencia3";
         nivel.FindProperty("clearRunProgressOnThisLevel").boolValue = false;
-        nivel.FindProperty("showLevelBanner").boolValue = false;
         nivel.ApplyModifiedPropertiesWithoutUndo();
 
-        var edificio = new GameObject("Docencia_3").transform;
-        Material muro = MaterialPasillo("WallBay");
-        Material columna = MaterialPasillo("PillarRed");
-        Material encendida = MaterialPasillo("CeilingLampOn");
-
-        Bloque(edificio, "Base del piso", new Vector3(0, -0.17f, 9), new Vector3(7, .30f, 20), MaterialPasillo("FloorGrout"));
-        SuperficieModular(edificio, "FloorTile", -0.025f);
-        SuperficieModular(edificio, "CeilingTile", 3.22f);
-        for (int ala = -1; ala <= 1; ala += 2)
+        var edificio = new GameObject("Evacuacion_Docencia_3").transform;
+        var placa = Bloque(edificio, "Control de evacuación", new Vector3(3.0f, 3.56f, 16.4f),
+            new Vector3(1.3f, .075f, 1.2f), MaterialPasillo("PillarRed"));
+        Iluminar(edificio, new Vector3(3, 5.9f, 16.4f), new Color(.35f,.73f,1f), 3f, 4f);
+        var bloqueo = new GameObject("Testigos de cierre");
+        bloqueo.transform.SetParent(edificio);
+        Transform salida = CrearPortal(edificio, "Salida_lateral", new Vector3(0,1.2f,-17.55f),
+            "Level_03", "E — Volver al estacionamiento", "SALIDA LATERAL", 180f);
+        Transform atajo = CrearPortal(edificio, "Salida_de_servicio", new Vector3(1.47f,4.72f,-9f),
+            "Level_03", "E — Salida de servicio al estacionamiento", "ESCALERA DE EMERGENCIA", 90f);
+        var registro = Bloque(edificio, "Registro de brigada 101", new Vector3(-3.15f,.06f,-2.5f),
+            new Vector3(1.1f,.075f,1.1f), MaterialPasillo("PillarRed"));
+        Rotulo(edificio, new Vector3(-1.58f,2.12f,-1.63f),-90,"Registro");
+        Rotulo(edificio, new Vector3(1.58f,5.70f,15.65f),90,"Control");
+        Rotulo(edificio, new Vector3(1.58f,2.1f,-1.6f),90,"Refugio");
+        Rotulo(edificio, new Vector3(-1.58f,5.6f,-1.6f),-90,"Emergencia");
+        Iluminar(edificio,new Vector3(-3.1f,2.7f,-2.5f),new Color(.72f,.83f,1f),2f,3f);
+        var enemigo = new GameObject("El_Vigilante");
+        enemigo.transform.SetPositionAndRotation(new Vector3(0, .07f, -8f), Quaternion.identity);
+        var vigilante = enemigo.AddComponent<VigilanteMirada>();
+        vigilante.Configurar(placa.transform, bloqueo, placa.GetComponent<Renderer>(), MaterialPasillo("CeilingLampOn"),
+            salida, Dev_ModeloVigilante.Crear(enemigo.transform));
+        vigilante.DefinirRegistro(registro.GetComponent<Renderer>());
+        foreach (var puerta in new[] { salida, atajo })
         {
-            for (int modulo = 0; modulo < 3; modulo++)
-            {
-                float z = 2.28f + modulo * 6.48f;
-                var pared = Pieza(edificio, "WallBay", new Vector3(ala * 3.47f, 1.55f, z), ala < 0 ? 0 : 180);
-                pared.localScale = new Vector3(1, 1.08f, 1.04f);
-                Pieza(edificio, "DoorGlass", new Vector3(ala * 3.34f, 1.18f, z + 0.9f), ala * 90);
-            }
+            puerta.GetComponent<BuildingPortalDoor>().RequerirEvacuacion(vigilante);
+            var aviso = Bloque(bloqueo.transform, "Cierre", puerta.TransformPoint(new Vector3(0,.4f,-.13f)),
+                new Vector3(.6f,.08f,.05f), MaterialPasillo("PillarRed"));
+            aviso.transform.rotation = puerta.rotation;
         }
-        Pieza(edificio, "Bench", new Vector3(-2.99f, 0.24f, 6.6f), 90);
-        Pieza(edificio, "Bench", new Vector3(-2.99f, 0.24f, 12.5f), 90);
-        Pieza(edificio, "Extinguisher", new Vector3(-3.23f, 1.08f, 3.6f), 90);
-        for (int tramo = 0; tramo < 10; tramo++)
-        {
-            float z = 2f * tramo;
-            if (tramo % 2 == 0)
-            {
-                Bloque(edificio, "Pilar", new Vector3(-3.25f, 1.55f, z), new Vector3(0.4f, 3.2f, 0.45f), columna);
-                Bloque(edificio, "Luminaria", new Vector3(0, 3.09f, z), new Vector3(1.35f, 0.09f, 0.32f), encendida);
-                Iluminar(edificio, new Vector3(0, 2.85f, z), new Color(0.70f, 0.83f, 0.89f), tramo == 4 ? 1.8f : 4.2f, 7f);
-            }
-        }
-        Bloque(edificio, "Muro_Acceso", new Vector3(0, 1.55f, -1), new Vector3(7, 3.2f, 0.25f), muro);
-        foreach (int lado in new[] { -1, 1 })
-        {
-            var limite = new GameObject("Límite lateral").AddComponent<BoxCollider>();
-            limite.transform.SetParent(edificio, false);
-            limite.center = new Vector3(lado * 3.55f, 1.6f, 9);
-            limite.size = new Vector3(0.2f, 3.2f, 20);
-        }
-        Bloque(edificio, "Muro_Fondo", new Vector3(0, 1.55f, 19), new Vector3(7, 3.2f, 0.25f), muro);
-        Bloque(edificio, "Anden_Lateral", new Vector3(2.25f, 0.02f, 8), new Vector3(2.2f, 0.04f, 15), columna);
-        var placa = Bloque(edificio, "Placa_de_Presion", new Vector3(0, 0.05f, 4.5f),
-            new Vector3(1.8f, 0.1f, 1.7f), columna);
-        var barrera = new GameObject("Reja_Bloqueada").transform;
-        barrera.SetParent(edificio);
-        for (int barra = -10; barra <= 10; barra++)
-            Bloque(barrera, "Barrote", new Vector3(barra * 0.33f, 1.6f, 15.6f),
-                new Vector3(0.13f, 3.2f, 0.18f), columna);
-        var colision = barrera.gameObject.AddComponent<BoxCollider>();
-        colision.center = new Vector3(0, 1.6f, 15.6f);
-        colision.size = new Vector3(7, 3.2f, 0.2f);
-
-        var vigilante = new GameObject("El_Vigilante");
-        vigilante.transform.SetPositionAndRotation(new Vector3(0, 0, 13.4f), Quaternion.Euler(0, 180, 0));
-        Transform visual = Dev_ModeloVigilante.Crear(vigilante.transform);
-        Iluminar(vigilante.transform, new Vector3(0, 1.85f, 0.95f), new Color(0.86f, 0.91f, 1f), 1.6f, 3f);
-        Transform salida = CrearPortal(edificio, "Salida_Docencia3", new Vector3(2, 1.2f, 18.6f), "Level_03",
-            "E — Volver al exterior de la UTEZ", "SALIDA");
-        vigilante.AddComponent<VigilanteMirada>().Configurar(placa.transform, barrera.gameObject,
-            placa.GetComponent<Renderer>(), encendida, salida, visual);
-        // El plano de pausa usa la triangulación del NavMesh del edificio completo.
-        var superficie = edificio.gameObject.AddComponent<Unity.AI.Navigation.NavMeshSurface>();
-        superficie.collectObjects = Unity.AI.Navigation.CollectObjects.Children;
-        superficie.useGeometry = UnityEngine.AI.NavMeshCollectGeometry.PhysicsColliders;
-        barrera.gameObject.SetActive(false);
-        superficie.BuildNavMesh();
-        barrera.gameObject.SetActive(true);
-        string rutaPlano = Scenes + "NavMesh_Docencia3.asset";
-        var datos = AssetDatabase.LoadAssetAtPath<UnityEngine.AI.NavMeshData>(rutaPlano);
-        if (datos == null)
-            AssetDatabase.CreateAsset(superficie.navMeshData, rutaPlano);
-        else
-        {
-            EditorUtility.CopySerialized(superficie.navMeshData, datos);
-            superficie.navMeshData = datos;
-            EditorUtility.SetDirty(datos);
-        }
+        CrearMirilla(GameObject.Find("Puerta_Aula_101"));
+        CrearMirilla(GameObject.Find("Puerta_Lab_Computo_P2"));
         EditorSceneManager.SaveScene(escena);
 
         Scene exterior = EditorSceneManager.OpenScene(Exterior);
@@ -152,42 +92,64 @@ public static class Dev_SetupDocencia3
     static Material MaterialPasillo(string pieza) =>
         AssetDatabase.LoadAssetAtPath<Material>(Arte + $"Terror/Materials/PasilloUTEZ/Mat_UTEZ_{pieza}.mat");
 
-    static Transform Pieza(Transform padre, string nombre, Vector3 posicion, float giro)
+    static void Rotulo(Transform padre, Vector3 posicion, float giro, string leyenda)
     {
-        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(Arte + $"Prefabs/PasilloUTEZ/{nombre}.prefab");
-        var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab, padre);
-        go.transform.SetLocalPositionAndRotation(posicion, Quaternion.Euler(0, giro, 0));
-        go.GetComponentInChildren<MeshRenderer>().sharedMaterial = MaterialPasillo(nombre);
-        return go.transform;
+        var rotulo = GameObject.CreatePrimitive(PrimitiveType.Quad);
+        rotulo.name = leyenda;
+        Object.DestroyImmediate(rotulo.GetComponent<Collider>());
+        rotulo.transform.SetParent(padre, false);
+        rotulo.transform.localPosition = posicion;
+        rotulo.transform.localRotation = Quaternion.Euler(0,giro,0);
+        rotulo.transform.localScale = new Vector3(1.15f,.36f,1);
+        string ruta = Arte + "Materials/Docencia3/Mat_D3_" + leyenda + ".mat";
+        var material = AssetDatabase.LoadAssetAtPath<Material>(ruta);
+        if (material == null)
+        {
+            material = new Material(Shader.Find("Universal Render Pipeline/Unlit"));
+            AssetDatabase.CreateAsset(material,ruta);
+        }
+        material.SetTexture("_BaseMap",AssetDatabase.LoadAssetAtPath<Texture2D>(
+            Arte+"Textures/Docencia3/D3_"+leyenda+".png"));
+        material.SetColor("_BaseColor",new Color(.82f,.85f,.8f));
+        EditorUtility.SetDirty(material);
+        rotulo.GetComponent<MeshRenderer>().sharedMaterial = material;
     }
 
-    // Conserva los UV de cada loseta del kit y dibuja cada superficie como una sola malla.
-    static void SuperficieModular(Transform padre, string pieza, float altura)
+    static void CrearMirilla(GameObject puerta)
     {
-        var original = AssetDatabase.LoadAssetAtPath<GameObject>(Arte + $"Prefabs/PasilloUTEZ/{pieza}.prefab");
-        var filtro = original.GetComponentInChildren<MeshFilter>();
-        var copias = new CombineInstance[14 * 40];
-        for (int x = 0; x < 14; x++)
-        for (int z = 0; z < 40; z++)
+        var hoja = puerta.GetComponentInChildren<MeshRenderer>();
+        var caja = hoja.bounds;
+        var marco = hoja.sharedMaterial;
+        hoja.enabled = false;
+        foreach (var col in puerta.GetComponentsInChildren<Collider>())
+            col.enabled = false;
+        // Las piezas se construyen en coordenadas del edificio y después giran con la bisagra.
+        float ancho = caja.size.z;
+        void Pieza(string nombre, float y, float alto, float z, float fondo, Material material)
         {
-            Vector3 centro = new Vector3(-3.25f + x * .5f, altura, -.75f + z * .5f);
-            copias[x * 40 + z] = new CombineInstance { mesh = filtro.sharedMesh,
-                transform = Matrix4x4.TRS(centro, Quaternion.Euler(0, 90 * ((x * 3 + z + x * z) % 4), 0),
-                    Vector3.one) * filtro.transform.localToWorldMatrix };
+            var go = Bloque(null, nombre, new Vector3(caja.center.x, caja.min.y+y, caja.center.z+z),
+                new Vector3(.055f,alto,fondo), material);
+            go.transform.SetParent(puerta.transform, true);
+            if (nombre == "Cristal") go.AddComponent<CristalVigilante>();
         }
-        string ruta = Arte + $"Models/Docencia3/Superficie_{pieza}.asset";
-        var malla = AssetDatabase.LoadAssetAtPath<Mesh>(ruta);
-        if (malla == null)
+        Pieza("Zócalo", .47f,.94f,0,ancho,marco);
+        Pieza("Dintel", (caja.size.y+1.9f)/2,caja.size.y-1.9f,0,ancho,marco);
+        foreach (int lado in new[]{-1,1})
+            Pieza("Marco",1.42f,.96f,lado*(ancho-.08f)/2,.08f,marco);
+        var vidrio = AssetDatabase.LoadAssetAtPath<Material>(Arte+"Materials/Docencia3/Mat_Mirilla.mat");
+        if (vidrio == null)
         {
-            malla = new Mesh { name = pieza, indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
-            AssetDatabase.CreateAsset(malla, ruta);
+            vidrio = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+            vidrio.SetFloat("_Surface",1);
+            vidrio.SetFloat("_SrcBlend",5);
+            vidrio.SetFloat("_DstBlend",10);
+            vidrio.SetFloat("_ZWrite",0);
+            vidrio.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            vidrio.SetColor("_BaseColor",new Color(.5f,.8f,.85f,.16f));
+            vidrio.renderQueue=3000;
+            AssetDatabase.CreateAsset(vidrio, Arte+"Materials/Docencia3/Mat_Mirilla.mat");
         }
-        malla.CombineMeshes(copias);
-        EditorUtility.SetDirty(malla);
-        var go = new GameObject(pieza, typeof(MeshFilter), typeof(MeshRenderer));
-        go.transform.SetParent(padre, false);
-        go.GetComponent<MeshFilter>().sharedMesh = malla;
-        go.GetComponent<MeshRenderer>().sharedMaterial = MaterialPasillo(pieza);
+        Pieza("Cristal",1.42f,.96f,0,ancho-.16f,vidrio);
     }
 
     static GameObject Bloque(Transform padre, string nombre, Vector3 posicion, Vector3 escala, Material material)
@@ -221,6 +183,12 @@ public static class Dev_SetupDocencia3
         portal.localRotation = Quaternion.Euler(0, giro, 0);
         Bloque(portal, "Puerta", Vector3.zero, new Vector3(1.8f, 2.4f, 0.18f), MaterialPasillo("PillarRed"));
         portal.gameObject.AddComponent<BuildingPortalDoor>().Configurar(letrero, destino, "", "", prompt);
+        if (destino == "Level_03")
+        {
+            Rotulo(portal, new Vector3(0,.58f,-.115f),0,nombre=="Salida_lateral"?"Lateral":"Escalera");
+            Iluminar(portal,new Vector3(0,1f,-.65f),new Color(.75f,.89f,.82f),3f,4f);
+            return portal;
+        }
         var texto = new GameObject("Letrero").AddComponent<TextMesh>();
         texto.transform.SetParent(portal, false);
         texto.transform.localPosition = new Vector3(0, 0.76f, -0.11f);

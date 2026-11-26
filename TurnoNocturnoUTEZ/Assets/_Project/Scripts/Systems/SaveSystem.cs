@@ -24,6 +24,8 @@ public static class SaveSystem
     [Serializable]
     struct EstadoPersecucion
     {
+        public bool edificioCompleto;
+        public bool registroActivo;
         public Vector3 posicionVigilante;
         public Vector3 miradaJugador;
     }
@@ -67,6 +69,8 @@ public static class SaveSystem
         {
             var estado = new EstadoPersecucion
             {
+                edificioCompleto = true,
+                registroActivo = vigilante.RegistroActivo,
                 posicionVigilante = vigilante.transform.position,
                 miradaJugador = player.GetComponentInChildren<Camera>().transform.forward
             };
@@ -196,6 +200,7 @@ public static class SaveSystem
             return false;
 
         VigilanteMirada vigilante = UnityEngine.Object.FindAnyObjectByType<VigilanteMirada>();
+        bool restaurarPosicion = vigilante == null;
         if (vigilante != null)
         {
             if (PlayerPrefs.GetInt(KeyVigilantePlaca, 0) == 1)
@@ -203,13 +208,18 @@ public static class SaveSystem
             if (PlayerPrefs.HasKey(KeyPersecucion))
             {
                 var estado = JsonUtility.FromJson<EstadoPersecucion>(PlayerPrefs.GetString(KeyPersecucion));
-                vigilante.RestaurarPosicion(estado.posicionVigilante);
-                player.GetComponent<PlayerLook>().RestaurarMirada(estado.miradaJugador);
+                restaurarPosicion = estado.edificioCompleto;
+                if (restaurarPosicion)
+                {
+                    if (estado.registroActivo) vigilante.Registrar();
+                    vigilante.RestaurarPosicion(estado.posicionVigilante);
+                    player.GetComponent<PlayerLook>().RestaurarMirada(estado.miradaJugador);
+                }
             }
         }
 
         string posRaw = PlayerPrefs.GetString(KeyPos, string.Empty);
-        if (!string.IsNullOrEmpty(posRaw))
+        if (restaurarPosicion && !string.IsNullOrEmpty(posRaw))
         {
             string[] parts = posRaw.Split('|');
             if (parts.Length == 3 &&

@@ -17,10 +17,19 @@ public class BuildingPortalDoor : MonoBehaviour, IInteractable
     [SerializeField] string lockedFeedback = "La puerta está cerrada con llave.";
     [SerializeField] ElectricalPanel cerrarSiTieneCorriente;
 
+    [SerializeField] VigilanteMirada controlEvacuacion;
+
+    public void RequerirEvacuacion(VigilanteMirada control)
+    {
+        controlEvacuacion = control;
+        lockedFeedback = lockedPrompt = "Activa el control en el laboratorio de planta alta";
+    }
+
     Inventory _cachedInventory;
 
     bool HasAccess(GameObject interactor)
     {
+        if (controlEvacuacion != null && !controlEvacuacion.PlacaActivada) return false;
         if (cerrarSiTieneCorriente != null && cerrarSiTieneCorriente.IsPowered)
             return false;
         if (string.IsNullOrEmpty(requiredItemId))

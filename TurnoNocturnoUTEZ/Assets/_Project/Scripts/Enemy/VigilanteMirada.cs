@@ -12,6 +12,15 @@ public sealed class VigilanteMirada : MonoBehaviour
     [SerializeField] Transform figura;
     [SerializeField] float velocidad = 4.2f;
 
+    [SerializeField] Renderer registro;
+    public bool RegistroActivo { get; private set; }
+    public Vector3 PosicionRegistro => registro.bounds.center;
+    public void DefinirRegistro(Renderer punto) => registro = punto;
+    public void Registrar()
+    {
+        RegistroActivo = true;
+        registro.sharedMaterial = luzActiva;
+    }
     public bool PlacaActivada { get; private set; }
     public Vector3 PosicionPlaca => placa.position;
     public Vector3 PosicionSalida => salida.position;
@@ -20,8 +29,10 @@ public sealed class VigilanteMirada : MonoBehaviour
     Camera _camara;
     BancoSonidos _sonidos;
     AudioSource _pisadas;
+    readonly RaycastHit[] _impactos = new RaycastHit[24];
     bool _atrapado;
     float _paso;
+    PuertaSala _puertaEnMovimiento;
 
     public void Configurar(Transform destino, GameObject bloqueo, Renderer luz, Material material,
         Transform puerta, Transform visual)
@@ -66,7 +77,12 @@ public sealed class VigilanteMirada : MonoBehaviour
         {
             Vector3 pies = _jugador.bounds.center;
             pies.y = _jugador.bounds.min.y;
-            if ((indicador.bounds.ClosestPoint(pies) - pies).sqrMagnitude < 0.18f * 0.18f)
+            if (!RegistroActivo && (registro.bounds.ClosestPoint(pies)-pies).sqrMagnitude < .18f*.18f)
+            {
+                Registrar();
+                SonidosJuego.Confirmar();
+            }
+            if (RegistroActivo && (indicador.bounds.ClosestPoint(pies) - pies).sqrMagnitude < 0.18f * 0.18f)
             {
                 ActivarPlaca();
                 SonidosJuego.Confirmar();
@@ -84,7 +100,7 @@ public sealed class VigilanteMirada : MonoBehaviour
 
         Vector3 alJugador = _jugador.bounds.center - transform.position;
         alJugador.y = 0f;
-        if (alJugador.sqrMagnitude <= 0.9f * 0.9f && LineaDespejada(torso))
+        if (alJugador.sqrMagnitude <= 0.9f * 0.9f && Mathf.Abs(_jugador.bounds.center.y - torso.y) < 1.4f && LineaDespejada(torso, false))
         {
             Detener();
             _atrapado = true;
@@ -94,10 +110,29 @@ public sealed class VigilanteMirada : MonoBehaviour
 
         if (!_agente.isOnNavMesh)
             return;
+        if (_puertaEnMovimiento != null && !_puertaEnMovimiento.AbiertaDelTodo && _puertaEnMovimiento.AbrirPorMonstruo())
+        {
+            Detener();
+            return;
+        }
+        _puertaEnMovimiento = null;
         _agente.isStopped = false;
         if (!_agente.hasPath && !_agente.pathPending ||
             (_agente.destination - _jugador.transform.position).sqrMagnitude > 0.2f * 0.2f)
             _agente.SetDestination(_jugador.transform.position);
+        Vector3 rumbo = _agente.steeringTarget - transform.position;
+        rumbo.y = 0;
+        if (rumbo.sqrMagnitude > .01f && Physics.Raycast(transform.position + Vector3.up, rumbo.normalized,
+            out RaycastHit tope, .9f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+        {
+            var puerta = tope.collider.GetComponentInParent<PuertaSala>();
+            if (puerta != null && !puerta.AbiertaDelTodo)
+            {
+                if (puerta.AbrirPorMonstruo()) _puertaEnMovimiento = puerta;
+                Detener();
+                return;
+            }
+        }
         int pasoAnterior = Mathf.FloorToInt(_paso / Mathf.PI);
         _paso += _agente.velocity.magnitude * 4f * Time.deltaTime;
         if (_sonidos != null && Mathf.FloorToInt(_paso / Mathf.PI) != pasoAnterior)
@@ -117,10 +152,19 @@ public sealed class VigilanteMirada : MonoBehaviour
             vista.y >= 0 && vista.y <= 1 && LineaDespejada(punto);
     }
 
-    bool LineaDespejada(Vector3 punto)
+    bool LineaDespejada(Vector3 punto, bool permiteCristal = true)
     {
-        return !Physics.Linecast(_camara.transform.position, punto, out RaycastHit hit,
-            Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore) || hit.transform == transform;
+        Vector3 rayo = punto - _camara.transform.position;
+        int n = Physics.RaycastNonAlloc(_camara.transform.position, rayo.normalized, _impactos, rayo.magnitude,
+            Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+        if (n == _impactos.Length) return false;
+        for (int i = 0; i < n; i++)
+        {
+            Collider col = _impactos[i].collider;
+            if (col.transform == transform || col.transform.IsChildOf(_jugador.transform)) continue;
+            if (!permiteCristal || !col.TryGetComponent<CristalVigilante>(out _)) return false;
+        }
+        return true;
     }
 
     void Detener()
@@ -134,6 +178,7 @@ public sealed class VigilanteMirada : MonoBehaviour
 
     public void ActivarPlaca()
     {
+        Registrar();
         PlacaActivada = true;
         indicador.sharedMaterial = luzActiva;
         reja.SetActive(false);

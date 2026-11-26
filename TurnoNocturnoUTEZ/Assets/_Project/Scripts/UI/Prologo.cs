@@ -208,7 +208,7 @@ public class Prologo : MonoBehaviour
                     encabezado = "DOCENCIA 3  ·  UTEZ",
                     titulo = "El Vigilante",
                     cuerpo = "Al darle la espalda, oirás sus pasos. Vuélvete y míralo para que se quede quieto. Si te alcanza, termina la partida.",
-                    nota = "Pisa la placa para abrir la reja. Vigílalo mientras retrocedes hacia la salida.",
+                    nota = "Registra tu paso en el aula 101 y activa el control del laboratorio superior para habilitar las salidas. Vigílalo mientras retrocedes hacia la salida.",
                 });
                 break;
 

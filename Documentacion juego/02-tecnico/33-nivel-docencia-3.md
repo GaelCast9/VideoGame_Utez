@@ -1,19 +1,23 @@
 # Docencia 3 y el Vigilante
 
-Prototipo de un ala del edificio gemelo. Desde `Level_03`, toma el andador entre los edificios y busca el letrero iluminado **DOCENCIA 3**. Entra con **E** o **A** antes de dar corriente al portón del campus.
+Antes de activar el gabinete del estacionamiento de `Level_03`, toma el andador y usa la puerta iluminada **DOCENCIA 3**. La visita es opcional. Las dos puertas de evacuación devuelven al inicio del exterior con el inventario de la partida.
 
-## Recorrido
+## Edificio y recorrido
 
-1. Entra y lee el prólogo. La reja al fondo está cerrada.
-2. Mantén al Vigilante a la vista. Puedes caminar de lado o retroceder mientras lo miras.
-3. Al darle la espalda o perderlo detrás de un obstáculo, el Vigilante te persigue. Si te alcanza antes de que lo veas de nuevo, aparece la pantalla de derrota.
-4. Pisa la placa para encenderla y abrir la reja. El Vigilante sigue activo. Cruza el pasillo vigilándolo y usa la puerta **SALIDA** para volver al exterior.
-5. **Continuar** restaura tu mirada, la posición del Vigilante y el estado de la reja. En partidas anteriores a la persecución, el Vigilante comienza en su posición inicial.
+Docencia 3 comparte la distribución jugable de Docencia 4. La base es el pasillo de `Level_01`, con su vestíbulo, escaleras, aulas, laboratorios, baños y ala de soporte. `CargadorSalas` carga las mismas salas aditivas al acercarse a sus puertas. Los muebles, las luminarias, los reflejos y la navegación de ambas plantas vienen del edificio original.
 
-## Archivos y regeneración
+1. **Registro en el aula 101, planta baja.** Entra por la puerta con mirilla y pisa el registro de brigada. Su indicador se enciende y el mapa señala el laboratorio superior. Las aulas ofrecen espacio para girarte o esperar detrás de una puerta.
+2. **Control de evacuación, planta alta.** Regresa hacia el vestíbulo, sube las escaleras y pisa el control dentro del laboratorio de cómputo. Quedan habilitadas las dos salidas.
+3. **Evacuación.** Puedes bajar por la escalera principal y cruzar la salida lateral, o seguir por el pasillo superior hasta la puerta señalizada **Salida de emergencia**. Esta puerta devuelve al exterior mediante una transición de escena. Es el atajo cuando el Vigilante ocupa la escalera.
 
-- `Level_Docencia3.unity` contiene el pasillo, la placa, la reja y el Vigilante. Las losetas, plafones, muros, puertas y bancas vienen del kit del pasillo de Docencia 4. Las losetas de cada superficie se agrupan en una malla conservando sus UV. El mapa usa el NavMesh de esta ala.
-- El personaje tiene cuatro mallas con UV propios: gabardina y capucha, cuero, manos y careta. La careta tiene aberturas en los ojos y la boca. El generador [modelar_vigilante.py](../05-arte/docencia3/modelar_vigilante.py) reproduce los OBJ y las texturas PNG con Python y Pillow. Unity carga los archivos incluidos en el repositorio mediante `Dev_ModeloVigilante.cs`.
-- `VigilanteMirada.cs` controla la línea de visión, el avance y la activación de la placa. `GuiaNivel` cambia el objetivo y coloca el marcador del mapa.
-- `Level_03.unity` contiene la puerta exterior. Al activar el gabinete eléctrico, la puerta deja de aceptar la entrada para conservar la progresión al portón.
-- **Tools → TurnoNocturno → Docencia 3 → Construir nivel y conectar acceso** vuelve a generar el prototipo a partir de `Level_01` y actualiza el acceso del exterior. El generador reemplaza los cambios manuales en `Level_Docencia3`.
+## Mirada, puertas y guardado
+
+- Ver la figura inmoviliza al Vigilante. Al quedar fuera de vista, persigue al jugador por el NavMesh. Sus pisadas son espaciales y el contacto durante la persecución activa la derrota.
+- Las puertas del aula 101 y del laboratorio superior tienen cristal entre piezas opacas. El cristal permite verlo y bloquea el contacto. El marco, el zócalo y las puertas opacas cortan la visión. El Vigilante puede empujar una hoja desbloqueada y espera a que termine de abrirse.
+- El mapa y los objetivos siguen el registro, el control y la salida. El checkpoint conserva las dos etapas, el inventario, la posición del enemigo y la mirada. Los guardados del antiguo pasillo se retoman en el acceso del edificio, conservando sus objetos y la evacuación si ya estaba activada.
+
+## Edición
+
+**Tools → TurnoNocturno → Docencia 3 → Construir nivel y conectar acceso** regenera `Level_Docencia3` a partir de `Level_01`. Los cambios exclusivos de esta docencia se aplican en la copia de la escena base. Para conservarlos después de regenerar, edita `Dev_SetupDocencia3.cs`. Las salas aditivas se comparten con Docencia 4.
+
+El personaje mantiene sus cuatro mallas, materiales y texturas. Sus fuentes están en [modelar_vigilante.py](../05-arte/docencia3/modelar_vigilante.py). La persecución y las placas se gestionan en `VigilanteMirada.cs`. Los portales utilizan `BuildingPortalDoor`.
