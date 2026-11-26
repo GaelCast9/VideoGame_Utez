@@ -40,28 +40,26 @@ public static class Dev_SetupDocencia3
         nivel.ApplyModifiedPropertiesWithoutUndo();
 
         var edificio = new GameObject("Evacuacion_Docencia_3").transform;
-        var placa = Bloque(edificio, "Control de evacuación", new Vector3(3.0f, 3.56f, 16.4f),
-            new Vector3(1.3f, .075f, 1.2f), MaterialPasillo("PillarRed"));
-        Iluminar(edificio, new Vector3(3, 5.9f, 16.4f), new Color(.35f,.73f,1f), 3f, 4f);
+        var placa = CrearPlaca(edificio, "Control de evacuación", new Vector3(5f, 3.54f, 12.5f));
+        Iluminar(edificio, new Vector3(5f, 5.9f, 12.5f), new Color(.35f,.73f,1f), 3f, 4f);
         var bloqueo = new GameObject("Testigos de cierre");
         bloqueo.transform.SetParent(edificio);
         Transform salida = CrearPortal(edificio, "Salida_lateral", new Vector3(0,1.2f,-17.55f),
             "Level_03", "E — Volver al estacionamiento", "SALIDA LATERAL", 180f);
         Transform atajo = CrearPortal(edificio, "Salida_de_servicio", new Vector3(1.47f,4.72f,-9f),
             "Level_03", "E — Salida de servicio al estacionamiento", "ESCALERA DE EMERGENCIA", 90f);
-        var registro = Bloque(edificio, "Registro de brigada 101", new Vector3(-3.15f,.06f,-2.5f),
-            new Vector3(1.1f,.075f,1.1f), MaterialPasillo("PillarRed"));
+        var registro = CrearPlaca(edificio, "Registro de brigada 101", new Vector3(-6f, .04f, -7.8f));
         Rotulo(edificio, new Vector3(-1.58f,2.12f,-1.63f),-90,"Registro");
         Rotulo(edificio, new Vector3(1.58f,5.70f,15.65f),90,"Control");
         Rotulo(edificio, new Vector3(1.58f,2.1f,-1.6f),90,"Refugio");
         Rotulo(edificio, new Vector3(-1.58f,5.6f,-1.6f),-90,"Emergencia");
-        Iluminar(edificio,new Vector3(-3.1f,2.7f,-2.5f),new Color(.72f,.83f,1f),2f,3f);
+        Iluminar(edificio,new Vector3(-6f,2.7f,-7.8f),new Color(.72f,.83f,1f),2f,3f);
         var enemigo = new GameObject("El_Vigilante");
         enemigo.transform.SetPositionAndRotation(new Vector3(0, .07f, -8f), Quaternion.identity);
         var vigilante = enemigo.AddComponent<VigilanteMirada>();
-        vigilante.Configurar(placa.transform, bloqueo, placa.GetComponent<Renderer>(), MaterialPasillo("CeilingLampOn"),
-            salida, Dev_ModeloVigilante.Crear(enemigo.transform));
-        vigilante.DefinirRegistro(registro.GetComponent<Renderer>());
+        vigilante.Configurar(placa.transform, bloqueo, placa.GetComponent<Renderer>(), MaterialIndicadorActivo(),
+            salida, Dev_ModeloVigilante.Crear(enemigo.transform), placa.transform.Find("Indicador").GetComponent<Renderer>());
+        vigilante.DefinirRegistro(registro.GetComponent<Renderer>(), registro.transform.Find("Indicador").GetComponent<Renderer>());
         foreach (var puerta in new[] { salida, atajo })
         {
             puerta.GetComponent<BuildingPortalDoor>().RequerirEvacuacion(vigilante);
@@ -150,6 +148,37 @@ public static class Dev_SetupDocencia3
             AssetDatabase.CreateAsset(vidrio, Arte+"Materials/Docencia3/Mat_Mirilla.mat");
         }
         Pieza("Cristal",1.42f,.96f,0,ancho-.16f,vidrio);
+    }
+
+    static Material MaterialIndicadorActivo()
+    {
+        const string ruta = Arte + "Materials/Docencia3/Mat_Placa_Indicador.mat";
+        var material = AssetDatabase.LoadAssetAtPath<Material>(ruta);
+        if (material != null)
+            return material;
+
+        material = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+        material.SetColor("_BaseColor", new Color(.68f, .85f, .72f));
+        material.SetColor("_EmissionColor", new Color(.38f, 1.35f, .75f));
+        material.EnableKeyword("_EMISSION");
+        AssetDatabase.CreateAsset(material, ruta);
+        return material;
+    }
+
+    static GameObject CrearPlaca(Transform padre, string nombre, Vector3 suelo)
+    {
+        var basePlaca = Bloque(padre, nombre, suelo + Vector3.up * .055f,
+            new Vector3(.84f, .11f, .84f), MaterialPasillo("PillarRed"));
+        var superficie = Bloque(padre, "Superficie de presión", suelo + Vector3.up * .115f,
+            new Vector3(.68f, .027f, .68f), MaterialPasillo("FloorGrout"));
+        var indicador = Bloque(padre, "Indicador", suelo + new Vector3(0, .134f, -.23f),
+            new Vector3(.32f, .012f, .048f), MaterialPasillo("PillarRed"));
+        foreach (var detalle in new[] { superficie, indicador })
+        {
+            Object.DestroyImmediate(detalle.GetComponent<Collider>());
+            detalle.transform.SetParent(basePlaca.transform, true);
+        }
+        return basePlaca;
     }
 
     static GameObject Bloque(Transform padre, string nombre, Vector3 posicion, Vector3 escala, Material material)

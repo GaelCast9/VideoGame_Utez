@@ -6,20 +6,26 @@ public sealed class VigilanteMirada : MonoBehaviour
 {
     [SerializeField] Transform placa;
     [SerializeField] GameObject reja;
-    [SerializeField] Renderer indicador;
+    [SerializeField] Renderer cuerpoPlaca;
+    [SerializeField] Renderer indicadorPlaca;
     [SerializeField] Material luzActiva;
     [SerializeField] Transform salida;
     [SerializeField] Transform figura;
     [SerializeField] float velocidad = 4.2f;
 
     [SerializeField] Renderer registro;
+    [SerializeField] Renderer indicadorRegistro;
     public bool RegistroActivo { get; private set; }
     public Vector3 PosicionRegistro => registro.bounds.center;
-    public void DefinirRegistro(Renderer punto) => registro = punto;
+    public void DefinirRegistro(Renderer punto, Renderer luz)
+    {
+        registro = punto;
+        indicadorRegistro = luz;
+    }
     public void Registrar()
     {
         RegistroActivo = true;
-        registro.sharedMaterial = luzActiva;
+        indicadorRegistro.sharedMaterial = luzActiva;
     }
     public bool PlacaActivada { get; private set; }
     public Vector3 PosicionPlaca => placa.position;
@@ -34,12 +40,13 @@ public sealed class VigilanteMirada : MonoBehaviour
     float _paso;
     PuertaSala _puertaEnMovimiento;
 
-    public void Configurar(Transform destino, GameObject bloqueo, Renderer luz, Material material,
-        Transform puerta, Transform visual)
+    public void Configurar(Transform destino, GameObject bloqueo, Renderer cuerpo, Material material,
+        Transform puerta, Transform visual, Renderer luz)
     {
         placa = destino;
         reja = bloqueo;
-        indicador = luz;
+        cuerpoPlaca = cuerpo;
+        indicadorPlaca = luz;
         luzActiva = material;
         salida = puerta;
         figura = visual;
@@ -82,7 +89,7 @@ public sealed class VigilanteMirada : MonoBehaviour
                 Registrar();
                 SonidosJuego.Confirmar();
             }
-            if (RegistroActivo && (indicador.bounds.ClosestPoint(pies) - pies).sqrMagnitude < 0.18f * 0.18f)
+            if (RegistroActivo && (cuerpoPlaca.bounds.ClosestPoint(pies) - pies).sqrMagnitude < 0.18f * 0.18f)
             {
                 ActivarPlaca();
                 SonidosJuego.Confirmar();
@@ -180,7 +187,7 @@ public sealed class VigilanteMirada : MonoBehaviour
     {
         Registrar();
         PlacaActivada = true;
-        indicador.sharedMaterial = luzActiva;
+        indicadorPlaca.sharedMaterial = luzActiva;
         reja.SetActive(false);
     }
 
