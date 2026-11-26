@@ -75,7 +75,7 @@ public class GuiaNivel : MonoBehaviour
         if (hud == null || MapaNivel.Abierto)
             return;
         string pista = _escena == "Level_Docencia3"
-            ? "Desde el andén derecho, mantén al Vigilante en el centro de la vista hasta que pise la placa."
+            ? "Pisa la placa y cruza la reja. Si pierdes de vista al Vigilante, te perseguirá."
             : _pistas % 2 == 0
             ? $"¿No sabes a dónde ir? Abre el mapa ({TeclaMapa}): el círculo rojo es tu objetivo."
             : "Los objetos que brillan se pueden recoger. Si la entidad te ve, rompe la línea de vista y escóndete.";
@@ -136,14 +136,14 @@ public class GuiaNivel : MonoBehaviour
             {
                 VigilanteMirada vigilante = FindAnyObjectByType<VigilanteMirada>();
                 salida = vigilante != null ? vigilante.PosicionSalida : null;
-                if (vigilante != null && !vigilante.EnLaPlaca)
+                if (vigilante != null && !vigilante.PlacaActivada)
                 {
-                    objetivo = "Desde el andén derecho, mira al Vigilante hasta que pise la placa";
+                    objetivo = "Pisa la placa. Mira al Vigilante para detenerlo";
                     destino = vigilante.PosicionPlaca;
                 }
                 else
                 {
-                    objetivo = "Reja abierta: vuelve al exterior";
+                    objetivo = "Reja abierta: vigila tu espalda y vuelve al exterior";
                     destino = salida;
                 }
                 break;

@@ -18,7 +18,15 @@ public static class SaveSystem
     const string KeyBattery = "tn_cp_battery";
     const string KeyStamina = "tn_cp_stamina";
     const string KeyPending = "tn_cp_pending";
+    const string KeyPersecucion = "tn_cp_vigilante_persecucion";
     const string KeyVigilantePlaca = "tn_cp_vigilante_placa";
+
+    [Serializable]
+    struct EstadoPersecucion
+    {
+        public Vector3 posicionVigilante;
+        public Vector3 miradaJugador;
+    }
 
     [Serializable]
     public class CheckpointData
@@ -42,6 +50,7 @@ public static class SaveSystem
         PlayerPrefs.DeleteKey(KeyStamina);
         PlayerPrefs.DeleteKey(KeyPending);
         PlayerPrefs.DeleteKey(KeyVigilantePlaca);
+        PlayerPrefs.DeleteKey(KeyPersecucion);
         PlayerPrefs.Save();
     }
 
@@ -53,7 +62,18 @@ public static class SaveSystem
         PlayerPrefs.SetInt(KeyHas, 1);
         PlayerPrefs.SetString(KeyScene, SceneManager.GetActiveScene().name);
         VigilanteMirada vigilante = UnityEngine.Object.FindAnyObjectByType<VigilanteMirada>();
-        PlayerPrefs.SetInt(KeyVigilantePlaca, vigilante != null && vigilante.EnLaPlaca ? 1 : 0);
+        PlayerPrefs.SetInt(KeyVigilantePlaca, vigilante != null && vigilante.PlacaActivada ? 1 : 0);
+        if (vigilante != null)
+        {
+            var estado = new EstadoPersecucion
+            {
+                posicionVigilante = vigilante.transform.position,
+                miradaJugador = player.GetComponentInChildren<Camera>().transform.forward
+            };
+            PlayerPrefs.SetString(KeyPersecucion, JsonUtility.ToJson(estado));
+        }
+        else
+            PlayerPrefs.DeleteKey(KeyPersecucion);
         Vector3 p = player.position;
         PlayerPrefs.SetString(KeyPos,
             p.x.ToString("R", CultureInfo.InvariantCulture) + "|" +
@@ -175,11 +195,17 @@ public static class SaveSystem
         if (player == null)
             return false;
 
-        if (PlayerPrefs.GetInt(KeyVigilantePlaca, 0) == 1)
+        VigilanteMirada vigilante = UnityEngine.Object.FindAnyObjectByType<VigilanteMirada>();
+        if (vigilante != null)
         {
-            VigilanteMirada vigilante = UnityEngine.Object.FindAnyObjectByType<VigilanteMirada>();
-            if (vigilante != null)
-                vigilante.RestaurarPlaca();
+            if (PlayerPrefs.GetInt(KeyVigilantePlaca, 0) == 1)
+                vigilante.ActivarPlaca();
+            if (PlayerPrefs.HasKey(KeyPersecucion))
+            {
+                var estado = JsonUtility.FromJson<EstadoPersecucion>(PlayerPrefs.GetString(KeyPersecucion));
+                vigilante.RestaurarPosicion(estado.posicionVigilante);
+                player.GetComponent<PlayerLook>().RestaurarMirada(estado.miradaJugador);
+            }
         }
 
         string posRaw = PlayerPrefs.GetString(KeyPos, string.Empty);

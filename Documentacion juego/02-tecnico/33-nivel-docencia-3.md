@@ -5,10 +5,10 @@ Prototipo de un ala del edificio gemelo. Desde `Level_03`, toma el andador entre
 ## Recorrido
 
 1. Entra y lee el prólogo. La reja al fondo está cerrada.
-2. Quédate en el andén rojo de la derecha. Mira al torso del Vigilante para atraerlo hacia la placa. Si apartas la vista o hay un muro entre ambos, se detiene.
-3. Si te alcanza en su trayectoria, aparece la pantalla de derrota. Desde el andén tienes espacio para seguirlo con la cámara.
-4. Cuando pisa la placa, esta se ilumina y la reja se abre. Usa la puerta **SALIDA** para volver al inicio del nivel exterior con el inventario de la partida.
-5. Si guardas después de abrir la reja, **Continuar** restaura la placa activada y la reja abierta. Un guardado anterior a la activación vuelve a colocar al Vigilante al fondo de su carril.
+2. Mantén al Vigilante a la vista. Puedes caminar de lado o retroceder mientras lo miras.
+3. Al darle la espalda o perderlo detrás de un obstáculo, el Vigilante te persigue. Si te alcanza antes de que lo veas de nuevo, aparece la pantalla de derrota.
+4. Pisa la placa para encenderla y abrir la reja. El Vigilante sigue activo. Cruza el pasillo vigilándolo y usa la puerta **SALIDA** para volver al exterior.
+5. **Continuar** restaura tu mirada, la posición del Vigilante y el estado de la reja. En partidas anteriores a la persecución, el Vigilante comienza en su posición inicial.
 
 ## Archivos y regeneración
 

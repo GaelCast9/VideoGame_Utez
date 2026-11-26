@@ -39,6 +39,14 @@ public class PlayerLook : MonoBehaviour
         cameraTransform = camera;
     }
 
+    public void RestaurarMirada(Vector3 direccion)
+    {
+        var angulos = Quaternion.LookRotation(direccion).eulerAngles;
+        transform.rotation = Quaternion.Euler(0, angulos.y, 0);
+        _pitch = Mathf.Clamp(Mathf.DeltaAngle(0, angulos.x), minPitch, maxPitch);
+        cameraTransform.localRotation = Quaternion.Euler(_pitch, 0, 0);
+    }
+
     void Start()
     {
         if (lockCursorOnStart && !IsUiBlocking())

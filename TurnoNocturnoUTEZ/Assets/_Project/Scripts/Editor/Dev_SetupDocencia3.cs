@@ -46,7 +46,7 @@ public static class Dev_SetupDocencia3
 
         var bootstrap = escena.GetRootGameObjects().Single(o => o.name == "LevelBootstrap");
         bootstrap.GetComponent<LevelObjectiveHud>().SetLines(TemaUI.NombreNivel("Level_Docencia3"),
-            new[] { "Atrae al Vigilante hasta la placa", "Cruza la reja y vuelve al exterior" });
+            new[] { "Pisa la placa para abrir la reja", "Cruza la reja y vuelve al exterior" });
         Object.DestroyImmediate(bootstrap.GetComponent<TutorialInicial>());
         var nivel = new SerializedObject(bootstrap.GetComponent<LevelBootstrap>());
         nivel.FindProperty("levelId").stringValue = "Level_Docencia3";
@@ -94,7 +94,7 @@ public static class Dev_SetupDocencia3
             limite.size = new Vector3(0.2f, 3.2f, 20);
         }
         Bloque(edificio, "Muro_Fondo", new Vector3(0, 1.55f, 19), new Vector3(7, 3.2f, 0.25f), muro);
-        Bloque(edificio, "Anden_Seguro", new Vector3(2.25f, 0.02f, 8), new Vector3(2.2f, 0.04f, 15), columna);
+        Bloque(edificio, "Anden_Lateral", new Vector3(2.25f, 0.02f, 8), new Vector3(2.2f, 0.04f, 15), columna);
         var placa = Bloque(edificio, "Placa_de_Presion", new Vector3(0, 0.05f, 4.5f),
             new Vector3(1.8f, 0.1f, 1.7f), columna);
         var barrera = new GameObject("Reja_Bloqueada").transform;

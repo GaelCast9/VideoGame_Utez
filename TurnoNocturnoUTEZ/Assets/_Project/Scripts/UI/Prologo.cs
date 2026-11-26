@@ -207,8 +207,8 @@ public class Prologo : MonoBehaviour
                 {
                     encabezado = "DOCENCIA 3  ·  UTEZ",
                     titulo = "El Vigilante",
-                    cuerpo = "La reja solo abre cuando el Vigilante pisa la placa. La figura avanza mientras la miras y se detiene si apartas la vista.",
-                    nota = "Mantente en el andén de la derecha y apunta al torso. Si entras en su camino, puede alcanzarte.",
+                    cuerpo = "Al darle la espalda, oirás sus pasos. Vuélvete y míralo para que se quede quieto. Si te alcanza, termina la partida.",
+                    nota = "Pisa la placa para abrir la reja. Vigílalo mientras retrocedes hacia la salida.",
                 });
                 break;
 

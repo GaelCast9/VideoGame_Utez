@@ -186,7 +186,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelObjectiveHud
   levelTitle: "Docencia 3 \u2014 El Vigilante"
   lines:
-  - Atrae al Vigilante hasta la placa
+  - Pisa la placa para abrir la reja
   - Cruza la reja y vuelve al exterior
 --- !u!114 &36874370
 MonoBehaviour:
@@ -1481,7 +1481,7 @@ MonoBehaviour:
   luzActiva: {fileID: 2100000, guid: a623d9b7c3717a54a9d69d45e37c74be, type: 2}
   salida: {fileID: 1039515537}
   figura: {fileID: 25640071}
-  velocidad: 1.8
+  velocidad: 4.2
 --- !u!4 &484022558
 Transform:
   m_ObjectHideFlags: 0
@@ -3970,7 +3970,7 @@ GameObject:
   - component: {fileID: 951644438}
   - component: {fileID: 951644437}
   m_Layer: 0
-  m_Name: Anden_Seguro
+  m_Name: Anden_Lateral
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
