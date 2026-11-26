@@ -440,6 +440,12 @@ public class PauseMenuController : MonoBehaviour
                     objetivos.Add((tracker.PowerRestored, "Darle corriente al portón (gabinete, esquina noreste)"));
                     objetivos.Add((tracker.Escaped, "Cruzar el portón"));
                     break;
+                case "Level_Docencia3":
+                    var vigilante = FindAnyObjectByType<VigilanteMirada>();
+                    objetivos.Add((vigilante != null && vigilante.RegistroActivo, "Registrar la brigada en el aula 101"));
+                    objetivos.Add((vigilante != null && vigilante.PlacaActivada, "Activar la placa del laboratorio superior"));
+                    objetivos.Add((false, "Regresar al estacionamiento"));
+                    break;
                 default:
                     objetivos.Add((tracker.HasKey, "Conseguir llave"));
                     objetivos.Add((tracker.HasFuse, "Conseguir fusible"));

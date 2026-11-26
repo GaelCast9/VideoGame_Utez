@@ -52,7 +52,7 @@ public class VozMonstruo : MonoBehaviour
         if (_cuerpo != null) _cuerpo.Pisada -= AlPisar;
     }
 
-    static AudioSource Fuente(GameObject go, float min, float max)
+    internal static AudioSource Fuente(GameObject go, float min, float max)
     {
         var s = go.AddComponent<AudioSource>();
         s.playOnAwake = false;

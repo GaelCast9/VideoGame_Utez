@@ -202,6 +202,16 @@ public class Prologo : MonoBehaviour
                 });
                 break;
 
+            case "Level_Docencia3":
+                p.Add(new Pagina
+                {
+                    encabezado = "DOCENCIA 3  ·  UTEZ",
+                    titulo = "El Vigilante",
+                    cuerpo = "Al darle la espalda, oirás sus pasos. Vuélvete y míralo para que se quede quieto. Si te alcanza, termina la partida.",
+                    nota = "Registra tu paso en el aula 101 y activa el control del laboratorio superior para habilitar las salidas. Vigílalo mientras retrocedes hacia la salida.",
+                });
+                break;
+
             case "Level_Poolrooms":
                 p.Add(new Pagina
                 {
