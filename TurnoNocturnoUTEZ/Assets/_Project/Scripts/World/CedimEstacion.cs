@@ -15,6 +15,11 @@ public sealed class CedimEstacion : MonoBehaviour, IInteractable
         circuito = sector;
     }
     public bool CanInteract(GameObject interactor) => true;
-    public string GetPrompt() => "E — " + accion;
+    public string GetPrompt()
+    {
+        if (tipo == Tipo.Tablero) return "E — " + accion + " · " + control.EstadoTablero(circuito);
+        if (tipo == Tipo.Alimentacion) return "E — " + accion + " · conecta A → B → C";
+        return "E — " + accion;
+    }
     public void Interact(GameObject interactor) => control.Usar(tipo, circuito);
 }

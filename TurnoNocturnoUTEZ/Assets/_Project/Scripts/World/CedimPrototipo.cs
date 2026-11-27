@@ -13,27 +13,36 @@ public sealed class CedimPrototipo : MonoBehaviour
         public Light[] luces;
         public Renderer[] pilotos;
         [NonSerialized] public float conmutacion;
+        [NonSerialized] public float respaldoEn;
     }
 
     [SerializeField] Circuito[] circuitos;
     [SerializeField] CedimOperador operador;
     [SerializeField] Texture2D plano;
     [SerializeField] AudioClip rele;
+    [SerializeField] AudioSource interfonoCorte;
+    float escuchaHasta;
     // Punto de integración para la orden del portón, independiente de su alimentación.
     [SerializeField] UnityEvent alTransmitir = new UnityEvent();
     public bool OrdenEnviada { get; private set; }
     Transform jugador;
+    enum Entrada { Espera, Corte, Reserva, Libre }
+    Entrada entrada;
+    const int GaleriaEste = 4;
     bool aviso, alimentacion, mapa;
+    public float VelocidadOperador => OrdenEnviada ? 3.25f : alimentacion ? 3.0f : 2.55f;
+    public bool EncuentroIniciado => entrada != Entrada.Espera;
     string mensaje = "Lee el parte en vigilancia";
     float mostrarHasta;
     MaterialPropertyBlock bloque;
 
-    public void Configurar(Circuito[] red, CedimOperador figura, Texture2D mapaEdificio, AudioClip clic)
+    public void Configurar(Circuito[] red, CedimOperador figura, Texture2D mapaEdificio, AudioClip clic, AudioSource interfono)
     {
         circuitos = red;
         operador = figura;
         plano = mapaEdificio;
         rele = clic;
+        interfonoCorte = interfono;
     }
     public static int CircuitoEn(Vector3 p)
     {
@@ -57,19 +66,76 @@ public sealed class CedimPrototipo : MonoBehaviour
     {
         if (Time.timeScale <= 0) { mapa = false; return; }
         if (Keyboard.current != null && Keyboard.current.mKey.wasPressedThisFrame || Mando.Mapa) mapa = !mapa;
+        EnsayarCorte();
         for (int i = 0; i < circuitos.Length; i++)
         {
             var c = circuitos[i];
+            if (c.respaldoEn > 0 && Time.time >= c.respaldoEn - 1.35f)
+                Programar(i, true, Mathf.Max(.01f, c.respaldoEn - Time.time));
             if (c.conmutacion <= 0) continue;
             if (Time.time >= c.conmutacion)
             {
                 c.activo = !c.activo;
                 c.conmutacion = 0;
+                if (!c.activo && alimentacion) c.respaldoEn = Time.time + (OrdenEnviada ? 6f : 11f);
                 operador.Recalcular();
                 AudioSource.PlayClipAtPoint(rele, c.pilotos[0].transform.position, .65f);
             }
             Iluminar(i);
         }
+    }
+    void EnsayarCorte()
+    {
+        // El umbral de vigilancia queda fuera del área energizada. Desde aquí
+        // se ve al Operador avanzar en la galería y detenerse al caer el relé.
+        Vector3 p = jugador.position;
+        if (entrada == Entrada.Espera && p.z > -9.5f)
+        {
+            entrada = Entrada.Corte;
+            Programar(GaleriaEste, false, 1.35f);
+        }
+        else if (entrada == Entrada.Corte && !circuitos[GaleriaEste].activo)
+        {
+            entrada = Entrada.Reserva;
+            Decir("Galería C sin corriente. Observa al Operador desde vigilancia.");
+        }
+        else if (entrada == Entrada.Reserva && (p.x < 16.8f || p.z > -2.55f))
+        {
+            entrada = Entrada.Libre;
+            Programar(GaleriaEste, true, 2.0f);
+            Decir("Galería C en reserva. Piloto ámbar: va a volver la corriente.");
+        }
+    }
+
+    // Las maniobras de campaña fijan un destino explícito. Una orden repetida
+    // nunca invierte el estado por accidente ni prolonga el tiempo de respaldo.
+    void Programar(int id, bool encender, float avisoPrevio)
+    {
+        var c = circuitos[id];
+        c.respaldoEn = 0;
+        c.conmutacion = c.activo == encender ? 0 : Time.time + avisoPrevio;
+        Iluminar(id);
+        if (c.conmutacion > 0) AudioSource.PlayClipAtPoint(rele, c.pilotos[0].transform.position, .65f);
+    }
+    void Reconectar(bool evacuacion)
+    {
+        for (int id = 0; id < circuitos.Length; id++)
+            Programar(id, true, evacuacion ? 2.0f : 1.5f + id / 2);
+        AudioSource.PlayClipAtPoint(rele, jugador.position, .65f);
+    }
+    // El interfono del gabinete reproduce los primeros pasos reales tras el rearme.
+    public void PasoEnLinea(AudioClip paso, float tono)
+    {
+        if (Time.time >= escuchaHasta || !interfonoCorte) return;
+        interfonoCorte.pitch = tono;
+        interfonoCorte.PlayOneShot(paso,.36f);
+    }
+    public string EstadoTablero(int id)
+    {
+        var c = circuitos[id];
+        if (c.conmutacion > 0) return c.activo ? "corte anunciado" : "reconexión anunciada";
+        if (c.respaldoEn > 0) return "reserva en " + Mathf.CeilToInt(c.respaldoEn - Time.time) + " s";
+        return c.activo ? "con corriente" : "sin corriente";
     }
     void Iluminar(int i)
     {
@@ -92,14 +158,19 @@ public sealed class CedimPrototipo : MonoBehaviour
             case CedimEstacion.Tipo.Tablero:
                 var c = circuitos[circuito];
                 if (c.conmutacion > 0) return;
-                c.conmutacion = Time.time + .95f;
+                if (circuito == GaleriaEste) entrada = Entrada.Libre;
+                Programar(circuito, !c.activo, .95f);
                 Decir(c.activo ? "Corte en curso. El Operador se detiene donde se apaga la luz." :
                     "Conexión en curso. El Operador podrá seguirte por este tramo.");
                 AudioSource.PlayClipAtPoint(rele, jugador.position, .5f);
                 break;
             case CedimEstacion.Tipo.Alimentacion:
+                if (alimentacion) { Decir("La línea ya tiene respaldo. Transmite en Cómputo 05."); break; }
                 alimentacion = true;
-                Decir("Línea restablecida. Vuelve a CÓMPUTO 05, junto al baño.");
+                entrada = Entrada.Libre;
+                Reconectar(false);
+                escuchaHasta = Time.time + 9f;
+                Decir("Respaldo A → B → C. Los cortes duran 11 s. Vuelve a Cómputo 05.");
                 SonidosJuego.Confirmar();
                 break;
             case CedimEstacion.Tipo.Consola:
@@ -107,15 +178,11 @@ public sealed class CedimPrototipo : MonoBehaviour
                 if (!OrdenEnviada)
                 {
                     OrdenEnviada = true;
-                    // La orden enciende el alumbrado de evacuación una vez. Los
-                    // seccionadores vuelven a quedar bajo el control del jugador.
-                    foreach (var tramo in circuitos)
-                        tramo.conmutacion = tramo.activo ? 0 : Time.time + 3f;
-                    AudioSource.PlayClipAtPoint(rele, jugador.position, .65f);
+                    Reconectar(true);
                     alTransmitir.Invoke();
                     SonidosJuego.Confirmar();
                 }
-                Decir("Orden enviada. Se restablece el alumbrado de evacuación. Sal por el OESTE.");
+                Decir("Evacuación activa. Los cortes duran 6 s. Salida OESTE al final de la galería.");
                 break;
             case CedimEstacion.Tipo.Salida:
                 if (OrdenEnviada) SceneManager.LoadScene("Level_03");

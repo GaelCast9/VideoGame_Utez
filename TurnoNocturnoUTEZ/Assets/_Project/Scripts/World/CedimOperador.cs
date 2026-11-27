@@ -19,7 +19,7 @@ public sealed class CedimOperador : MonoBehaviour
     static readonly Vector2Int[] Vecinos = { Vector2Int.up, Vector2Int.right, Vector2Int.down, Vector2Int.left };
     float buscarEn, fase;
     int marcaPaso;
-    bool recalcular, encontroGaleria;
+    bool recalcular;
     public void Configurar(Transform torso, Transform bi, Transform bd, Transform pi, Transform pd, AudioSource audio, AudioClip[] golpes)
     {
         busto = torso; brazoIzq = bi; brazoDer = bd; piernaIzq = pi; piernaDer = pd;
@@ -73,11 +73,7 @@ public sealed class CedimOperador : MonoBehaviour
     void Update()
     {
         if (!jugador || Time.deltaTime <= 0 || !red.Energizado(transform.position)) return;
-        if (!encontroGaleria)
-        {
-            encontroGaleria = Mathf.Abs(jugador.position.z) < 4.2f;
-            if (!encontroGaleria) return;
-        }
+        if (!red.EncuentroIniciado) return;
         Vector3 objetivo = jugador.position; objetivo.y = 0;
         if ((objetivo-transform.position).sqrMagnitude < 1.05f && red.Energizado(objetivo) &&
             (!Physics.Linecast(transform.position+Vector3.up, objetivo+Vector3.up, out var hit, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore) || hit.transform.IsChildOf(jugador)))
@@ -92,21 +88,23 @@ public sealed class CedimOperador : MonoBehaviour
         Vector3 rumbo = destino - transform.position;
         if (rumbo.sqrMagnitude < .005f) { camino.Pop(); return; }
         transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(rumbo), 195 * Time.deltaTime);
-        float avance = Mathf.Min(rumbo.magnitude, 2.8f * Time.deltaTime);
+        float avance = Mathf.Min(rumbo.magnitude, red.VelocidadOperador * Time.deltaTime);
         transform.position += rumbo.normalized * avance;
         fase += avance * 3.6f;
         float onda = Mathf.Sin(fase);
-        busto.localRotation = Quaternion.Euler(4, 4*onda, -3+2*Mathf.Cos(fase));
+        busto.localRotation = Quaternion.Euler(13 + 2*Mathf.Cos(fase), -8 + 6*onda, -7+3*Mathf.Cos(fase));
         piernaIzq.localRotation = Quaternion.Euler(16*onda,0,-2);
         piernaDer.localRotation = Quaternion.Euler(-16*onda,0,3);
-        brazoIzq.localRotation = Quaternion.Euler(-10*onda-9,0,-5);
-        brazoDer.localRotation = Quaternion.Euler(13*onda+4,0,7);
+        brazoIzq.localRotation = Quaternion.Euler(-22-12*onda,-7,-11);
+        brazoDer.localRotation = Quaternion.Euler(18*onda+8,7,12);
         int pulso = Mathf.FloorToInt(fase / Mathf.PI);
         if (pulso != marcaPaso)
         {
             marcaPaso = pulso;
             voz.pitch = pulso % 2 == 0 ? .72f : .93f;
-            voz.PlayOneShot(pasos[pulso % pasos.Length], .58f);
+            var paso = pasos[pulso % pasos.Length];
+            voz.PlayOneShot(paso, .58f);
+            red.PasoEnLinea(paso, voz.pitch);
         }
     }
 }

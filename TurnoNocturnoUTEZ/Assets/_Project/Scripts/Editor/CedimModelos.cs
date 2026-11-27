@@ -95,6 +95,17 @@ internal sealed class CedimModelos
             Vector3 a=cabeza+inclinacion*new Vector3(.022f,y,Mathf.Lerp(.121f,.151f,i/8f));
             Varilla(Oscuro,a,a+inclinacion*new Vector3(.019f,.014f,0),.006f);
         }
+        // Mentonera de chapa remachada. La abertura conserva la lona y el
+        // hilván de la cara a la vista bajo la óptica del lado contrario.
+        Perfil(Metal,cabeza,new[]{A(.014f,.072f,.084f),A(.065f,.116f,.122f),
+            A(.133f,.159f,.150f),A(.185f,.166f,.156f)},-28,105,giro:inclinacion);
+        for(int i=0;i<5;i++)
+        {
+            float t=(3+i*15)*Mathf.Deg2Rad;
+            Junta(cabeza+inclinacion*new Vector3(.163f*Mathf.Cos(t),.165f,.154f*Mathf.Sin(t)),.009f);
+        }
+        Perfil(Abrigo,new Vector3(-.012f,1.01f,0),new[]{A(-.065f,.185f,.161f),A(.045f,.139f,.133f),
+            A(.14f,.164f,.16f)},104,249,.05f);
         // Hombrera armada con capas de paño y un abanico de agujas.
         Perfil(Abrigo,new Vector3(-.40f,.88f,0),new[]{A(-.17f,.21f,.20f),A(-.08f,.24f,.225f),A(.055f,.23f,.205f),A(.14f,.17f,.16f),A(.17f,.05f,.07f)},pliegue:.08f);
 
@@ -139,6 +150,13 @@ internal sealed class CedimModelos
     {
         switch(nombre)
         {
+            case "Prenda en percha":
+                Varilla(Laton,new Vector3(0,.039f,0),new Vector3(0,-.11f,.019f),.014f);
+                for(int lado=-1;lado<=1;lado+=2)
+                    Varilla(Metal,new Vector3(0,-.11f,0),new Vector3(lado*.30f,-.23f,0),.018f);
+                Perfil(Abrigo,Vector3.zero,new[]{A(-1.09f,.34f,.104f),A(-.78f,.29f,.082f),A(-.58f,.235f,.077f),
+                    A(-.31f,.249f,.091f),A(-.24f,.317f,.076f),A(-.21f,.28f,.064f),A(-.135f,.076f,.046f)},pliegue:.085f);
+                break;
             case "Busto": Torso(); break;
             case "BrazoL": case "BrazoR": Brazo(nombre=="BrazoL"); break;
             case "PiernaL": case "PiernaR": Pierna(nombre=="PiernaR"); break;
