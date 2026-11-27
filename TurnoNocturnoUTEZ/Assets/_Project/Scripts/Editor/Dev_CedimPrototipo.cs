@@ -1,172 +1,345 @@
+using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-public static class Dev_CedimPrototipo
+public sealed class Dev_CedimPrototipo
 {
     const string Escena = "Assets/_Project/Scenes/Level_Cedim_Prototipo.unity";
     const string Arte = "Assets/_Project/Art/";
-
+    const string Carpeta = CedimModelos.Carpeta;
+    const float H = 3.8f;
+    Transform raiz, grupo, techo;
+    CedimPrototipo nivel;
+    CedimModelos formas;
+    Material lona, metal, laton, tela, granate, papel, hilo, carbon, piloto, rotulo, verde, rojo;
+    readonly List<Light>[] focos = Enumerable.Range(0,6).Select(_=>new List<Light>()).ToArray();
+    readonly List<Renderer>[] pilotos = Enumerable.Range(0,6).Select(_=>new List<Renderer>()).ToArray();
+    static Vector3 V(float x,float y,float z)=>new Vector3(x,y,z);
     [MenuItem("Tools/TurnoNocturno/CEDIM/Generar prototipo")]
     public static void Construir()
     {
         if (Application.isPlaying || !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
-
-        var escena = EditorSceneManager.OpenScene("Assets/_Project/Scenes/Level_Docencia3.unity");
-        string[] conservar = { "Player", "GameOverDirector", "PauseMenu", "GameplayHud" };
-        foreach (var objeto in escena.GetRootGameObjects())
-            if (!conservar.Contains(objeto.name)) Object.DestroyImmediate(objeto);
-
-        var player = GameObject.Find("Player");
-        player.transform.SetPositionAndRotation(new Vector3(0, .05f, 1), Quaternion.identity);
-        var camera = player.GetComponentInChildren<Camera>();
-        camera.useOcclusionCulling = false;
+        new Dev_CedimPrototipo().Generar();
+    }
+    void Generar()
+    {
+        var escena=EditorSceneManager.OpenScene("Assets/_Project/Scenes/Level_Docencia3.unity");
+        string[] conservar={"Player","GameOverDirector","PauseMenu","GameplayHud"};
+        foreach(var go in escena.GetRootGameObjects()) if(!conservar.Contains(go.name)) Object.DestroyImmediate(go);
+        var player=GameObject.Find("Player");
+        player.transform.SetPositionAndRotation(V(19,.06f,-17.4f),Quaternion.Euler(0,25,0));
+        var camera=player.GetComponentInChildren<Camera>(); camera.useOcclusionCulling=false;
+        PrefabUtility.RecordPrefabInstancePropertyModifications(player.transform);
         PrefabUtility.RecordPrefabInstancePropertyModifications(camera);
-        RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
-        RenderSettings.ambientLight = new Color(.17f, .17f, .19f);
-        RenderSettings.fog = false;
-
-        var nivel = new GameObject("CEDIM").AddComponent<CedimPrototipo>();
-        var raiz = nivel.transform;
-        var muro = Material("WallBay");
-        var rojo = Material("PillarRed");
-        var piso = Material("FloorGrout");
-        var negro = Material("DoorGlass");
-        var claro = Material("CeilingGrid");
-        Cubo(raiz, "Piso", new Vector3(0,-.16f,14), new Vector3(17,.32f,30), piso);
-        Cubo(raiz, "Plafón", new Vector3(0,3.25f,14), new Vector3(17,.23f,30), claro);
-        Pared(raiz, "Fachada roja", 0, -.65f, 17, .22f, rojo);
-        Pared(raiz, "Fondo", 0, 29, 17, .22f, muro);
-        Pared(raiz, "Muro oeste", -8.4f, 14, .2f, 30, muro);
-        Pared(raiz, "Muro este", 8.4f, 14, .2f, 30, muro);
-        Pared(raiz, "Ventanas y aulas", -2.1f, 17.4f, .16f, 23.1f, muro);
-        Pared(raiz, "Separación de recepción", -2.1f, 2.1f, .16f, 5.4f, rojo);
-        Pared(raiz, "Fondo de laboratorio", -5.2f, 12.2f, 6.2f, .15f, muro);
-        Pared(raiz, "División del taller", 2.1f, 16.1f, .16f, 13f, muro);
-        Pared(raiz, "Oficina", 2.1f, 3.1f, .16f, 7.3f, rojo);
-        Pared(raiz, "Acceso del taller", 5.25f, 7.5f, 6.2f, .18f, muro);
-        Cartel(raiz, "CEDIM", new Vector3(0,2.6f,-.47f),180);
-        Cartel(raiz, "LABORATORIO", new Vector3(-2,2.35f,5.3f),-90);
-        Cartel(raiz, "TALLER DE CORTE", new Vector3(2,2.35f,8.4f),90);
-
-        var aviso = Cubo(raiz, "Escritorio de vigilancia", new Vector3(1.4f,.56f,2.3f),
-            new Vector3(.85f,1.12f,1.25f), rojo);
-        Estacion(nivel, aviso, CedimEstacion.Tipo.Aviso, "Leer aviso de vigilancia");
-        Cubo(raiz, "Sillón", new Vector3(-1.2f,.3f,2.1f),new Vector3(.85f,.6f,1.45f),negro);
-        Cartel(raiz, "VIGILANCIA", new Vector3(1.4f,1.42f,2.3f),0);
-        var salida = Cubo(raiz, "Salida de servicio", new Vector3(.6f,1.15f,-.48f),new Vector3(1.6f,2.3f,.13f),rojo);
-        Estacion(nivel, salida, CedimEstacion.Tipo.Salida, "Salida de servicio");
-        Cartel(raiz, "SALIDA DE SERVICIO", new Vector3(.6f,1.9f,-.38f),180);
-
-        for (int i = 0; i < 3; i++)
-        {
-            float z = 6.9f + i * 1.55f;
-            Cubo(raiz, "Mesa de cómputo", new Vector3(-6.8f,.76f,z),new Vector3(1.45f,.12f,.84f),claro);
-            var monitor = Cubo(raiz, "Monitor", new Vector3(-7f,1.03f,z),new Vector3(.15f,.42f,.63f),negro);
-            if (i == 1) Estacion(nivel, monitor, CedimEstacion.Tipo.Consola, "Transmitir orden al portón");
-        }
-        var tablero = Cubo(raiz, "Tablero de circuitos", new Vector3(-3.05f,1.2f,6.35f),new Vector3(.7f,.74f,.21f),rojo);
-        Estacion(nivel, tablero, CedimEstacion.Tipo.Tablero, "Alternar pasillo y talleres");
-        var auxiliar = Cubo(raiz, "Mando remoto del tablero", new Vector3(.95f,1.15f,24.45f),new Vector3(.46f,.55f,.22f),rojo);
-        Estacion(nivel, auxiliar, CedimEstacion.Tipo.Tablero, "Alternar pasillo y talleres");
-        var interruptor = Cubo(raiz, "Alimentación de consola", new Vector3(7.15f,1.1f,25.4f),new Vector3(.55f,.65f,.22f),rojo);
-        Estacion(nivel, interruptor, CedimEstacion.Tipo.Alimentacion, "Rearmar alimentación de la consola");
-
-        for (int i = 0; i < 4; i++)
-        {
-            float z = 10.7f + i*3.3f;
-            Cubo(raiz, "Mesa de corte", new Vector3(6.6f,.78f,z), new Vector3(2.9f,.13f,1.4f),claro);
-            Cubo(raiz, "Tela", new Vector3(7f,.86f,z+.23f),new Vector3(1.4f,.035f,.7f),i%2==0?rojo:negro);
-            Cubo(raiz, "Máquina de coser", new Vector3(7.6f,1.05f,z-.24f), new Vector3(.47f,.34f,.22f),claro);
-        }
+        RenderSettings.ambientMode=UnityEngine.Rendering.AmbientMode.Trilight;
+        RenderSettings.ambientSkyColor=new Color(.29f,.32f,.35f);
+        RenderSettings.ambientEquatorColor=new Color(.23f,.24f,.235f);
+        RenderSettings.ambientGroundColor=new Color(.13f,.12f,.13f);
+        RenderSettings.fog=true; RenderSettings.fogMode=FogMode.ExponentialSquared;
+        RenderSettings.fogDensity=.012f; RenderSettings.fogColor=new Color(.115f,.155f,.175f);
+        nivel=new GameObject("CEDIM · La última transmisión").AddComponent<CedimPrototipo>(); raiz=nivel.transform;
+        techo=Grupo("Plafón"); Materiales();
+        grupo=Grupo("Envolvente"); Suelo(-21,26,-12,12); Suelo(10,26,-19,-12);
+        MuroX(-21,26,12); MuroX(-21,10,-12); MuroX(10,17.8f,-12); MuroX(21.7f,26,-12);
+        MuroZ(26,-19,12); MuroZ(10,-19,-12);
+        MuroZ(-21,-12,-1.2f); MuroZ(-21,1.2f,12);
+        foreach(float x in new[]{-7f,7f,21f}) MuroZ(x,4.5f,12);
+        foreach(float x in new[]{-7f,7f,17.8f,21.7f}) MuroZ(x,-12,-4.5f);
+        RojoAcceso();
         for(int i=0;i<3;i++)
-            Figura(raiz, "Maniquí de exposición", new Vector3(i%2==0?-1.55f:1.55f,0,9+i*5f),claro,i==1?rojo:claro);
-
-        var puntos = new[] { new Vector3(.2f,0,8.25f), new Vector3(.2f,0,24.1f),
-            new Vector3(4.45f,0,24.1f), new Vector3(4.45f,0,8.25f) };
-        Transform[] ruta = puntos.Select((p,i)=>{
-            var punto = new GameObject("Punto de ruta "+i).transform;
-            punto.SetParent(raiz);
-            punto.position=p;
-            return punto;
-        }).ToArray();
-        var operador = Figura(raiz,"El Operador provisional",puntos[0],claro,rojo);
-        var lucesPasillo = new[] { Luz(raiz,0,7,3.1f,8), Luz(raiz,0,13,3.1f,8), Luz(raiz,0,19,3.1f,8), Luz(raiz,0,25,3.1f,8) };
-        var lucesTaller = new[] { Luz(raiz,5.6f,11,3.6f,8), Luz(raiz,5.6f,18,3.6f,8), Luz(raiz,5.6f,24,3.6f,8) };
-        Luz(raiz,0,2,3.3f,6);
-        Luz(raiz,-5.8f,8,3.4f,7);
-        nivel.Configurar(lucesPasillo,lucesTaller,operador,ruta);
-        EditorSceneManager.SaveScene(escena, Escena, true);
+        {
+            Sala(i,1); Sala(i,-1);
+            float x=-14+14*i; grupo=Grupo("Galería "+(i+1));
+            for(int j=-1;j<=1;j++)
+            {
+                float px=x+j*4.4f;
+                Luminaria(px,0,2*i);
+                if(j!=0) Box("Pórtico / nervadura",V(px,H-.13f,0),V(.11f,.22f,9.1f),metal);
+            }
+            Maniqui(x-1.7f,3.7f,i%2==0);
+            Pref("PasilloUTEZ/Bench",V(x-2.05f,0,-3.92f),V(1.65f,.75f,.61f));
+            Tablero(x,4.5f,1,2*i);
+            Tablero(x,-4.5f,-1,2*i+1);
+            // Duplicado al otro lado de la puerta para cortar la corriente desde el pasillo.
+            Tablero(x+1.2f,-4.5f,1,2*i+1);
+        }
+        grupo=Grupo("Servicios este");
+        FrenteServicio(21,26,4.5f,"SANITARIOS",1);
+        FrenteServicio(21.7f,26,-4.5f,"OFICINA",-1);
+        Pref("AulasUTEZ/Inodoro",V(24,0,10.6f),V(.7f,.9f,.9f));
+        Pref("AulasUTEZ/Lavabo",V(25.4f,.7f,7.2f),V(.6f,.34f,1.3f),90);
+        Pref("AulasUTEZ/Mesa",V(24,0,-9.8f),V(2,.8f,.9f));
+        Pref("AulasUTEZ/SillaOficina",V(24,0,-10.9f),V(.7f,1,.7f));
+        Luminaria(24,8,-1); Luminaria(24,-8,-1); Luminaria(19.7f,-8,-1);
+        Recepcion(); Salida();
+        grupo=Grupo("Encuentro");
+        var op=new GameObject("El Operador").AddComponent<CedimOperador>(); op.transform.SetParent(grupo,false);
+        op.transform.SetPositionAndRotation(V(-5,0,1),Quaternion.Euler(0,90,0));
+        Transform Parte(string n,float x,float y,float z)=>formas.Pieza(n,op.transform,V(x,y,z)).transform;
+        var torso=Parte("Busto",0,1.22f,0);
+        var bi=Parte("BrazoL",-.45f,2.13f,0); var bd=Parte("BrazoR",.42f,2.12f,.04f);
+        var pi=Parte("PiernaL",-.159f,1.19f,0); var pd=Parte("PiernaR",.16f,1.19f,.02f);
+        var audio=op.gameObject.AddComponent<AudioSource>(); audio.playOnAwake=false; audio.spatialBlend=1; audio.maxDistance=27;
+        op.Configurar(torso,bi,bd,pi,pd,audio,new[]{Sonido("Impacto_Metal_2"),Sonido("Impacto_Grapadora_1")});
+        var red=new CedimPrototipo.Circuito[6];
+        for(int i=0;i<6;i++) red[i]=new CedimPrototipo.Circuito{activo=i!=5,luces=focos[i].ToArray(),pilotos=pilotos[i].ToArray()};
+        nivel.Configurar(red,op,AssetDatabase.LoadAssetAtPath<Texture2D>(Carpeta+"Plano.png"),Sonido("Impacto_Grapadora_2"));
+        GuardarRotulos();
+        AssetDatabase.SaveAssets();
+        EditorSceneManager.SaveScene(escena,Escena,true);
         EditorSceneManager.OpenScene(Escena);
+        // Permite reintentar con el director común, que carga por buildIndex.
+        if(!EditorBuildSettings.scenes.Any(s=>s.path==Escena))
+            EditorBuildSettings.scenes=EditorBuildSettings.scenes.Append(new EditorBuildSettingsScene(Escena,true)).ToArray();
     }
-
-    static Material Material(string pieza) => AssetDatabase.LoadAssetAtPath<Material>(
-        Arte+"Terror/Materials/PasilloUTEZ/Mat_UTEZ_"+pieza+".mat");
-
-    static void Estacion(CedimPrototipo nivel, GameObject objeto, CedimEstacion.Tipo tipo, string texto)
-        => objeto.AddComponent<CedimEstacion>().Configurar(nivel,tipo,texto);
-
-    static void Pared(Transform raiz,string nombre,float x,float z,float ancho,float largo,Material material)
-        => Cubo(raiz,nombre,new Vector3(x,1.6f,z),new Vector3(ancho,3.2f,largo),material);
-
-    static GameObject Cubo(Transform raiz,string nombre,Vector3 p,Vector3 medida,Material material)
+    static AudioClip Sonido(string nombre)=>AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Project/Audio/SFX/"+nombre+".wav");
+    Transform Grupo(string nombre)
     {
-        var bloque=GameObject.CreatePrimitive(PrimitiveType.Cube);
-        bloque.name=nombre;
-        bloque.transform.SetParent(raiz,false);
-        bloque.transform.localPosition=p;
-        bloque.transform.localScale=medida;
-        bloque.GetComponent<MeshRenderer>().sharedMaterial=material;
-        return bloque;
+        var t=new GameObject(nombre).transform; t.SetParent(raiz,false); return t;
     }
-
-    static Transform Figura(Transform raiz,string nombre,Vector3 p,Material lona,Material traje)
+    void Materiales()
     {
-        var figura=new GameObject(nombre).transform;
-        figura.SetParent(raiz,false);
-        figura.localPosition=p;
-        foreach (int lado in new[]{-1,1})
+        lona=Mat("Canamazo",Color.white,"Lona"); tela=Mat("Sarga azul",Color.white,"Sarga"); granate=Mat("Sarga vino",Color.white,"Granate");
+        papel=Mat("Patrón de corte",Color.white,"Patron"); metal=Mat("Acero pavonado",new Color(.27f,.30f,.31f),brillo:.45f,met:.74f);
+        laton=Mat("Latón",new Color(.64f,.43f,.19f),brillo:.56f,met:.7f); hilo=Mat("Hilván",new Color(.85f,.64f,.31f));
+        carbon=Mat("Caucho",new Color(.10f,.12f,.13f)); rotulo=Mat("Azul petróleo",new Color(.065f,.18f,.19f));
+        verde=Mat("Evacuación",new Color(.10f,.38f,.23f)); rojo=Mat("Laca bermellón",new Color(.64f,.14f,.095f));
+        piloto=Mat("Piloto",Color.white); piloto.EnableKeyword("_EMISSION"); piloto.SetColor("_EmissionColor",Color.white*.65f);
+        formas=new CedimModelos(new[]{lona,metal,laton,granate,hilo,carbon});
+    }
+    Material Mat(string nombre,Color c,string textura=null,float brillo=.24f,float met=0)
+    {
+        string path=Carpeta+nombre+".mat"; var m=AssetDatabase.LoadAssetAtPath<Material>(path);
+        if(!m){ m=new Material(Shader.Find("Universal Render Pipeline/Lit")); AssetDatabase.CreateAsset(m,path); }
+        m.SetColor("_BaseColor",c); m.SetFloat("_Metallic",met); m.SetFloat("_Smoothness",brillo);
+        if(textura!=null)m.SetTexture("_BaseMap",AssetDatabase.LoadAssetAtPath<Texture2D>(Carpeta+textura+".png"));
+        EditorUtility.SetDirty(m); return m;
+    }
+    GameObject Box(string n,Vector3 p,Vector3 size,Material m,bool solido=true)
+    {
+        var go=GameObject.CreatePrimitive(PrimitiveType.Cube); go.name=n; go.transform.SetParent(grupo,false);
+        go.transform.position=p; go.transform.localScale=size; go.GetComponent<Renderer>().sharedMaterial=m;
+        if(!solido) Object.DestroyImmediate(go.GetComponent<Collider>()); return go;
+    }
+    GameObject Pref(string pieza,Vector3 baseCentro,Vector3 medidas,float yaw=0)
+    {
+        var asset=AssetDatabase.LoadAssetAtPath<GameObject>(Arte+"Prefabs/"+pieza+".prefab");
+        var go=(GameObject)PrefabUtility.InstantiatePrefab(asset,grupo);
+        Bounds b=Limites(go);
+        Vector3 s=medidas;
+        if(Mathf.Abs(Mathf.Sin(yaw*Mathf.Deg2Rad))>.9f) s=V(s.z,s.y,s.x);
+        go.transform.localScale=V(s.x/b.size.x,s.y/b.size.y,s.z/b.size.z);
+        go.transform.rotation=Quaternion.Euler(0,yaw,0);
+        b=Limites(go);
+        go.transform.position+=baseCentro-V(b.center.x,b.min.y,b.center.z);
+        PrefabUtility.RecordPrefabInstancePropertyModifications(go.transform); return go;
+    }
+    static Bounds Limites(GameObject go)
+    {
+        var rr=go.GetComponentsInChildren<Renderer>(); var b=rr[0].bounds;
+        foreach(var r in rr)b.Encapsulate(r.bounds); return b;
+    }
+    void Suelo(float x0,float x1,float z0,float z1)
+    {
+        var anterior=grupo;
+        for(float x=x0;x<x1;x+=4) for(float z=z0;z<z1;z+=4)
         {
-            Pieza(PrimitiveType.Capsule,new Vector3(lado*.14f,.51f,0),new Vector3(.16f,.5f,.16f),traje);
-            Pieza(PrimitiveType.Capsule,new Vector3(lado*.31f,1.18f,.05f),new Vector3(.12f,.38f,.13f),lona);
+            float w=Mathf.Min(4,x1-x), d=Mathf.Min(4,z1-z);
+            grupo=anterior; Pref("AulasUTEZ/Floor",V(x+w/2,-.08f,z+d/2),V(w,.08f,d));
+            grupo=techo; Pref("AulasUTEZ/Ceil",V(x+w/2,H,z+d/2),V(w,.075f,d));
         }
-        Pieza(PrimitiveType.Capsule,new Vector3(0,1.25f,0),new Vector3(.47f,.43f,.28f),traje);
-        Pieza(PrimitiveType.Sphere,new Vector3(0,1.84f,.04f),new Vector3(.26f,.36f,.24f),lona);
-        return figura;
-
-        void Pieza(PrimitiveType forma,Vector3 posicion,Vector3 medida,Material material)
+        grupo=anterior;
+        Box("Base estructural",V((x0+x1)/2,-.17f,(z0+z1)/2),V(x1-x0,.22f,z1-z0),carbon);
+    }
+    void MuroX(float a,float b,float z)
+    {
+        for(float x=a;x<b-.01f;x+=4)
         {
-            var cuerpo=GameObject.CreatePrimitive(forma);
-            Object.DestroyImmediate(cuerpo.GetComponent<Collider>());
-            cuerpo.transform.SetParent(figura,false);
-            cuerpo.transform.localPosition=posicion;
-            cuerpo.transform.localScale=medida;
-            cuerpo.GetComponent<MeshRenderer>().sharedMaterial=material;
+            float w=Mathf.Min(4,b-x);
+            Pref("AulasUTEZ/Wall",V(x+w/2,0,z),V(w,H,.18f),90);
         }
     }
-
-    static void Cartel(Transform raiz,string texto,Vector3 p,float giro)
+    void MuroZ(float x,float a,float b)
     {
-        var letrero=new GameObject(texto).AddComponent<TextMesh>();
-        letrero.transform.SetParent(raiz,false);
-        letrero.transform.SetPositionAndRotation(p,Quaternion.Euler(0,giro,0));
-        letrero.anchor=TextAnchor.MiddleCenter;
-        letrero.characterSize=.06f;
-        letrero.fontSize=60;
-        letrero.text=texto;
+        for(float z=a;z<b-.01f;z+=4)
+        {
+            float d=Mathf.Min(4,b-z);
+            Pref("AulasUTEZ/Wall",V(x,0,z+d/2),V(.18f,H,d));
+        }
     }
-
-    static Light Luz(Transform raiz,float x,float z,float intensidad,float alcance)
+    void Placa(string texto,float x,float y,float z,float yaw,float ancho,Material fondo,float tam=.046f)
     {
-        var luz=new GameObject("Alumbrado").AddComponent<Light>();
-        luz.transform.SetParent(raiz,false);
-        luz.transform.localPosition=new Vector3(x,2.85f,z);
-        luz.color=new Color(.84f,.9f,1);
-        luz.range=alcance;
-        luz.intensity=intensidad;
-        return luz;
+        var placa=Box(texto,V(x,y,z),V(ancho,.42f,.06f),fondo,false); placa.transform.rotation=Quaternion.Euler(0,yaw,0);
+        Texto(texto,placa.transform.position-placa.transform.forward*.036f,yaw,tam,ancho*.92f);
     }
+    [System.Serializable] class Grafia { public string texto; public float x,y,ancho,alto; }
+    [System.Serializable] class Atlas { public Grafia[] entradas; }
+    Atlas atlas;
+    readonly List<Vector3> letras = new();
+    readonly List<Vector2> coordenadas = new();
+    readonly List<int> indices = new();
+    void Texto(string texto,Vector3 centro,float giro,float escala,float maxAncho=3.6f)
+    {
+        atlas ??= JsonUtility.FromJson<Atlas>(AssetDatabase.LoadAssetAtPath<TextAsset>(Carpeta+"Rotulos.json").text);
+        var g=atlas.entradas.First(e=>e.texto==texto);
+        float h=escala*5.2f, w=h*g.ancho/g.alto;
+        if(w>maxAncho) {h*=maxAncho/w;w=maxAncho;}
+        var q=Quaternion.Euler(0,giro,0);int n=letras.Count;
+        foreach(var v in new[]{V(-w,-h,0),V(-w,h,0),V(w,h,0),V(w,-h,0)})
+            letras.Add(centro+q*(v*.5f));
+        float l=g.x/2048, r=(g.x+g.ancho)/2048,t=1-g.y/1024,b=1-(g.y+g.alto)/1024;
+        coordenadas.AddRange(new[]{new Vector2(l,b),new Vector2(l,t),new Vector2(r,t),new Vector2(r,b)});
+        indices.AddRange(new[]{n,n+1,n+2,n,n+2,n+3});
+    }
+    void GuardarRotulos()
+    {
+        var m=Mat("Serigrafía",Color.white,"Rotulos");
+        m.SetFloat("_AlphaClip",1);m.SetFloat("_Cutoff",.34f);m.EnableKeyword("_ALPHATEST_ON");
+        m.renderQueue=2450;m.SetOverrideTag("RenderType","TransparentCutout");
+        m.EnableKeyword("_EMISSION");m.SetColor("_EmissionColor",new Color(.31f,.31f,.26f));
+        var mesh=AssetDatabase.LoadAssetAtPath<Mesh>(Carpeta+"Senaletica.asset");
+        if(!mesh){mesh=new Mesh();AssetDatabase.CreateAsset(mesh,Carpeta+"Senaletica.asset");}
+        mesh.Clear();mesh.SetVertices(letras);mesh.SetUVs(0,coordenadas);mesh.SetTriangles(indices,0);mesh.RecalculateNormals();mesh.RecalculateBounds();
+        EditorUtility.SetDirty(mesh);
+        var go=new GameObject("Serigrafía de las placas",typeof(MeshFilter),typeof(MeshRenderer));
+        go.transform.SetParent(raiz,false);go.GetComponent<MeshFilter>().sharedMesh=mesh;go.GetComponent<MeshRenderer>().sharedMaterial=m;
+    }
+    void FrenteServicio(float a,float b,float z,string n,int lado)
+    {
+        float c=(a+b)/2; MuroX(a,c-.93f,z); MuroX(c+.93f,b,z);
+        Box("Dintel",V(c,3.36f,z),V(1.86f,.88f,.19f),metal);
+        Placa(n,c,3.03f,z-lado*.15f,lado==1?0:180,1.85f,rotulo,.035f);
+    }
+    void Sala(int i,int lado)
+    {
+        float a=-21+i*14, b=lado==-1 && i==2?17.8f:a+14, c=(a+b)/2, z=4.5f*lado;
+        string[] norte={"01  CORTE","03  PATRONAJE","05  CÓMPUTO"};
+        string[] sur={"02  CONFECCIÓN","04  TEXTILES","06  ACABADOS"};
+        string nombre=(lado==1?norte:sur)[i]; grupo=Grupo(nombre);
+        MuroX(a,a+.85f,z); MuroX(b-.85f,b,z);
+        float iz=a+3.35f, de=b-3.35f;
+        Pref("AulasUTEZ/WallWin",V(c,0,z),V(de-iz,H,.20f),lado==1?90:-90);
+        foreach(float puerta in new[]{a+2.1f,b-2.1f})
+        {
+            Box("Dintel",V(puerta,3.39f,z),V(2.52f,.82f,.25f),metal);
+            for(int j=-1;j<=1;j+=2) Box("Jamba",V(puerta+j*1.22f,1.5f,z),V(.11f,3,.26f),metal);
+            Placa(nombre,puerta,3.24f,z-lado*.18f,lado==1?0:180,2.44f,rotulo,.035f);
+        }
+        Luminaria(c-2.5f,lado*8,2*i+1); Luminaria(c+3,lado*9,2*i+1);
+        Pref("AulasUTEZ/Clima",V(c,2.75f,lado*11.6f),V(1.65f,.40f,.39f));
+        if(lado==1 && i==2)
+        {
+            for(int fila=0;fila<2;fila++) for(int j=0;j<3;j++)
+            {
+                float x=c-3.7f+j*3, zz=7.2f+fila*3.2f;
+                Pref("AulasUTEZ/Mesa",V(x,0,zz),V(2.0f,.78f,.85f));
+                Pref("AulasUTEZ/PC",V(x,.02f,zz),V(1,1.3f,.66f));
+                Pref("AulasUTEZ/SillaOficina",V(x,0,zz+.86f),V(.62f,.97f,.62f));
+            }
+            Terminal(CedimEstacion.Tipo.Consola,"Transmitir orden",18.7f,11.55f,1,"05   ENLACE CAMPUS");
+        }
+        else
+        {
+            for(int j=0;j<2;j++)
+            {
+                float x=c-2.4f+j*4.7f, zz=lado*8.8f;
+                Pref("AulasUTEZ/Mesa",V(x,0,zz),V(3.15f,.87f,1.55f));
+                Box("Patrón graduado",V(x-.57f,.884f,zz),V(1.20f,.018f,1.14f),papel,false);
+                Box("Paño doblado",V(x+.43f,.905f,zz+.24f),V(.79f,.055f,.81f),j==0?tela:granate,false);
+                Maquina(x+.74f,zz-.25f);
+            }
+            Pref("AulasUTEZ/Estante",V(c-2,0,lado*11.4f),V(2.45f,2.15f,.60f));
+            Maniqui(c+3.1f,lado*11.3f,i%2==0);
+            if(i==0 && lado==1) Terminal(CedimEstacion.Tipo.Alimentacion,"Rearmar línea de transmisión",-18.8f,11.55f,1,"01   REARME GENERAL");
+        }
+    }
+    void Maquina(float x,float z)
+    {
+        Box("Bancada esmaltada",V(x,.92f,z),V(.73f,.085f,.30f),carbon,false);
+        Box("Columna",V(x+.21f,1.10f,z),V(.19f,.34f,.22f),lona,false);
+        Box("Brazo de costura",V(x,1.27f,z),V(.60f,.15f,.20f),lona,false);
+        Box("Prensatelas",V(x-.23f,1.16f,z),V(.09f,.17f,.11f),metal,false);
+        Box("Aguja",V(x-.23f,1.016f,z),V(.016f,.13f,.016f),laton,false);
+        var volante=GameObject.CreatePrimitive(PrimitiveType.Cylinder); volante.name="Volante";
+        volante.transform.SetParent(grupo,false); volante.transform.SetPositionAndRotation(V(x+.34f,1.23f,z),Quaternion.Euler(0,0,90));
+        volante.transform.localScale=V(.19f,.038f,.19f); volante.GetComponent<Renderer>().sharedMaterial=metal;
+        Object.DestroyImmediate(volante.GetComponent<Collider>());
+    }
+    void Maniqui(float x,float z,bool vestido)
+    {
+        var go=formas.Pieza(vestido?"Vestido":"Busto de muestra",grupo,V(x,0,z));
+        var col=go.AddComponent<CapsuleCollider>(); col.center=Vector3.up*.9f; col.height=1.8f; col.radius=.29f;
+    }
+    void Luminaria(float x,float z,int id)
+    {
+        var fijo=grupo; grupo=techo;
+        Pref("AulasUTEZ/LampOff",V(x,H-.11f,z),V(1.7f,.10f,.48f));
+        var lente=Box("Difusor",V(x,H-.128f,z),V(1.43f,.027f,.31f),piloto,false);
+        grupo=fijo; var l=new GameObject("Luz de trabajo").AddComponent<Light>(); l.transform.SetParent(grupo,false);
+        l.transform.position=V(x,3.45f,z); l.range=9; l.intensity=3.5f;
+        l.color=id<0?new Color(1,.81f,.62f):id%2==0?new Color(.76f,.89f,1):new Color(1,.84f,.65f);
+        if(id>=0){focos[id].Add(l);pilotos[id].Add(lente.GetComponent<Renderer>());}
+    }
+    void Tablero(float x,float z,int lado,int id)
+    {
+        float yaw=lado==1?0:180; float frente=z-lado*.34f;
+        var go=Box("Seccionador "+id,V(x,1.35f,frente),V(.66f,.83f,.19f),metal);
+        string nombre=(id%2==0?"GALERÍA ":"TALLERES ")+(char)('A'+id/2);
+        Estacion(go,CedimEstacion.Tipo.Tablero,"Conmutar "+nombre,id);
+        var led=Box("Testigo "+nombre,V(x-.16f,1.50f,frente-lado*.11f),V(.11f,.11f,.035f),piloto,false);
+        pilotos[id].Add(led.GetComponent<Renderer>());
+        Box("Palanca",V(x+.095f,1.26f,frente-lado*.14f),V(.095f,.24f,.09f),rojo,false);
+        Placa(nombre,x,1.94f,frente,yaw,1.55f,rotulo,.032f);
+    }
+    void Terminal(CedimEstacion.Tipo tipo,string accion,float x,float z,int lado,string cartel)
+    {
+        var go=Box(accion,V(x,1.25f,z),V(1.23f,.81f,.27f),metal); Estacion(go,tipo,accion);
+        Box("Pantalla de estado",V(x,1.36f,z-lado*.15f),V(.86f,.35f,.025f),rotulo,false);
+        Texto(tipo==CedimEstacion.Tipo.Consola?"TX  /  05":"LÍNEA  01",V(x,1.35f,z-lado*.18f),lado==1?0:180,.033f);
+        Box("Selector",V(x+.22f,1.025f,z-lado*.16f),V(.13f,.085f,.06f),rojo,false);
+        Placa(cartel,x,2.12f,z,lado==1?0:180,2.9f,rotulo,.035f);
+    }
+    void RojoAcceso()
+    {
+        MuroX(10,16,-19); MuroX(22,26,-19);
+        foreach(float x in new[]{15.9f,22.1f}) Box("Pilar lacado",V(x,1.88f,-19),V(.64f,3.76f,.53f),rojo);
+        Box("Marquesina bermellón",V(19,3.28f,-19),V(6.7f,1.02f,.62f),rojo);
+        Pref("AulasUTEZ/Cancel",V(19,0,-19),V(5.7f,2.77f,.17f),90);
+        Box("Acceso acristalado",V(19,1.4f,-19.16f),V(5.7f,2.8f,.07f),metal);
+        Texto("CEDIM",V(19,3.28f,-19.34f),0,.095f);
+        Texto("CEDIM   /   DISEÑO Y MODA",V(19,3.28f,-18.66f),180,.060f);
+    }
+    void Recepcion()
+    {
+        grupo=Grupo("Recepción"); Luminaria(14,-15,-1); Luminaria(22,-15,-1);
+        Pref("AulasUTEZ/Mostrador",V(22.6f,0,-14.7f),V(3.20f,1.09f,1.02f));
+        Pref("AulasUTEZ/SillaOficina",V(23,0,-13.5f),V(.73f,1,.72f));
+        foreach(float x in new[]{12.2f,15.0f})
+        {
+            Box("Asiento tapizado",V(x,.36f,-16),V(2.28f,.48f,.79f),tela);
+            Box("Respaldo",V(x,.80f,-15.65f),V(2.28f,.56f,.22f),tela);
+            foreach(float fin in new[]{-1f,1f})
+                Box("Brazo de sillón",V(x+fin*1.12f,.63f,-16),V(.17f,.35f,.90f),carbon);
+        }
+        var parte=Box("Parte de vigilancia",V(22.2f,1.31f,-14.97f),V(1.05f,.45f,.12f),rotulo);
+        Texto("PARTE DE GUARDIA",V(22.2f,1.34f,-15.04f),0,.029f);
+        Estacion(parte,CedimEstacion.Tipo.Aviso,"Leer parte de guardia");
+        Placa("VIGILANCIA",23.7f,2.3f,-12.13f,0,2.8f,rotulo,.05f);
+        Placa("GALERÍA   →",19.8f,2.78f,-12.07f,0,2.4f,verde,.039f);
+        var panel=Box("Directorio",V(16.6f,1.7f,-12.16f),V(2.6f,1.69f,.07f),Mat("Directorio",Color.white,"Plano"));
+    }
+    void Salida()
+    {
+        grupo=Grupo("Salida oeste");
+        var puerta=Box("Puerta antipánico",V(-20.95f,1.39f,0),V(.18f,2.78f,2.42f),verde);
+        Estacion(puerta,CedimEstacion.Tipo.Salida,"Abrir salida oeste");
+        Box("Barra antipánico",V(-20.80f,1.07f,0),V(.12f,.09f,1.73f),laton,false);
+        Placa("SALIDA   /   OESTE",-20.76f,2.52f,0,-90,2.3f,verde,.041f);
+        Luminaria(-19,0,-1);
+    }
+    void Estacion(GameObject go,CedimEstacion.Tipo tipo,string accion,int id=0)
+        =>go.AddComponent<CedimEstacion>().Configurar(nivel,tipo,accion,id);
 }
-

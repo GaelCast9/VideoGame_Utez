@@ -1,116 +1,150 @@
+using System;
 using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 public sealed class CedimPrototipo : MonoBehaviour
 {
-    [SerializeField] Light[] pasillo;
-    [SerializeField] Light[] taller;
-    [SerializeField] Transform operador;
-    [SerializeField] Transform[] ruta;
-    Transform jugador;
-    int tramo;
-    bool tallerActivo;
-    bool energiaRecuperada;
-    bool enviado;
-    float cambiarEn;
-    string mensaje = "Lee el aviso en vigilancia";
-
-    public void Configurar(Light[] lucesPasillo, Light[] lucesTaller, Transform figura, Transform[] recorrido)
+    [Serializable]
+    public class Circuito
     {
-        pasillo = lucesPasillo;
-        taller = lucesTaller;
-        operador = figura;
-        ruta = recorrido;
+        public bool activo;
+        public Light[] luces;
+        public Renderer[] pilotos;
+        [NonSerialized] public float conmutacion;
     }
 
+    [SerializeField] Circuito[] circuitos;
+    [SerializeField] CedimOperador operador;
+    [SerializeField] Texture2D plano;
+    [SerializeField] AudioClip rele;
+    // Punto de integración para la orden del portón, independiente de su alimentación.
+    [SerializeField] UnityEvent alTransmitir = new UnityEvent();
+    public bool OrdenEnviada { get; private set; }
+    Transform jugador;
+    bool aviso, alimentacion, mapa;
+    string mensaje = "Lee el parte en vigilancia";
+    float mostrarHasta;
+    MaterialPropertyBlock bloque;
+
+    public void Configurar(Circuito[] red, CedimOperador figura, Texture2D mapaEdificio, AudioClip clic)
+    {
+        circuitos = red;
+        operador = figura;
+        plano = mapaEdificio;
+        rele = clic;
+    }
+    public static int CircuitoEn(Vector3 p)
+    {
+        if (p.x < -20.8f || p.x > 20.5f || Mathf.Abs(p.z) > 11.8f || (p.x > 17.8f && p.z < -4.5f)) return -1;
+        int sector = p.x < -7 ? 0 : p.x < 7 ? 1 : 2;
+        return 2 * sector + (Mathf.Abs(p.z) > 4.5f ? 1 : 0);
+    }
+    public bool Energizado(Vector3 p)
+    {
+        int id = CircuitoEn(p);
+        return id >= 0 && circuitos[id].activo;
+    }
     void Start()
     {
+        bloque = new MaterialPropertyBlock();
         jugador = FindAnyObjectByType<PlayerMotor>().transform;
-        ActualizarLuces();
+        for (int i = 0; i < circuitos.Length; i++) Iluminar(i);
+        operador.Iniciar(this, jugador);
     }
-
     void Update()
     {
-        if (cambiarEn > 0 && Time.time >= cambiarEn)
+        if (Time.timeScale <= 0) { mapa = false; return; }
+        if (Keyboard.current != null && Keyboard.current.mKey.wasPressedThisFrame || Mando.Mapa) mapa = !mapa;
+        for (int i = 0; i < circuitos.Length; i++)
         {
-            cambiarEn = 0;
-            tallerActivo = !tallerActivo;
-            ActualizarLuces();
-            SonidosJuego.Confirmar();
+            var c = circuitos[i];
+            if (c.conmutacion <= 0) continue;
+            if (Time.time >= c.conmutacion)
+            {
+                c.activo = !c.activo;
+                c.conmutacion = 0;
+                operador.Recalcular();
+                AudioSource.PlayClipAtPoint(rele, c.pilotos[0].transform.position, .65f);
+            }
+            Iluminar(i);
         }
-
-        // Los tramos 0 y 2 reciben corriente de circuitos distintos.
-        // Los cruces de los extremos comparten un circuito auxiliar.
-        if (tramo == 0 && tallerActivo || tramo == 2 && !tallerActivo)
-            return;
-
-        Vector3 destino = ruta[(tramo + 1) % ruta.Length].position;
-        Vector3 rumbo = destino - operador.position;
-        if (rumbo.sqrMagnitude > .001f)
-            operador.rotation = Quaternion.LookRotation(rumbo);
-        operador.position = Vector3.MoveTowards(operador.position, destino, 2.4f * Time.deltaTime);
-        if (operador.position == destino)
-            tramo = (tramo + 1) % ruta.Length;
-
-        if (Time.deltaTime > 0 && (jugador.position - operador.position).sqrMagnitude < .75f * .75f)
-            GameOverDirector.TriggerGameOver("El Operador te alcanzó. Corta la corriente de su ruta.");
     }
-
-    void ActualizarLuces()
+    void Iluminar(int i)
     {
-        foreach (Light luz in pasillo) luz.enabled = !tallerActivo;
-        foreach (Light luz in taller) luz.enabled = tallerActivo;
+        var c = circuitos[i];
+        foreach (var luz in c.luces) luz.enabled = c.activo;
+        Color tono = c.conmutacion > 0 ? Color.Lerp(Color.black, Color.yellow, Mathf.PingPong(Time.time * 8, 1)) :
+            c.activo ? new Color(.24f, 1f, .59f) : new Color(.34f, .10f, .055f);
+        bloque.SetColor("_BaseColor", tono);
+        bloque.SetColor("_EmissionColor", tono * 1.8f);
+        foreach (var piloto in c.pilotos) piloto.SetPropertyBlock(bloque);
     }
-
-    public void Usar(CedimEstacion.Tipo tipo)
+    public void Usar(CedimEstacion.Tipo estacion, int circuito)
     {
-        switch (tipo)
+        switch (estacion)
         {
             case CedimEstacion.Tipo.Aviso:
-                mensaje = "Recupera la alimentación en el taller del fondo. La consola está en el laboratorio.";
+                aviso = true;
+                Decir("Parte de guardia: rearma CORTE 01 al oeste. Transmite desde CÓMPUTO 05.");
                 break;
             case CedimEstacion.Tipo.Tablero:
-                if (cambiarEn > 0) return;
-                cambiarEn = Time.time + 1.1f;
-                SonidosJuego.Cambiar();
+                var c = circuitos[circuito];
+                if (c.conmutacion > 0) return;
+                c.conmutacion = Time.time + .95f;
+                Decir(c.activo ? "Corte en curso. El Operador se detiene donde se apaga la luz." :
+                    "Conexión en curso. El Operador podrá seguirte por este tramo.");
+                AudioSource.PlayClipAtPoint(rele, jugador.position, .5f);
                 break;
             case CedimEstacion.Tipo.Alimentacion:
-                if (!tallerActivo || cambiarEn > 0)
-                {
-                    mensaje = "Energiza los talleres antes de rearmar la alimentación";
-                    SonidosJuego.Error();
-                    return;
-                }
-                energiaRecuperada = true;
-                mensaje = "Vuelve al laboratorio y transmite la orden";
+                alimentacion = true;
+                Decir("Línea restablecida. Vuelve a CÓMPUTO 05, junto al baño.");
                 SonidosJuego.Confirmar();
                 break;
             case CedimEstacion.Tipo.Consola:
-                if (!energiaRecuperada)
+                if (!alimentacion) { Decir("Sin alimentación. Rearma el gabinete en CORTE 01."); break; }
+                if (!OrdenEnviada)
                 {
-                    mensaje = "Falta rearmar la alimentación en el taller";
-                    SonidosJuego.Error();
-                    return;
+                    OrdenEnviada = true;
+                    // La orden enciende el alumbrado de evacuación una vez. Los
+                    // seccionadores vuelven a quedar bajo el control del jugador.
+                    foreach (var tramo in circuitos)
+                        tramo.conmutacion = tramo.activo ? 0 : Time.time + 3f;
+                    AudioSource.PlayClipAtPoint(rele, jugador.position, .65f);
+                    alTransmitir.Invoke();
+                    SonidosJuego.Confirmar();
                 }
-                enviado = true;
-                mensaje = "Orden enviada. Usa la salida de servicio de recepción";
-                SonidosJuego.Confirmar();
+                Decir("Orden enviada. Se restablece el alumbrado de evacuación. Sal por el OESTE.");
                 break;
             case CedimEstacion.Tipo.Salida:
-                if (enviado) SceneManager.LoadScene("Level_03");
-                else mensaje = "Envía la orden desde el laboratorio para abrir la salida";
+                if (OrdenEnviada) SceneManager.LoadScene("Level_03");
+                else Decir("Salida bloqueada. Envía la orden desde CÓMPUTO 05.");
                 break;
         }
     }
-
+    void Decir(string texto) { mensaje = texto; mostrarHasta = Time.time + 7; }
     void OnGUI()
     {
-        const float margen = 24;
-        GUI.Box(new Rect(margen, margen, 500, 81), GUIContent.none);
-        string circuito = tallerActivo ? "TALLERES" : "PASILLO";
-        string siguiente = tallerActivo ? "PASILLO" : "TALLERES";
-        GUI.Label(new Rect(36, 36, 480, 23), cambiarEn > 0 ? "Conmutando a " + siguiente : "Energía · " + circuito);
-        GUI.Label(new Rect(36, 62, 480, 32), mensaje);
+        if (!jugador || Time.timeScale <= 0 || InventarioUI.IsOpen) return;
+        var anterior = GUI.matrix;
+        float factor = Mathf.Min(Screen.width / 1280f, Screen.height / 720f);
+        GUI.matrix = Matrix4x4.Scale(Vector3.one * factor);
+        float w = Screen.width / factor, h = Screen.height / factor;
+        string objetivo = OrdenEnviada ? "Salida oeste" : alimentacion ? "Transmitir en Cómputo 05" : aviso ? "Rearmar Corte 01" : "Leer vigilancia";
+        GUI.Box(new Rect((w - 254) / 2, 17, 254, 32), "CEDIM   /   " + objetivo + "     [M]");
+        if (mostrarHasta > Time.time) GUI.Box(new Rect((w-630)/2,h-82,630,36), mensaje);
+        if (mapa)
+        {
+            Rect r = new Rect((w-800)/2,(h-520)/2,800,520);
+            GUI.DrawTexture(r, plano);
+            Vector3 p = jugador.position;
+            float x = r.x + (p.x + 25) * 14;
+            float y = r.y + (15 - p.z) * 14 + 12;
+            GUI.color = Color.yellow;
+            GUI.DrawTexture(new Rect(x-4,y-4,8,8), Texture2D.whiteTexture);
+            GUI.color = Color.white;
+        }
+        GUI.matrix = anterior;
     }
 }
-
