@@ -32,6 +32,7 @@ public class GuiaNivel : MonoBehaviour
     public Vector3 Salida { get; private set; }
 
     string _escena;
+    CedimPrototipo _cedim;
     Transform _jugador;
     Inventory _inventario;
     float _proximoCalculo;
@@ -47,6 +48,7 @@ public class GuiaNivel : MonoBehaviour
     {
         Instancia = this;
         _escena = SceneManager.GetActiveScene().name;
+        _cedim = GetComponent<CedimPrototipo>();
         _proximaPista = primeraPista;
     }
 
@@ -76,6 +78,8 @@ public class GuiaNivel : MonoBehaviour
             return;
         string pista = _escena == "Level_Docencia3"
             ? "Sigue el punto del mapa. La mirilla permite vigilar el pasillo. Si pierdes de vista al Vigilante, te perseguirá."
+            : _cedim != null && _pistas % 2 == 1
+            ? "El Operador sigue la corriente. Busca en las lámparas el símbolo del tablero."
             : _pistas % 2 == 0
             ? $"¿No sabes a dónde ir? Abre el mapa ({TeclaMapa}): el círculo rojo es tu objetivo."
             : "Los objetos que brillan se pueden recoger. Si la entidad te ve, rompe la línea de vista y escóndete.";
@@ -123,6 +127,15 @@ public class GuiaNivel : MonoBehaviour
                         : "Cruza el portón del campus";
                     destino = porton != null ? porton.transform.position : salida;
                 }
+                else if (gabinete != null && gabinete.RequiereOrdenCedim && RunProgress.Instance?.OrdenCedim != true)
+                {
+                    bool evacuada = RunProgress.Instance?.Docencia3Evacuada == true;
+                    string escenaDestino = evacuada ? "Level_Cedim_Prototipo" : "Level_Docencia3";
+                    objetivo = evacuada ? "Entra al CEDIM y envía la orden del portón" : "Entra a Docencia 3 y completa la evacuación";
+                    var portal = System.Array.Find(FindObjectsByType<BuildingPortalDoor>(FindObjectsSortMode.None),
+                        puerta => puerta.EscenaDestino == escenaDestino);
+                    destino = portal != null ? portal.transform.position : (Vector3?)null;
+                }
                 else if (Tiene("fuse_industrial"))
                 {
                     objetivo = "Mete el fusible en el gabinete eléctrico (esquina noreste del estacionamiento)";
@@ -131,6 +144,12 @@ public class GuiaNivel : MonoBehaviour
                 else { objetivo = "Busca el fusible de repuesto en el estacionamiento"; destino = BuscarObjeto("fuse_industrial"); }
                 break;
             }
+
+            case "Level_Cedim_Prototipo" when _cedim != null:
+                objetivo = CedimPrototipo.Instruccion(_cedim.PasoActual);
+                destino = _cedim.Posicion(_cedim.PasoActual);
+                salida = _cedim.Posicion(CedimEstacion.Tipo.Salida);
+                break;
 
             case "Level_Docencia3":
             {

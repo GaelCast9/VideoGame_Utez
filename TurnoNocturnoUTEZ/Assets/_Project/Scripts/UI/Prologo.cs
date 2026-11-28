@@ -197,7 +197,9 @@ public class Prologo : MonoBehaviour
                 {
                     encabezado = "TU OBJETIVO",
                     titulo = "Abre el portón",
-                    cuerpo = "Mete el fusible en el gabinete eléctrico de la esquina noreste del estacionamiento. El portón tarda en abrir y su motor hace ruido: la entidad lo va a oír.",
+                    cuerpo = FindAnyObjectByType<ElectricalPanel>()?.RequiereOrdenCedim == true
+                        ? "Evacúa Docencia 3 para acceder al CEDIM. Envía desde allí la orden de apertura. Luego inserta el fusible en el gabinete de la esquina noreste."
+                        : "Mete el fusible en el gabinete eléctrico de la esquina noreste del estacionamiento. El portón tarda en abrir y su motor hace ruido: la entidad lo va a oír.",
                     nota = "Escóndete en un contenedor de basura o entre los coches mientras abre, y crúzalo en cuanto puedas.",
                 });
                 break;

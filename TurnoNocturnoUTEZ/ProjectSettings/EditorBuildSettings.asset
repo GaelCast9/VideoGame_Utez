@@ -59,5 +59,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/Level_Docencia3.unity
     guid: 7ea85c409fe2c684f86a3441087a46fc
+  - enabled: 1
+    path: Assets/_Project/Scenes/Level_Cedim_Prototipo.unity
+    guid: bda42a56bb7138f438d1aba01c5eb071
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

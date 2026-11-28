@@ -82,9 +82,35 @@ public class LevelBootstrap : MonoBehaviour
                 progress.ApplyToInventory(inventory, itemCatalog);
         }
 
+        if (levelId == "Level_03")
+        {
+            FindAnyObjectByType<ElectricalPanel>()?.RestaurarCorrienteDeCampana();
+            if (progress.RegresoDesdeCedim)
+            {
+                progress.RegresoDesdeCedim = false;
+                if (!appliedCheckpoint) UbicarRegresoCedim();
+            }
+        }
+
         EnsureUiSystems();
         ShowEnterLevelBanner();
         Debug.Log($"[LevelBootstrap] {levelId} listo ({startDifficulty}). checkpoint={appliedCheckpoint} legacyHide={hideGlobalObjectiveTracker} keep={keepGlobalObjectiveTracker}", this);
+    }
+
+    static void UbicarRegresoCedim()
+    {
+        foreach (var portal in FindObjectsByType<BuildingPortalDoor>(FindObjectsSortMode.None))
+        {
+            var llegada = portal.LlegadaDesdeCedim;
+            if (!llegada) continue;
+            var player = FindAnyObjectByType<PlayerMotor>();
+            if (!player || !player.TryGetComponent(out CharacterController controller)) return;
+            controller.enabled = false;
+            player.transform.position = llegada.position;
+            controller.enabled = true;
+            player.GetComponent<PlayerLook>().RestaurarMirada(llegada.forward);
+            return;
+        }
     }
 
     void ShowEnterLevelBanner()

@@ -18,6 +18,18 @@ public class BuildingPortalDoor : MonoBehaviour, IInteractable
     [SerializeField] ElectricalPanel cerrarSiTieneCorriente;
 
     [SerializeField] VigilanteMirada controlEvacuacion;
+    [SerializeField] bool requiereEvacuacionDocencia3;
+    [SerializeField] Transform llegadaDesdeCedim;
+
+    public string EscenaDestino => targetSceneName;
+    public Transform LlegadaDesdeCedim => llegadaDesdeCedim;
+
+    public void ConfigurarAccesoCedim(Transform llegada)
+    {
+        requiereEvacuacionDocencia3 = true;
+        llegadaDesdeCedim = llegada;
+        lockedFeedback = lockedPrompt = "Completa la evacuación de Docencia 3 para acceder al CEDIM.";
+    }
 
     public void RequerirEvacuacion(VigilanteMirada control)
     {
@@ -30,6 +42,7 @@ public class BuildingPortalDoor : MonoBehaviour, IInteractable
     bool HasAccess(GameObject interactor)
     {
         if (controlEvacuacion != null && !controlEvacuacion.PlacaActivada) return false;
+        if (requiereEvacuacionDocencia3 && RunProgress.Instance?.Docencia3Evacuada != true) return false;
         if (cerrarSiTieneCorriente != null && cerrarSiTieneCorriente.IsPowered)
             return false;
         if (string.IsNullOrEmpty(requiredItemId))
@@ -86,9 +99,10 @@ public class BuildingPortalDoor : MonoBehaviour, IInteractable
             return;
         }
 
-        Inventory inv = interactor.GetComponent<Inventory>();
-        if (inv != null)
-            RunProgress.Ensure().RememberFromInventory(inv);
+        var progreso = RunProgress.Ensure();
+        if (controlEvacuacion != null)
+            progreso.Docencia3Evacuada = true;
+        progreso.RememberFromInventory(interactor.GetComponent<Inventory>());
 
         NoiseBus.Emit(transform.position, 5f, "door_open", gameObject);
         SonidosJuego.Confirmar();

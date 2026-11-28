@@ -8,6 +8,11 @@ public class RunProgress : MonoBehaviour
 {
     public static RunProgress Instance { get; private set; }
 
+    public bool Docencia3Evacuada { get; set; }
+    public bool OrdenCedim { get; set; }
+    public bool CorrientePorton { get; set; }
+    public bool RegresoDesdeCedim { get; set; }
+
     readonly Dictionary<string, int> _counts = new Dictionary<string, int>();
 
     void Awake()
@@ -33,6 +38,7 @@ public class RunProgress : MonoBehaviour
     public void Clear()
     {
         _counts.Clear();
+        Docencia3Evacuada = OrdenCedim = CorrientePorton = RegresoDesdeCedim = false;
     }
 
     /// <summary>Guarda lo que trae el jugador (con cantidades) para el siguiente nivel.</summary>

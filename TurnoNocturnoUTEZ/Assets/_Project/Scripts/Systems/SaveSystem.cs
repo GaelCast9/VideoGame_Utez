@@ -11,6 +11,11 @@ using UnityEngine.SceneManagement;
 /// </summary>
 public static class SaveSystem
 {
+    const string KeyCampanaCedim = "tn_cp_campana_cedim";
+    const string KeyEtapaCedim = "tn_cp_etapa_cedim";
+    const int EvacuacionDocencia3 = 1;
+    const int OrdenCedim = 2;
+    const int CorrientePorton = 4;
     const string KeyHas = "tn_cp_has";
     const string KeyScene = "tn_cp_scene";
     const string KeyPos = "tn_cp_pos";
@@ -44,6 +49,8 @@ public static class SaveSystem
 
     public static void ClearCheckpoint()
     {
+        PlayerPrefs.DeleteKey(KeyCampanaCedim);
+        PlayerPrefs.DeleteKey(KeyEtapaCedim);
         PlayerPrefs.DeleteKey(KeyHas);
         PlayerPrefs.DeleteKey(KeyScene);
         PlayerPrefs.DeleteKey(KeyPos);
@@ -60,6 +67,14 @@ public static class SaveSystem
     {
         if (player == null)
             return;
+
+        var progreso = RunProgress.Ensure();
+        int estadoCampana = (progreso.Docencia3Evacuada ? EvacuacionDocencia3 : 0)
+            | (progreso.OrdenCedim ? OrdenCedim : 0)
+            | (progreso.CorrientePorton ? CorrientePorton : 0);
+        PlayerPrefs.SetInt(KeyCampanaCedim, estadoCampana);
+        var cedim = UnityEngine.Object.FindAnyObjectByType<CedimPrototipo>();
+        PlayerPrefs.SetInt(KeyEtapaCedim, cedim ? cedim.EtapaGuardada : 0);
 
         PlayerPrefs.SetInt(KeyHas, 1);
         PlayerPrefs.SetString(KeyScene, SceneManager.GetActiveScene().name);
@@ -200,6 +215,16 @@ public static class SaveSystem
             return false;
 
         VigilanteMirada vigilante = UnityEngine.Object.FindAnyObjectByType<VigilanteMirada>();
+        int estadoCampana = PlayerPrefs.GetInt(KeyCampanaCedim, 0);
+        var progreso = RunProgress.Ensure();
+        progreso.Docencia3Evacuada = (estadoCampana & EvacuacionDocencia3) != 0;
+        progreso.OrdenCedim = (estadoCampana & OrdenCedim) != 0;
+        progreso.CorrientePorton = (estadoCampana & CorrientePorton) != 0;
+        progreso.RegresoDesdeCedim = false;
+
+        var cedim = UnityEngine.Object.FindAnyObjectByType<CedimPrototipo>();
+        if (cedim) cedim.RestaurarEtapa(PlayerPrefs.GetInt(KeyEtapaCedim, 0));
+
         bool restaurarPosicion = vigilante == null;
         if (vigilante != null)
         {
@@ -241,6 +266,8 @@ public static class SaveSystem
         string itemsRaw = PlayerPrefs.GetString(KeyItems, string.Empty);
         if (inventory != null && catalog != null && !string.IsNullOrEmpty(itemsRaw))
             ApplyCounts(inventory, catalog, ParseItems(itemsRaw));
+
+        progreso.RememberFromInventory(inventory);
 
         float battery = PlayerPrefs.GetFloat(KeyBattery, -1f);
         FlashlightController flash = player.GetComponentInChildren<FlashlightController>(true);
