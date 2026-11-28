@@ -457,6 +457,10 @@ public class PauseMenuController : MonoBehaviour
                     objetivos.Add((vigilante != null && vigilante.PlacaActivada, "Activar la placa del laboratorio superior"));
                     objetivos.Add((false, "Regresar al estacionamiento"));
                     break;
+                case "Level_Auditorio":
+                    objetivos.Add((false, "Recoge las 3 piezas del auditorio"));
+                    objetivos.Add((false, "Sal por el ventanal del corredor"));
+                    break;
                 default:
                     objetivos.Add((tracker.HasKey, "Conseguir llave"));
                     objetivos.Add((tracker.HasFuse, "Conseguir fusible"));

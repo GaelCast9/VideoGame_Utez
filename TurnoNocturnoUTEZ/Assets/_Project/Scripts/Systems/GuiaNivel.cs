@@ -194,6 +194,23 @@ public class GuiaNivel : MonoBehaviour
                 break;
             }
 
+            case "Level_Auditorio":
+            {
+                int rec = MisionAuditorio.Recogidos;
+                int tot = Mathf.Max(3, MisionAuditorio.Total);
+                if (rec < tot)
+                {
+                    objetivo = $"Recoge las piezas del auditorio ({rec}/{tot})";
+                    destino = BuscarMision(_jugador != null ? _jugador.position : Vector3.zero);
+                }
+                else
+                {
+                    objetivo = "Sal por el ventanal del corredor (al oeste)";
+                    destino = new Vector3(-20.6f, 1.2f, 0f);
+                }
+                break;
+            }
+
             default:
                 objetivo = "Encuentra la salida";
                 destino = salida;
@@ -240,6 +257,25 @@ public class GuiaNivel : MonoBehaviour
                 return p.transform.position;
         }
         return null;
+    }
+
+    static Vector3? BuscarMision(Vector3 desde)
+    {
+        Vector3? mejor = null;
+        float dist = float.MaxValue;
+
+        foreach (MisionAuditorio m in FindObjectsByType<MisionAuditorio>())
+        {
+            if (m == null || !m.isActiveAndEnabled) continue;
+            float d = Vector3.Distance(desde, m.transform.position);
+            if (d < dist)
+            {
+                dist = d;
+                mejor = m.transform.position;
+            }
+        }
+
+        return mejor;
     }
 
     static Vector3? BuscarSalida()

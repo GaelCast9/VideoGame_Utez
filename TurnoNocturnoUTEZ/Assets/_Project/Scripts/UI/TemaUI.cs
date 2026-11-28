@@ -178,6 +178,8 @@ public static class TemaUI
             case "Level_03": return "Nivel 3 — El estacionamiento";
             case "Level_Cedim_Prototipo": return "CEDIM — La última transmisión";
             case "Level_Docencia3": return "Docencia 3 — El Vigilante";
+            case "Level_Poolrooms": return "Poolrooms — El complejo";
+            case "Level_Auditorio": return "Auditorio UTEZ";
             default: return escena;
         }
     }
