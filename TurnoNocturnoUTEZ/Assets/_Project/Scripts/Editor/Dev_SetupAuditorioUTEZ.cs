@@ -150,7 +150,10 @@ public static class Dev_SetupAuditorioUTEZ
         ConstruirGradas(escena, mats);
         ConstruirCorredor(escena, mats);
         ConstruirAuditorioPequeno(escena, mats);
+        ConstruirProps(escena, mats);
+        ConstruirMision(escena, mats);
         ConstruirSuciedadYSangre(escena, mats);
+        ConfigurarMonstruo(escena);
         HornearNavMesh(escena);
         DesactivarOclusion();
 
@@ -447,6 +450,190 @@ public static class Dev_SetupAuditorioUTEZ
         go.transform.rotation = rot;
         go.transform.localScale = new Vector3(tam, tam, 1f);
         go.GetComponent<MeshRenderer>().sharedMaterial = material;
+    }
+
+    // ---------------------------------------------------------------- props tirados y misión
+    static void ConstruirProps(Scene s, Mats mats)
+    {
+        GameObject root = Buscar(s, RootName);
+        if (root == null)
+        {
+            root = new GameObject(RootName);
+            SceneManager.MoveGameObjectToScene(root, s);
+        }
+
+        Transform anterior = root.transform.Find("Props_Tirados");
+        if (anterior != null)
+            Object.DestroyImmediate(anterior.gameObject);
+
+        var props = new GameObject("Props_Tirados").transform;
+        props.SetParent(root.transform, false);
+
+        (string pieza, Vector3 pos, float yaw)[] lista =
+        {
+            ("Proj_Lata", new Vector3(-4.5f, 0.05f, 4.0f), 25f),
+            ("Proj_Ladrillo", new Vector3(3.0f, 0.05f, 8.0f), -40f),
+            ("Proj_Libro", new Vector3(-6.5f, 0.05f, -2.0f), 70f),
+            ("Proj_Teclado", new Vector3(5.5f, 0.05f, -8.0f), 10f),
+            ("Proj_Taza", new Vector3(-2.0f, 0.05f, -12.0f), 110f),
+            ("Proj_Matraz", new Vector3(1.5f, 0.05f, 3.5f), -20f),
+            ("Proj_Piedra", new Vector3(6.5f, 0.05f, 0.0f), 45f),
+            ("Proj_Engrane", new Vector3(4.0f, 0.05f, -2.5f), 30f),
+            ("Proj_Grapadora", new Vector3(-6.0f, 0.05f, 10.5f), -60f),
+            ("Proj_LlaveInglesa", new Vector3(11.0f, 0.46f, -2.0f), 15f),
+            ("Roto_Taza", new Vector3(15.0f, 0.46f, 3.0f), 80f),
+            ("Roto_Matraz", new Vector3(-3.5f, 0.05f, -6.0f), 60f),
+            ("Proj_Lata", new Vector3(2.0f, 0.05f, 12.0f), 15f),
+            ("Proj_Piedra", new Vector3(-5.0f, 0.05f, -10.0f), 5f),
+            ("Proj_Libro", new Vector3(9.5f, 0.46f, 7.0f), -15f),
+            ("Proj_Taza", new Vector3(14.0f, 0.46f, -7.0f), 40f),
+        };
+
+        foreach (var p in lista)
+            ColocarProp(props, p.pieza, p.pos, p.yaw);
+
+        ColocarPrefab(props, "Bote", new Vector3(-20.2f, 0.05f, 5.0f), 20f);
+        ColocarPrefab(props, "Cubeta", new Vector3(-20.6f, 0.05f, -4.0f), 0f);
+    }
+
+    static void ColocarProp(Transform padre, string pieza, Vector3 destino, float yaw)
+    {
+        string ruta = "Assets/_Project/Prefabs/Props/" + pieza + ".prefab";
+        var pf = AssetDatabase.LoadAssetAtPath<GameObject>(ruta);
+        if (pf == null)
+        {
+            Debug.LogWarning("[AuditorioUTEZ] No existe el prop " + ruta);
+            return;
+        }
+
+        var go = (GameObject)PrefabUtility.InstantiatePrefab(pf, padre);
+        go.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+
+        Bounds b = BoundsDe(go);
+        go.transform.position += new Vector3(destino.x - b.center.x, destino.y - b.min.y, destino.z - b.center.z);
+    }
+
+    static void ConstruirMision(Scene s, Mats mats)
+    {
+        GameObject root = Buscar(s, RootName);
+        if (root == null)
+        {
+            root = new GameObject(RootName);
+            SceneManager.MoveGameObjectToScene(root, s);
+        }
+
+        Transform anterior = root.transform.Find("Mision_Auditorio");
+        if (anterior != null)
+            Object.DestroyImmediate(anterior.gameObject);
+
+        var misionRoot = new GameObject("Mision_Auditorio").transform;
+        misionRoot.SetParent(root.transform, false);
+
+        // Salida: se activa al completar las 3 piezas
+        var salida = new GameObject("Salida_Auditorio");
+        salida.transform.SetParent(misionRoot, false);
+        salida.transform.position = new Vector3(-20.6f, 1.2f, 0f);
+
+        var col = salida.AddComponent<BoxCollider>();
+        col.isTrigger = true;
+        col.center = Vector3.zero;
+        col.size = new Vector3(2.4f, 2.4f, 2.0f);
+
+        var completo = salida.AddComponent<LevelCompleteTrigger>();
+        var so = new SerializedObject(completo);
+        so.FindProperty("requiredItemId").stringValue = "";
+        so.FindProperty("nextSceneName").stringValue = "";
+        so.FindProperty("completeTitle").stringValue = "AUDITORIO COMPLETADO";
+        so.FindProperty("blockedMessage").stringValue = "";
+        so.ApplyModifiedPropertiesWithoutUndo();
+        salida.SetActive(false);
+
+        GameObject bloqueo = Buscar(s, "Ventanal_Bloqueo");
+
+        Vector3[] posiciones =
+        {
+            new Vector3(-6.2f, 0.24f, 6.5f),
+            new Vector3(5.2f, 0.24f, -9.0f),
+            new Vector3(15.6f, 0.65f, -8.5f),
+        };
+        string[] nombres = { "herramienta", "fusible", "llave" };
+
+        for (int i = 0; i < posiciones.Length; i++)
+        {
+            var go = new GameObject("Pieza_Mision_" + (i + 1));
+            go.transform.SetParent(misionRoot, false);
+            go.transform.position = posiciones[i];
+            go.transform.rotation = Quaternion.Euler(0f, i * 73f, 0f);
+
+            var box = go.AddComponent<BoxCollider>();
+            box.center = Vector3.zero;
+            box.size = new Vector3(0.5f, 0.4f, 0.5f);
+
+            var vis = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            vis.name = "Visual";
+            vis.transform.SetParent(go.transform, false);
+            vis.transform.localPosition = Vector3.zero;
+            vis.transform.localScale = new Vector3(0.45f, 0.35f, 0.45f);
+            Object.DestroyImmediate(vis.GetComponent<Collider>());
+            vis.GetComponent<MeshRenderer>().sharedMaterial = mats.lampara;
+
+            var luzGo = new GameObject("Luz_Pieza");
+            luzGo.transform.SetParent(go.transform, false);
+            luzGo.transform.localPosition = new Vector3(0f, 0.4f, 0f);
+
+            var luz = luzGo.AddComponent<Light>();
+            luz.type = LightType.Point;
+            luz.color = new Color(0.55f, 1f, 0.75f);
+            luz.intensity = 1.2f;
+            luz.range = 3.2f;
+            luz.shadows = LightShadows.None;
+
+            var mision = go.AddComponent<MisionAuditorio>();
+            mision.Configurar(nombres[i],
+                bloqueo != null ? new[] { bloqueo } : new GameObject[0],
+                new[] { salida });
+        }
+    }
+
+    static void ConfigurarMonstruo(Scene s)
+    {
+        GameObject enemigo = Buscar(s, "Enemy_Espectro");
+        if (enemigo == null)
+            return;
+
+        enemigo.SetActive(true);
+        enemigo.transform.position = new Vector3(0f, 0.07f, 10f);
+        enemigo.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
+
+        GameObject waypoints = Buscar(s, "EnemyWaypoints");
+        if (waypoints == null)
+            return;
+
+        waypoints.SetActive(true);
+        Vector3[] ruta =
+        {
+            new Vector3(0f, 0f, 10f),
+            new Vector3(4f, 0f, 5f),
+            new Vector3(-4f, 0f, 0f),
+            new Vector3(4f, 0f, -6f),
+            new Vector3(-4f, 0f, -11f),
+        };
+
+        int i = 0;
+        foreach (Transform t in waypoints.transform)
+        {
+            if (t.name.StartsWith("WP_P2"))
+            {
+                t.gameObject.SetActive(false);
+                continue;
+            }
+
+            if (i < ruta.Length)
+            {
+                t.position = ruta[i];
+                i++;
+            }
+        }
     }
 
     // ---------------------------------------------------------------- limpieza de Level_01
@@ -1153,8 +1340,8 @@ public static class Dev_SetupAuditorioUTEZ
             var luz = go.AddComponent<Light>();
             luz.type = LightType.Point;
             luz.color = new Color(1f, 0.93f, 0.80f);
-            luz.intensity = 2.6f;
-            luz.range = 12f;
+            luz.intensity = 2.0f;
+            luz.range = 10f;
             luz.shadows = LightShadows.Soft;
         }
 
@@ -1256,7 +1443,7 @@ public static class Dev_SetupAuditorioUTEZ
         CuartoAuditorio(aud, 1f, mats);
 
         // Luces dentro del auditorio techado
-        foreach (float z in new[] { -4.5f, -1.5f, 1.5f, 4.5f })
+        foreach (float z in new[] { -2.5f, 2.5f })
         {
             var go = new GameObject("Luz_Auditorio");
             go.transform.SetParent(aud, false);
@@ -1265,8 +1452,8 @@ public static class Dev_SetupAuditorioUTEZ
             var luz = go.AddComponent<Light>();
             luz.type = LightType.Point;
             luz.color = new Color(1f, 0.95f, 0.86f);
-            luz.intensity = 2.8f;
-            luz.range = 12f;
+            luz.intensity = 2.2f;
+            luz.range = 10f;
             luz.shadows = LightShadows.Soft;
         }
     }
@@ -1347,8 +1534,8 @@ public static class Dev_SetupAuditorioUTEZ
         var luz = go.AddComponent<Light>();
         luz.type = LightType.Point;
         luz.color = new Color(1f, 0.94f, 0.82f);
-        luz.intensity = 2.0f;
-        luz.range = 6f;
+        luz.intensity = 1.5f;
+        luz.range = 5.5f;
         luz.shadows = LightShadows.Soft;
     }
 
@@ -1704,13 +1891,16 @@ public static class Dev_SetupAuditorioUTEZ
 
         RenderSettings.skybox = null;
         RenderSettings.ambientMode = AmbientMode.Flat;
-        RenderSettings.ambientLight = new Color(0.10f, 0.11f, 0.13f);
-        RenderSettings.fog = false;
+        RenderSettings.ambientLight = new Color(0.035f, 0.04f, 0.05f);
+        RenderSettings.fog = true;
+        RenderSettings.fogMode = FogMode.Exponential;
+        RenderSettings.fogDensity = 0.030f;
+        RenderSettings.fogColor = new Color(0.010f, 0.012f, 0.015f);
 
         var lamparas = new GameObject("Lamparas").transform;
         lamparas.SetParent(root, false);
 
-        float[] zetas = { -Largo * 0.33f, 0f, Largo * 0.33f };
+        float[] zetas = { -Largo * 0.33f, 0f };
         float altura = Alto - 1.2f;
         int n = 0;
 
@@ -1734,8 +1924,8 @@ public static class Dev_SetupAuditorioUTEZ
             var luz = go.AddComponent<Light>();
             luz.type = LightType.Point;
             luz.color = new Color(1f, 0.95f, 0.86f);
-            luz.intensity = 3.4f;
-            luz.range = 20f;
+            luz.intensity = 2.2f;
+            luz.range = 16f;
             luz.shadows = LightShadows.Soft;
             luz.shadowStrength = 0.85f;
         }
@@ -1762,7 +1952,7 @@ public static class Dev_SetupAuditorioUTEZ
             so.FindProperty("levelId").stringValue = NivelId;
             so.FindProperty("clearRunProgressOnThisLevel").boolValue = false;
             so.FindProperty("startDifficulty").enumValueIndex =
-                System.Array.IndexOf(so.FindProperty("startDifficulty").enumNames, "Easy");
+                System.Array.IndexOf(so.FindProperty("startDifficulty").enumNames, "Medium");
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 

@@ -447,7 +447,8 @@ public class PauseMenuController : MonoBehaviour
                     objetivos.Add((false, "Regresar al estacionamiento"));
                     break;
                 case "Level_Auditorio":
-                    objetivos.Add((false, "Recorrer el auditorio (cancha, gradas y mini auditorio)"));
+                    objetivos.Add((false, "Recoge las 3 piezas del auditorio"));
+                    objetivos.Add((false, "Sal por el ventanal del corredor"));
                     break;
                 default:
                     objetivos.Add((tracker.HasKey, "Conseguir llave"));
