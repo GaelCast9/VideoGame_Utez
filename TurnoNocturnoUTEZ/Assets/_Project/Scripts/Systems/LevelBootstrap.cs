@@ -148,12 +148,12 @@ public class LevelBootstrap : MonoBehaviour
         }
 
         // (2026-11-22) nunca dejar al jugador solo: objetivo en pantalla, mapa e introducción
-        if (FindAnyObjectByType<GuiaNivel>() == null)
-        {
-            GameObject guia = new GameObject("GuiaNivel");
-            guia.AddComponent<Prologo>();
-            guia.AddComponent<GuiaNivel>();
-            guia.AddComponent<MapaNivel>();
-        }
+        // (2026-11-28) uno por uno: el CEDIM trae GuiaNivel y MapaNivel en su escena (para configurar
+        // su plano) pero no Prologo, y su introducción no salía
+        GuiaNivel existente = FindAnyObjectByType<GuiaNivel>();
+        GameObject guia = existente != null ? existente.gameObject : new GameObject("GuiaNivel");
+        if (FindAnyObjectByType<Prologo>() == null) guia.AddComponent<Prologo>();
+        if (existente == null) guia.AddComponent<GuiaNivel>();
+        if (FindAnyObjectByType<MapaNivel>() == null) guia.AddComponent<MapaNivel>();
     }
 }
