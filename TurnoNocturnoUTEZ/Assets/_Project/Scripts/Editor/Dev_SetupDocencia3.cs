@@ -37,6 +37,7 @@ public static class Dev_SetupDocencia3
         var nivel = new SerializedObject(bootstrap.GetComponent<LevelBootstrap>());
         nivel.FindProperty("levelId").stringValue = "Level_Docencia3";
         nivel.FindProperty("clearRunProgressOnThisLevel").boolValue = false;
+        nivel.FindProperty("restoreRunItems").boolValue = true;
         nivel.ApplyModifiedPropertiesWithoutUndo();
 
         var edificio = new GameObject("Evacuacion_Docencia_3").transform;
