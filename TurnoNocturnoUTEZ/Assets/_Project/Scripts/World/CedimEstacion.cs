@@ -7,6 +7,7 @@ public sealed class CedimEstacion : MonoBehaviour, IInteractable
     [SerializeField] Tipo tipo;
     [SerializeField] int circuito;
     [SerializeField] string accion;
+    public Tipo Funcion => tipo;
     public void Configurar(CedimPrototipo nivel, Tipo estacion, string texto, int sector = 0)
     {
         control = nivel;

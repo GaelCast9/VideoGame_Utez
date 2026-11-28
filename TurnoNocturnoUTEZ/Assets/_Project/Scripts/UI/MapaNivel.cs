@@ -19,11 +19,15 @@ public class MapaNivel : MonoBehaviour
 {
     public static bool Abierto { get; private set; }
 
-    struct Etiqueta
+    [System.Serializable]
+    public struct Etiqueta
     {
         public Vector3 pos;
         public string texto;
     }
+
+    [SerializeField] Etiqueta[] salasDelNivel = System.Array.Empty<Etiqueta>();
+    public void ConfigurarSalas(Etiqueta[] salas) => salasDelNivel = salas;
 
     readonly List<Etiqueta> _salas = new();
     readonly List<Vector3> _escondites = new();
@@ -76,6 +80,7 @@ public class MapaNivel : MonoBehaviour
         }
 
         _salas.Clear();
+        _salas.AddRange(salasDelNivel);
         CargadorSalas cargador = CargadorSalas.Instancia != null ? CargadorSalas.Instancia : FindAnyObjectByType<CargadorSalas>();
         if (cargador != null)
         {

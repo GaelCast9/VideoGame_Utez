@@ -24071,6 +24071,10 @@ GameObject:
   m_Component:
   - component: {fileID: 1006710670}
   - component: {fileID: 1006710669}
+  - component: {fileID: 1006710674}
+  - component: {fileID: 1006710673}
+  - component: {fileID: 1006710672}
+  - component: {fileID: 1006710671}
   m_Layer: 0
   m_Name: "CEDIM \xB7 La \xFAltima transmisi\xF3n"
   m_TagString: Untagged
@@ -24161,7 +24165,6 @@ MonoBehaviour:
     - {fileID: 1432821407}
     - {fileID: 1655273732}
   operador: {fileID: 2068055227}
-  plano: {fileID: 2800000, guid: 418886534f0342143912b9dd315a2d0a, type: 3}
   rele: {fileID: 8300000, guid: d9d7699f150f1654bbc4312a914ecf6a, type: 3}
   interfonoCorte: {fileID: 91260014}
   alTransmitir:
@@ -24198,6 +24201,99 @@ Transform:
   - {fileID: 234165991}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1006710671
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1006710668}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a5ac11cc976e418e8d13136b07e1f52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshSurface
+  m_SerializedVersion: 0
+  m_AgentTypeID: 0
+  m_CollectObjects: 2
+  m_Size: {x: 10, y: 10, z: 10}
+  m_Center: {x: 0, y: 2, z: 0}
+  m_LayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_UseGeometry: 1
+  m_DefaultArea: 0
+  m_GenerateLinks: 0
+  m_IgnoreNavMeshAgent: 1
+  m_IgnoreNavMeshObstacle: 1
+  m_OverrideTileSize: 0
+  m_TileSize: 256
+  m_OverrideVoxelSize: 0
+  m_VoxelSize: 0.1
+  m_MinRegionArea: 2
+  m_NavMeshData: {fileID: 23800000, guid: 9bc50c2243cd0fa4fb84989c6db58719, type: 2}
+  m_BuildHeightMesh: 0
+--- !u!114 &1006710672
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1006710668}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ee501ea47439e8478b5887c7d2b85ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MapaNivel
+  salasDelNivel:
+  - pos: {x: -14, y: 0, z: 9}
+    texto: 01 Corte
+  - pos: {x: 0, y: 0, z: 9}
+    texto: 03 Patronaje
+  - pos: {x: 14, y: 0, z: 9}
+    texto: "05 C\xF3mputo"
+  - pos: {x: -14, y: 0, z: -8}
+    texto: "02 Confecci\xF3n"
+  - pos: {x: 0, y: 0, z: -8}
+    texto: 04 Textiles
+  - pos: {x: 13, y: 0, z: -8}
+    texto: 06 Acabados
+  - pos: {x: 16, y: 0, z: -16}
+    texto: Vigilancia
+  - pos: {x: 24, y: 0, z: 8}
+    texto: "Ba\xF1o"
+  - pos: {x: 24, y: 0, z: -8}
+    texto: Oficina
+--- !u!114 &1006710673
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1006710668}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2de0551003580f4eb8639b8d941fb6a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelObjectiveHud
+  levelTitle: "CEDIM \u2014 La \xFAltima transmisi\xF3n"
+  lines:
+  - "Recupera la alimentaci\xF3n y transmite la orden de apertura del port\xF3n."
+  - "El Operador s\xF3lo se desplaza por los tramos energizados."
+--- !u!114 &1006710674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1006710668}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27144e016b4adc742b59ab23fa4e181c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GuiaNivel
+  primeraPista: 75
+  entrePistas: 150
 --- !u!1 &1012826744
 GameObject:
   m_ObjectHideFlags: 0

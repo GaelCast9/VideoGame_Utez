@@ -3,6 +3,8 @@ using System.Linq;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.AI;
+using Unity.AI.Navigation;
 using Object = UnityEngine.Object;
 
 public sealed class Dev_CedimPrototipo
@@ -91,8 +93,9 @@ public sealed class Dev_CedimPrototipo
         op.Configurar(torso,bi,bd,pi,pd,audio,new[]{Sonido("Impacto_Metal_2"),Sonido("Impacto_Grapadora_1")});
         var red=new CedimPrototipo.Circuito[6];
         for(int i=0;i<6;i++) red[i]=new CedimPrototipo.Circuito{activo=i!=5,luces=focos[i].ToArray(),pilotos=pilotos[i].ToArray()};
-        nivel.Configurar(red,op,AssetDatabase.LoadAssetAtPath<Texture2D>(Carpeta+"Plano.png"),Sonido("Impacto_Grapadora_2"),interfonoCorte);
+        nivel.Configurar(red,op,Sonido("Impacto_Grapadora_2"),interfonoCorte);
         GuardarRotulos();
+        ConfigurarInterfaz(nivel);
         AssetDatabase.SaveAssets();
         EditorSceneManager.SaveScene(escena,Escena,true);
         EditorSceneManager.OpenScene(Escena);
@@ -100,6 +103,50 @@ public sealed class Dev_CedimPrototipo
         if(!EditorBuildSettings.scenes.Any(s=>s.path==Escena))
             EditorBuildSettings.scenes=EditorBuildSettings.scenes.Append(new EditorBuildSettingsScene(Escena,true)).ToArray();
     }
+    public static void ConfigurarInterfaz(CedimPrototipo cedim)
+    {
+        T Componente<T>() where T : Component =>
+            cedim.TryGetComponent(out T existente) ? existente : cedim.gameObject.AddComponent<T>();
+
+        Componente<GuiaNivel>();
+        Componente<LevelObjectiveHud>().SetLines(TemaUI.NombreNivel("Level_Cedim_Prototipo"),
+            new[] { "Recupera la alimentación y transmite la orden de apertura del portón.",
+                    "El Operador sólo se desplaza por los tramos energizados." });
+
+        MapaNivel.Etiqueta Sala(string nombre, float x, float z) =>
+            new MapaNivel.Etiqueta { texto = nombre, pos = new Vector3(x, 0, z) };
+        Componente<MapaNivel>().ConfigurarSalas(new[] {
+            Sala("01 Corte",-14,9), Sala("03 Patronaje",0,9), Sala("05 Cómputo",14,9),
+            Sala("02 Confección",-14,-8), Sala("04 Textiles",0,-8), Sala("06 Acabados",13,-8),
+            Sala("Vigilancia",16,-16), Sala("Baño",24,8), Sala("Oficina",24,-8)
+        });
+
+        var superficie = Componente<NavMeshSurface>();
+        superficie.collectObjects = CollectObjects.Children;
+        superficie.useGeometry = NavMeshCollectGeometry.PhysicsColliders;
+        var plafon = cedim.transform.Find("Plafón").gameObject;
+        bool visible = plafon.activeSelf;
+        plafon.SetActive(false);
+        try { superficie.BuildNavMesh(); }
+        finally { plafon.SetActive(visible); }
+
+        // El plano común lee esta superficie al abrir el nivel. Mantener el GUID
+        // permite volver a hornearla desde el generador.
+        const string ruta = "Assets/_Project/Scenes/NavMesh_Cedim.asset";
+        var datos = superficie.navMeshData;
+        var guardados = AssetDatabase.LoadAssetAtPath<NavMeshData>(ruta);
+        if (guardados == null) AssetDatabase.CreateAsset(datos, ruta);
+        else
+        {
+            superficie.RemoveData();
+            EditorUtility.CopySerialized(datos, guardados);
+            EditorUtility.SetDirty(guardados);
+            superficie.navMeshData = guardados;
+            superficie.AddData();
+            Object.DestroyImmediate(datos);
+        }
+    }
+
     static AudioClip Sonido(string nombre)=>AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Project/Audio/SFX/"+nombre+".wav");
     Transform Grupo(string nombre)
     {

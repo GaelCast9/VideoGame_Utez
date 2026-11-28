@@ -423,7 +423,15 @@ public class PauseMenuController : MonoBehaviour
 
         // objetivos del nivel en el que estás (antes salía siempre la llave del nivel 1)
         var objetivos = new System.Collections.Generic.List<(bool, string)>();
-        if (tracker != null)
+        var cedim = levelHud != null ? levelHud.GetComponent<CedimPrototipo>() : null;
+        if (cedim != null)
+        {
+            objetivos.Add((cedim.AvisoLeido, CedimPrototipo.Instruccion(CedimEstacion.Tipo.Aviso)));
+            objetivos.Add((cedim.LineaRestablecida, CedimPrototipo.Instruccion(CedimEstacion.Tipo.Alimentacion)));
+            objetivos.Add((cedim.OrdenEnviada, CedimPrototipo.Instruccion(CedimEstacion.Tipo.Consola)));
+            objetivos.Add((false, CedimPrototipo.Instruccion(CedimEstacion.Tipo.Salida)));
+        }
+        else if (tracker != null)
         {
             switch (SceneManager.GetActiveScene().name)
             {

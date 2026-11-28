@@ -1,7 +1,7 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 public sealed class CedimPrototipo : MonoBehaviour
@@ -18,7 +18,6 @@ public sealed class CedimPrototipo : MonoBehaviour
 
     [SerializeField] Circuito[] circuitos;
     [SerializeField] CedimOperador operador;
-    [SerializeField] Texture2D plano;
     [SerializeField] AudioClip rele;
     [SerializeField] AudioSource interfonoCorte;
     float escuchaHasta;
@@ -29,18 +28,44 @@ public sealed class CedimPrototipo : MonoBehaviour
     enum Entrada { Espera, Corte, Reserva, Libre }
     Entrada entrada;
     const int GaleriaEste = 4;
-    bool aviso, alimentacion, mapa;
+    bool aviso, alimentacion;
     public float VelocidadOperador => OrdenEnviada ? 3.25f : alimentacion ? 3.0f : 2.55f;
     public bool EncuentroIniciado => entrada != Entrada.Espera;
-    string mensaje = "Lee el parte en vigilancia";
-    float mostrarHasta;
+    GameplayHud hud;
+    readonly Dictionary<CedimEstacion.Tipo, Transform> estaciones = new();
+
+    public bool AvisoLeido => aviso;
+    public bool LineaRestablecida => alimentacion;
+    public CedimEstacion.Tipo PasoActual => OrdenEnviada ? CedimEstacion.Tipo.Salida :
+        alimentacion ? CedimEstacion.Tipo.Consola : aviso ? CedimEstacion.Tipo.Alimentacion : CedimEstacion.Tipo.Aviso;
+
+    public static string Instruccion(CedimEstacion.Tipo paso)
+    {
+        switch (paso)
+        {
+            case CedimEstacion.Tipo.Aviso: return "Lee el parte en vigilancia";
+            case CedimEstacion.Tipo.Alimentacion: return "Rearma la línea en Corte 01";
+            case CedimEstacion.Tipo.Consola: return "Transmite la orden desde Cómputo 05";
+            case CedimEstacion.Tipo.Salida: return "Vuelve al estacionamiento por la salida oeste";
+            default: throw new ArgumentOutOfRangeException(nameof(paso));
+        }
+    }
+
+    public Vector3? Posicion(CedimEstacion.Tipo tipo) =>
+        estaciones.TryGetValue(tipo, out var estacion) ? estacion.position : (Vector3?)null;
+
+    void Awake()
+    {
+        foreach (var estacion in GetComponentsInChildren<CedimEstacion>())
+            if (estacion.Funcion != CedimEstacion.Tipo.Tablero)
+                estaciones.Add(estacion.Funcion, estacion.transform);
+    }
     MaterialPropertyBlock bloque;
 
-    public void Configurar(Circuito[] red, CedimOperador figura, Texture2D mapaEdificio, AudioClip clic, AudioSource interfono)
+    public void Configurar(Circuito[] red, CedimOperador figura, AudioClip clic, AudioSource interfono)
     {
         circuitos = red;
         operador = figura;
-        plano = mapaEdificio;
         rele = clic;
         interfonoCorte = interfono;
     }
@@ -57,6 +82,8 @@ public sealed class CedimPrototipo : MonoBehaviour
     }
     void Start()
     {
+        hud = FindAnyObjectByType<GameplayHud>();
+        hud.ShowLevelBanner(TemaUI.NombreNivel(gameObject.scene.name));
         bloque = new MaterialPropertyBlock();
         jugador = FindAnyObjectByType<PlayerMotor>().transform;
         for (int i = 0; i < circuitos.Length; i++) Iluminar(i);
@@ -64,8 +91,7 @@ public sealed class CedimPrototipo : MonoBehaviour
     }
     void Update()
     {
-        if (Time.timeScale <= 0) { mapa = false; return; }
-        if (Keyboard.current != null && Keyboard.current.mKey.wasPressedThisFrame || Mando.Mapa) mapa = !mapa;
+        if (Time.timeScale <= 0) return;
         EnsayarCorte();
         for (int i = 0; i < circuitos.Length; i++)
         {
@@ -190,28 +216,5 @@ public sealed class CedimPrototipo : MonoBehaviour
                 break;
         }
     }
-    void Decir(string texto) { mensaje = texto; mostrarHasta = Time.time + 7; }
-    void OnGUI()
-    {
-        if (!jugador || Time.timeScale <= 0 || InventarioUI.IsOpen) return;
-        var anterior = GUI.matrix;
-        float factor = Mathf.Min(Screen.width / 1280f, Screen.height / 720f);
-        GUI.matrix = Matrix4x4.Scale(Vector3.one * factor);
-        float w = Screen.width / factor, h = Screen.height / factor;
-        string objetivo = OrdenEnviada ? "Salida oeste" : alimentacion ? "Transmitir en Cómputo 05" : aviso ? "Rearmar Corte 01" : "Leer vigilancia";
-        GUI.Box(new Rect((w - 254) / 2, 17, 254, 32), "CEDIM   /   " + objetivo + "     [M]");
-        if (mostrarHasta > Time.time) GUI.Box(new Rect((w-630)/2,h-82,630,36), mensaje);
-        if (mapa)
-        {
-            Rect r = new Rect((w-800)/2,(h-520)/2,800,520);
-            GUI.DrawTexture(r, plano);
-            Vector3 p = jugador.position;
-            float x = r.x + (p.x + 25) * 14;
-            float y = r.y + (15 - p.z) * 14 + 12;
-            GUI.color = Color.yellow;
-            GUI.DrawTexture(new Rect(x-4,y-4,8,8), Texture2D.whiteTexture);
-            GUI.color = Color.white;
-        }
-        GUI.matrix = anterior;
-    }
+    void Decir(string texto) => hud.ShowFeedback(texto, 7f);
 }

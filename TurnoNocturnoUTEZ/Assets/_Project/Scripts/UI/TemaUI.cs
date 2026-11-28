@@ -176,6 +176,7 @@ public static class TemaUI
             case "Level_01": return "Nivel 1 — Docencia 4";
             case "Level_02": return "Nivel 2 — Apagón";
             case "Level_03": return "Nivel 3 — El estacionamiento";
+            case "Level_Cedim_Prototipo": return "CEDIM — La última transmisión";
             case "Level_Docencia3": return "Docencia 3 — El Vigilante";
             default: return escena;
         }
