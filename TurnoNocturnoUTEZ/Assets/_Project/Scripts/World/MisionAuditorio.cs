@@ -15,14 +15,32 @@ public class MisionAuditorio : MonoBehaviour, IInteractable
 
     bool _recogido;
 
+    // (2026-11-28) los contadores son de la escena: al morir y reintentar (o volver a entrar) la
+    // escena se recarga y antes seguían sumando (2/6), así que el ventanal ya no se abría
+    static UnityEngine.SceneManagement.Scene s_escena;
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void Reiniciar()
     {
         Recogidos = 0;
         Total = 0;
+        s_escena = default;
+    }
+
+    void Awake()
+    {
+        if (gameObject.scene != s_escena)
+        {
+            s_escena = gameObject.scene;
+            Recogidos = 0;
+            Total = 0;
+        }
     }
 
     void Start() => Total++;
+
+    /// <summary>Ya están todas las piezas (la pausa marca el objetivo).</summary>
+    public static bool Completa => Total > 0 && Recogidos >= Mathf.Max(3, Total);
 
     /// <summary>La usa el generador del nivel para dejar lista la pieza.</summary>
     public void Configurar(string nombre, GameObject[] desbloquear, GameObject[] activar)
