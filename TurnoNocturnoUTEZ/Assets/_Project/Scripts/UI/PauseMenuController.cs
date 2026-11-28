@@ -444,10 +444,13 @@ public class PauseMenuController : MonoBehaviour
                     objetivos.Add((false, "Salir por el acceso principal"));
                     break;
                 case "Level_03":
-                    var progreso = RunProgress.Instance;
+                    // (2026-11-28) la explanada: los cuatro edificios, después el gabinete y el portón
+                    foreach (Campana.Edificio e in Campana.Edificios)
+                    {
+                        string nota = Campana.Terminado(e.id) ? "" : Campana.Abierto(e) ? " — puerta abierta" : " — " + e.requisito.ToLowerInvariant();
+                        objetivos.Add((Campana.Terminado(e.id), "Evacuar " + e.nombre + nota));
+                    }
                     objetivos.Add((tracker.HasFuse || tracker.PowerRestored, "Traer el fusible"));
-                    objetivos.Add((progreso?.Docencia3Evacuada == true, "Completar la evacuación de Docencia 3"));
-                    objetivos.Add((progreso?.OrdenCedim == true, "Transmitir la orden de apertura desde CEDIM"));
                     objetivos.Add((tracker.PowerRestored, "Darle corriente al portón (gabinete, esquina noreste)"));
                     objetivos.Add((tracker.Escaped, "Cruzar el portón"));
                     break;

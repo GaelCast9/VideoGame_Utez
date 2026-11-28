@@ -102,10 +102,25 @@ public class MapaNivel : MonoBehaviour
         {
             // zonas del exterior (comprobadas con rayos: Lote, Andador, Terreno, Vialidad)
             _salas.Add(new Etiqueta { pos = new Vector3(0f, -0.7f, 50f), texto = "Estacionamiento" });
-            _salas.Add(new Etiqueta { pos = new Vector3(15f, 0f, 30f), texto = "Andador" });
+            _salas.Add(new Etiqueta { pos = new Vector3(14f, 0f, 35f), texto = "Andador" });
             _salas.Add(new Etiqueta { pos = new Vector3(-2f, 0f, 24f), texto = "Jardín" });
             _salas.Add(new Etiqueta { pos = new Vector3(-30f, -0.7f, 57f), texto = "Vialidad" });
         }
+        // (2026-11-28) las puertas de los edificios, con su estado, del lado de la explanada
+        foreach (BuildingPortalDoor puerta in FindObjectsByType<BuildingPortalDoor>())
+        {
+            Campana.Edificio e = puerta.Edificio;
+            if (e == null || !puerta.isActiveAndEnabled) continue;
+            string estado = puerta.EstadoActual == BuildingPortalDoor.Estado.Evacuado ? "evacuado"
+                : puerta.EstadoActual == BuildingPortalDoor.Estado.Abierta ? "abierto" : "cerrado";
+            Vector3 afuera = -puerta.transform.forward;
+            afuera.y = 0f;
+            _salas.Add(new Etiqueta { pos = puerta.transform.position + afuera.normalized * 1.8f, texto = e.nombre + " · " + estado });
+        }
+        TableroEvacuacion tablero = FindAnyObjectByType<TableroEvacuacion>();
+        if (tablero != null)
+            _salas.Add(new Etiqueta { pos = tablero.transform.position, texto = "Tablero" });
+
         ElectricalPanel gabinete = FindAnyObjectByType<ElectricalPanel>();
         if (gabinete != null && gabinete.isActiveAndEnabled)
             _salas.Add(new Etiqueta { pos = gabinete.transform.position + new Vector3(0f, -1f, -2.2f), texto = "Gabinete eléctrico" });

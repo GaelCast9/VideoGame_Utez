@@ -25,6 +25,9 @@ public static class SaveSystem
     const string KeyPending = "tn_cp_pending";
     const string KeyPersecucion = "tn_cp_vigilante_persecucion";
     const string KeyVigilantePlaca = "tn_cp_vigilante_placa";
+    // (2026-11-28) campaña con la explanada: edificios evacuados y objetos recogidos en Level_03
+    const string KeyEdificios = "tn_cp_edificios";
+    const string KeyRecogidosExplanada = "tn_cp_recogidos_l3";
 
     [Serializable]
     struct EstadoPersecucion
@@ -60,6 +63,8 @@ public static class SaveSystem
         PlayerPrefs.DeleteKey(KeyPending);
         PlayerPrefs.DeleteKey(KeyVigilantePlaca);
         PlayerPrefs.DeleteKey(KeyPersecucion);
+        PlayerPrefs.DeleteKey(KeyEdificios);
+        PlayerPrefs.DeleteKey(KeyRecogidosExplanada);
         PlayerPrefs.Save();
     }
 
@@ -69,6 +74,10 @@ public static class SaveSystem
             return;
 
         var progreso = RunProgress.Ensure();
+        // lo recogido en la explanada queda firme al guardar (el inventario guardado ya lo trae)
+        Campana.ConfirmarRecogidos();
+        PlayerPrefs.SetString(KeyEdificios, string.Join(",", progreso.Terminados));
+        PlayerPrefs.SetString(KeyRecogidosExplanada, string.Join("|", progreso.RecogidosExplanada));
         int estadoCampana = (progreso.Docencia3Evacuada ? EvacuacionDocencia3 : 0)
             | (progreso.OrdenCedim ? OrdenCedim : 0)
             | (progreso.CorrientePorton ? CorrientePorton : 0);
@@ -82,12 +91,13 @@ public static class SaveSystem
         PlayerPrefs.SetInt(KeyVigilantePlaca, vigilante != null && vigilante.PlacaActivada ? 1 : 0);
         if (vigilante != null)
         {
+            Camera camaraJugador = player.GetComponentInChildren<Camera>();
             var estado = new EstadoPersecucion
             {
                 edificioCompleto = true,
                 registroActivo = vigilante.RegistroActivo,
                 posicionVigilante = vigilante.transform.position,
-                miradaJugador = player.GetComponentInChildren<Camera>().transform.forward
+                miradaJugador = camaraJugador != null ? camaraJugador.transform.forward : player.forward
             };
             PlayerPrefs.SetString(KeyPersecucion, JsonUtility.ToJson(estado));
         }
@@ -217,10 +227,19 @@ public static class SaveSystem
         VigilanteMirada vigilante = UnityEngine.Object.FindAnyObjectByType<VigilanteMirada>();
         int estadoCampana = PlayerPrefs.GetInt(KeyCampanaCedim, 0);
         var progreso = RunProgress.Ensure();
-        progreso.Docencia3Evacuada = (estadoCampana & EvacuacionDocencia3) != 0;
-        progreso.OrdenCedim = (estadoCampana & OrdenCedim) != 0;
+        // los edificios: la lista nueva y, de las partidas de antes, los indicadores de Lalo
+        progreso.Terminados.Clear();
+        foreach (string id in PlayerPrefs.GetString(KeyEdificios, string.Empty).Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
+            progreso.Terminados.Add(id);
+        if ((estadoCampana & EvacuacionDocencia3) != 0) progreso.Docencia3Evacuada = true;
+        if ((estadoCampana & OrdenCedim) != 0) progreso.OrdenCedim = true;
         progreso.CorrientePorton = (estadoCampana & CorrientePorton) != 0;
-        progreso.RegresoDesdeCedim = false;
+        progreso.LlegadaDesde = string.Empty;
+        progreso.RecogidosExplanada.Clear();
+        progreso.RecogidosPendientes.Clear();
+        foreach (string clave in PlayerPrefs.GetString(KeyRecogidosExplanada, string.Empty).Split(new[] { '|' }, StringSplitOptions.RemoveEmptyEntries))
+            progreso.RecogidosExplanada.Add(clave);
+        Campana.QuitarRecogidosDeLaEscena();
 
         var cedim = UnityEngine.Object.FindAnyObjectByType<CedimPrototipo>();
         if (cedim) cedim.RestaurarEtapa(PlayerPrefs.GetInt(KeyEtapaCedim, 0));

@@ -4,6 +4,9 @@ using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Completa el nivel. Si nextSceneName tiene valor, pasa al siguiente (Fase 5.4).
+/// (2026-11-28) En un edificio de la campaña (<see cref="Campana"/>) la salida pide la condición
+/// de ese nivel (las válvulas, las piezas) en vez de un ítem, lo da por evacuado y regresa a la
+/// explanada, frente a su puerta.
 /// </summary>
 [RequireComponent(typeof(Collider))]
 public class LevelCompleteTrigger : MonoBehaviour
@@ -23,6 +26,7 @@ public class LevelCompleteTrigger : MonoBehaviour
     bool _completed;
     float _continueAt;
     GameObject _player;
+    Campana.Edificio _edificio;
 
     public bool IsCompleted => _completed;
 
@@ -40,7 +44,20 @@ public class LevelCompleteTrigger : MonoBehaviour
         if (motor == null)
             return;
 
-        if (!string.IsNullOrEmpty(requiredItemId))
+        // en un edificio manda su condición: con el inventario de la campaña el jugador ya trae
+        // un fusible del nivel 2, y la salida de las Poolrooms pedía uno
+        Campana.Edificio edificio = Campana.Actual;
+        if (edificio != null)
+        {
+            if (!Campana.SalidaLista(out string motivo))
+            {
+                GameplayHud hud = FindAnyObjectByType<GameplayHud>();
+                if (hud != null) hud.ShowFeedback(motivo, 3.5f);
+                SonidosJuego.Error();
+                return;
+            }
+        }
+        else if (!string.IsNullOrEmpty(requiredItemId))
         {
             Inventory inv = motor.GetComponent<Inventory>();
             bool has = inv != null && inv.HasItemId(requiredItemId);
@@ -68,6 +85,8 @@ public class LevelCompleteTrigger : MonoBehaviour
         _completed = true;
         _player = player;
         _continueAt = Time.unscaledTime + autoContinueSeconds;
+        _edificio = Campana.Actual;
+        if (_edificio != null) Campana.Terminar(_edificio.id);
         Debug.Log($"[LevelCompleteTrigger] {completeTitle} → next='{nextSceneName}'", this);
 
         Inventory inv = player.GetComponent<Inventory>();
@@ -91,7 +110,7 @@ public class LevelCompleteTrigger : MonoBehaviour
 
         Keyboard kb = Keyboard.current;
         bool continuePressed = (kb != null && (kb.eKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame)) || Mando.Aceptar;
-        bool restartPressed = kb != null && kb.rKey.wasPressedThisFrame;
+        bool restartPressed = _edificio == null && kb != null && kb.rKey.wasPressedThisFrame;
 
         if (restartPressed)
         {
@@ -100,7 +119,14 @@ public class LevelCompleteTrigger : MonoBehaviour
             return;
         }
 
-        bool auto = !string.IsNullOrEmpty(nextSceneName) && Time.unscaledTime >= _continueAt;
+        bool sigue = _edificio != null || !string.IsNullOrEmpty(nextSceneName);
+        bool auto = sigue && Time.unscaledTime >= _continueAt;
+        if (_edificio != null && (continuePressed || auto))
+        {
+            Time.timeScale = 1f;
+            Campana.VolverALaExplanada(_player != null ? _player.GetComponent<Inventory>() : null);
+            return;
+        }
         if (!string.IsNullOrEmpty(nextSceneName) && (continuePressed || auto))
         {
             Time.timeScale = 1f;
@@ -127,10 +153,13 @@ public class LevelCompleteTrigger : MonoBehaviour
         GUI.color = new Color(1f, 1f, 1f, a);
 
         var encabezado = new GUIStyle(TemaUI.Encabezado) { alignment = TextAnchor.MiddleCenter, fontSize = 18 };
-        TemaUI.ConSombra(new Rect(0f, alto * 0.36f, ancho, 28f), completeTitle.ToUpperInvariant(), encabezado);
+        string cabeza = _edificio != null
+            ? $"EDIFICIO EVACUADO  ·  {Campana.Cuantos} DE {Campana.Total}"
+            : completeTitle.ToUpperInvariant();
+        TemaUI.ConSombra(new Rect(0f, alto * 0.36f, ancho, 28f), cabeza, encabezado);
 
-        bool sigue = !string.IsNullOrEmpty(nextSceneName);
-        string siguiente = sigue ? TemaUI.NombreNivel(nextSceneName) : "Fin";
+        bool sigue = _edificio != null || !string.IsNullOrEmpty(nextSceneName);
+        string siguiente = _edificio != null ? _edificio.nombre : sigue ? TemaUI.NombreNivel(nextSceneName) : "Fin";
         var titulo = new GUIStyle(TemaUI.Titulo) { fontSize = 64, alignment = TextAnchor.MiddleCenter };
         TemaUI.ConSombra(new Rect(0f, alto * 0.36f + 34f, ancho, 90f), siguiente, titulo);
 
@@ -141,7 +170,8 @@ public class LevelCompleteTrigger : MonoBehaviour
         var nota = new GUIStyle(TemaUI.Nota) { alignment = TextAnchor.MiddleCenter };
         // texto fijo: el "completeHint" que traían las escenas se copió de nivel en nivel y nombraba
         // la escena equivocada ("→ Level_02" al salir del nivel 2)
-        string hint = sigue ? "E / Espacio: seguir ya   ·   R: repetir este nivel" : "R: repetir este nivel";
+        string hint = _edificio != null ? "E / Espacio: volver a la explanada"
+            : sigue ? "E / Espacio: seguir ya   ·   R: repetir este nivel" : "R: repetir este nivel";
         TemaUI.ConSombra(new Rect(0f, alto * 0.36f + 150f, ancho, 26f), hint, nota);
 
         GUI.color = antes;

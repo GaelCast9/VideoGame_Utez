@@ -229,11 +229,8 @@ public sealed class CedimPrototipo : MonoBehaviour
             case CedimEstacion.Tipo.Salida:
                 if (OrdenEnviada)
                 {
-                    var progreso = RunProgress.Ensure();
-                    progreso.OrdenCedim = true;
-                    progreso.RegresoDesdeCedim = true;
-                    progreso.RememberFromInventory(jugador.GetComponent<Inventory>());
-                    SceneManager.LoadScene("Level_03");
+                    // (2026-11-28) queda evacuado (la orden del CEDIM) y vuelve frente a su puerta
+                    Campana.VolverALaExplanada(jugador.GetComponent<Inventory>());
                 }
                 else Decir("Salida bloqueada. Envía la orden desde CÓMPUTO 05.");
                 break;

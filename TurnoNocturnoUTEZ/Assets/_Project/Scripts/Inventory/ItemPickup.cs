@@ -27,9 +27,30 @@ public class ItemPickup : MonoBehaviour, IInteractable
 
     public ItemDefinition Item => item;
 
+    /// <summary>
+    /// (2026-11-28) Identifica este objeto en la explanada aunque la escena se recargue: escena +
+    /// ruta en la jerarquía con el índice de cada hijo (los nombres se repiten).
+    /// </summary>
+    public string ClaveCampana
+    {
+        get
+        {
+            var sb = new System.Text.StringBuilder(gameObject.scene.name);
+            for (Transform t = transform; t != null; t = t.parent)
+                sb.Insert(gameObject.scene.name.Length, "/" + t.name + "#" + t.GetSiblingIndex());
+            return sb.ToString();
+        }
+    }
+
     // (2026-11-22) todo lo que se puede recoger brilla un poco (BrilloObjeto)
     void Start()
     {
+        // en la explanada, lo que ya recogiste en otra visita no vuelve a aparecer
+        if (Campana.EnExplanada && Campana.RecogidoEnExplanada(ClaveCampana))
+        {
+            Destroy(gameObject);
+            return;
+        }
         if (GetComponent<BrilloObjeto>() == null)
             gameObject.AddComponent<BrilloObjeto>();
     }
@@ -92,6 +113,8 @@ public class ItemPickup : MonoBehaviour, IInteractable
         // ya es del jugador: no se puede volver a tomar, pero se queda un instante en el piso
         // para que la mano llegue por él
         amount = 0;
+        if (Campana.EnExplanada)
+            Campana.AnotarRecogido(ClaveCampana);
         foreach (Collider c in GetComponentsInChildren<Collider>())
             c.enabled = false;
         Recogido?.Invoke(transform.position);

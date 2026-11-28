@@ -127,14 +127,22 @@ public class GuiaNivel : MonoBehaviour
                         : "Cruza el portón del campus";
                     destino = porton != null ? porton.transform.position : salida;
                 }
-                else if (gabinete != null && gabinete.RequiereOrdenCedim && RunProgress.Instance?.OrdenCedim != true)
+                else if (gabinete != null && gabinete.RequiereOrdenCedim && !Campana.Todos)
                 {
-                    bool evacuada = RunProgress.Instance?.Docencia3Evacuada == true;
-                    string escenaDestino = evacuada ? "Level_Cedim_Prototipo" : "Level_Docencia3";
-                    objetivo = evacuada ? "Entra al CEDIM y envía la orden del portón" : "Entra a Docencia 3 y completa la evacuación";
-                    var portal = System.Array.Find(FindObjectsByType<BuildingPortalDoor>(FindObjectsSortMode.None),
-                        puerta => puerta.EscenaDestino == escenaDestino);
-                    destino = portal != null ? portal.transform.position : (Vector3?)null;
+                    // (2026-11-28) la explanada es el lobby: el siguiente edificio abierto y su puerta
+                    Campana.Edificio sig = Campana.Siguiente();
+                    if (sig != null)
+                    {
+                        objetivo = $"Entra {sig.conArticulo} por su puerta (luz verde) · evacuados {Campana.Cuantos}/{Campana.Total}";
+                        var portal = System.Array.Find(FindObjectsByType<BuildingPortalDoor>(),
+                            puerta => puerta.EscenaDestino == sig.escena);
+                        destino = portal != null ? portal.transform.position : (Vector3?)null;
+                    }
+                    else
+                    {
+                        objetivo = $"Evacúa los edificios que faltan: {Campana.Faltantes()}";
+                        destino = null;
+                    }
                 }
                 else if (Tiene("fuse_industrial"))
                 {
@@ -175,16 +183,13 @@ public class GuiaNivel : MonoBehaviour
 
             case "Level_Poolrooms":
             {
+                // (2026-11-28) con el inventario de la campaña ya traes un fusible del nivel 2: la
+                // salida depende de las válvulas, no del fusible
                 int totalValv = Mathf.Max(3, PoolValve.TotalValves);
-                if (Tiene("fuse_industrial"))
+                if (PoolValve.ValvesActivated >= totalValv)
                 {
-                    objetivo = "Cruza la esclusa Norte para escapar de las Poolrooms";
-                    destino = salida;
-                }
-                else if (PoolValve.ValvesActivated >= totalValv)
-                {
-                    objetivo = "Esclusa abierta: recoge el Fusible Industrial en la Cámara Norte";
-                    destino = BuscarObjeto("fuse_industrial") ?? salida;
+                    objetivo = "Esclusa abierta: sal por la Cámara Norte (el fusible de repuesto está ahí)";
+                    destino = salida ?? BuscarObjeto("fuse_industrial");
                 }
                 else
                 {
@@ -206,7 +211,7 @@ public class GuiaNivel : MonoBehaviour
                 else
                 {
                     objetivo = "Sal por el ventanal del corredor (al oeste)";
-                    destino = new Vector3(-20.6f, 1.2f, 0f);
+                    destino = salida ?? new Vector3(-20.6f, 1.2f, 0f);
                 }
                 break;
             }

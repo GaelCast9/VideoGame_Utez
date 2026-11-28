@@ -82,14 +82,15 @@ public class LevelBootstrap : MonoBehaviour
                 progress.ApplyToInventory(inventory, itemCatalog);
         }
 
-        if (levelId == "Level_03")
+        // (2026-11-28) la explanada es el lobby de la campaña: al volver de un edificio apareces
+        // frente a su puerta; lo recogido en la visita anterior que no se confirmó (moriste) vuelve
+        if (levelId == Campana.EscenaExplanada)
         {
             FindAnyObjectByType<ElectricalPanel>()?.RestaurarCorrienteDeCampana();
-            if (progress.RegresoDesdeCedim)
-            {
-                progress.RegresoDesdeCedim = false;
-                if (!appliedCheckpoint) UbicarRegresoCedim();
-            }
+            Campana.DescartarPendientes();
+            if (!appliedCheckpoint && !string.IsNullOrEmpty(progress.LlegadaDesde))
+                UbicarFrenteALaPuerta(progress.LlegadaDesde);
+            progress.LlegadaDesde = string.Empty;
         }
 
         EnsureUiSystems();
@@ -97,20 +98,24 @@ public class LevelBootstrap : MonoBehaviour
         Debug.Log($"[LevelBootstrap] {levelId} listo ({startDifficulty}). checkpoint={appliedCheckpoint} legacyHide={hideGlobalObjectiveTracker} keep={keepGlobalObjectiveTracker}", this);
     }
 
-    static void UbicarRegresoCedim()
+    /// <summary>Pone al jugador frente a la puerta del edificio del que viene, de espaldas a ella.</summary>
+    static void UbicarFrenteALaPuerta(string escenaDeOrigen)
     {
-        foreach (var portal in FindObjectsByType<BuildingPortalDoor>(FindObjectsSortMode.None))
+        foreach (var portal in FindObjectsByType<BuildingPortalDoor>())
         {
-            var llegada = portal.LlegadaDesdeCedim;
-            if (!llegada) continue;
+            if (portal.EscenaDestino != escenaDeOrigen) continue;
             var player = FindAnyObjectByType<PlayerMotor>();
             if (!player || !player.TryGetComponent(out CharacterController controller)) return;
+            Vector3 punto = portal.PuntoDeLlegada(out Vector3 mirar);
             controller.enabled = false;
-            player.transform.position = llegada.position;
+            player.transform.position = punto + Vector3.up * 0.05f;
             controller.enabled = true;
-            player.GetComponent<PlayerLook>().RestaurarMirada(llegada.forward);
+            PlayerLook look = player.GetComponent<PlayerLook>();
+            if (look != null) look.RestaurarMirada(mirar);
+            Debug.Log($"[LevelBootstrap] Regreso desde {escenaDeOrigen}: frente a {portal.name} {punto}.");
             return;
         }
+        Debug.LogWarning($"[LevelBootstrap] No hay puerta hacia {escenaDeOrigen} en la explanada: el jugador queda en el inicio.");
     }
 
     void ShowEnterLevelBanner()

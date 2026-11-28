@@ -187,20 +187,37 @@ public class Prologo : MonoBehaviour
                 break;
 
             case "Level_03":
+                PaginasExplanada(p);
+                break;
+            case "Level_Cedim_Prototipo":
                 p.Add(new Pagina
                 {
-                    encabezado = "NIVEL 3",
-                    titulo = "El estacionamiento",
-                    cuerpo = "Por fin afuera. Pero el portón del campus sigue sin corriente, y la entidad salió detrás de ti.",
+                    encabezado = "CEDIM  ·  UTEZ",
+                    titulo = "La última transmisión",
+                    cuerpo = "El centro de cómputo quedó en reserva. El Operador solo se mueve por los tramos con corriente: si cortas un circuito, se detiene donde se apaga la luz.",
+                    nota = "Los pilotos de cada tramo avisan: verde con corriente, rojo sin corriente y ámbar cuando está por cambiar.",
                 });
                 p.Add(new Pagina
                 {
                     encabezado = "TU OBJETIVO",
-                    titulo = "Abre el portón",
-                    cuerpo = FindAnyObjectByType<ElectricalPanel>()?.RequiereOrdenCedim == true
-                        ? "Evacúa Docencia 3 para acceder al CEDIM. Envía desde allí la orden de apertura. Luego inserta el fusible en el gabinete de la esquina noreste."
-                        : "Mete el fusible en el gabinete eléctrico de la esquina noreste del estacionamiento. El portón tarda en abrir y su motor hace ruido: la entidad lo va a oír.",
-                    nota = "Escóndete en un contenedor de basura o entre los coches mientras abre, y crúzalo en cuanto puedas.",
+                    titulo = "Transmite la orden",
+                    cuerpo = "Lee el parte en vigilancia, rearma la línea en Corte 01 y transmite la orden de evacuación desde Cómputo 05. Después sal por la galería oeste.",
+                    nota = "Al salir vuelves a la explanada, frente a la puerta del CEDIM.",
+                });
+                break;
+            case "Level_Auditorio":
+                p.Add(new Pagina
+                {
+                    encabezado = "AUDITORIO  ·  UTEZ",
+                    titulo = "La cancha a oscuras",
+                    cuerpo = "La cancha, las gradas y el mini auditorio se quedaron sin luz. El Espectro patrulla el salón y oye cada paso sobre la duela.",
+                });
+                p.Add(new Pagina
+                {
+                    encabezado = "TU OBJETIVO",
+                    titulo = "Recoge las 3 piezas",
+                    cuerpo = "Hay tres piezas repartidas por el auditorio (brillan). Con las tres se abre el ventanal del corredor, al oeste: sal por ahí.",
+                    nota = "Hay casilleros en el salón, el corredor y los cuartos del auditorio. Al salir vuelves a la explanada.",
                 });
                 break;
 
@@ -210,7 +227,7 @@ public class Prologo : MonoBehaviour
                     encabezado = "DOCENCIA 3  ·  UTEZ",
                     titulo = "El Vigilante",
                     cuerpo = "Al darle la espalda, oirás sus pasos. Vuélvete y míralo para que se quede quieto. Si te alcanza, termina la partida.",
-                    nota = "Registra tu paso en el aula 101 y activa el control del laboratorio superior para habilitar las salidas. Vigílalo mientras retrocedes hacia la salida.",
+                    nota = "Registra tu paso en el aula 101 y activa el control del laboratorio superior para habilitar las salidas. Vigílalo mientras retrocedes hacia la salida. Escondido no te encuentra; al salir vuelves a la explanada.",
                 });
                 break;
 
@@ -225,12 +242,69 @@ public class Prologo : MonoBehaviour
                 {
                     encabezado = "TU OBJETIVO",
                     titulo = "Abre las 3 válvulas",
-                    cuerpo = "Explora las alas Oeste, Este y el Santuario Norte para girar las 3 válvulas hidráulicas en lo seco. Al activarlas todas se abrirá la esclusa láser del Fusible Industrial y la salida Norte.",
+                    cuerpo = "Explora las alas Oeste, Este y el Santuario Norte para girar las 3 válvulas hidráulicas en lo seco. Al activarlas todas se abrirá la esclusa láser de la Cámara Norte: ahí está la salida (y un fusible de repuesto).",
                     nota = "El agua es tu refugio: si la araña te persigue en lo seco, salta al agua para obligarla a subir al techo y marcharse a otra ala.",
                 });
                 break;
         }
         return p;
+    }
+
+    /// <summary>
+    /// (2026-11-28) La explanada es el lobby: la primera vez explica la campaña; al volver de un
+    /// edificio, una tarjeta con lo evacuado y lo que se abrió.
+    /// </summary>
+    static void PaginasExplanada(List<Pagina> p)
+    {
+        int n = Campana.Cuantos, total = Campana.Total;
+        if (n == 0)
+        {
+            p.Add(new Pagina
+            {
+                encabezado = "NIVEL 3",
+                titulo = "La explanada",
+                cuerpo = "Por fin afuera. Pero el portón del campus no abre: necesita corriente y el reporte de evacuación de cada edificio. La entidad salió detrás de ti.",
+            });
+            p.Add(new Pagina
+            {
+                encabezado = "TU OBJETIVO",
+                titulo = "Evacúa los edificios",
+                cuerpo = "En el andador y en la malla del este están las puertas de Docencia 3, el Auditorio, el CEDIM y las Poolrooms. Termina cada uno y vuelves aquí, frente a su puerta. Con los cuatro evacuados, mete el fusible en el gabinete de la esquina noreste y cruza el portón.",
+                nota = "La luz sobre cada puerta dice si está abierta (verde), cerrada (roja) o ya evacuada (blanca). El tablero del andador y el mapa (M) marcan el avance.",
+            });
+            return;
+        }
+
+        Campana.Edificio ultimo = Campana.PorId(RunProgress.Ensure().UltimoTerminado);
+        string titulo = ultimo != null ? ultimo.evacuado : "De vuelta en la explanada";
+        if (Campana.Todos)
+        {
+            p.Add(new Pagina
+            {
+                encabezado = $"{total} DE {total} EDIFICIOS EVACUADOS",
+                titulo = titulo,
+                cuerpo = "El tablero ya reporta todos los edificios. Mete el fusible en el gabinete eléctrico de la esquina noreste y cruza el portón cuando abra.",
+                nota = "El motor del portón hace ruido: escóndete en un contenedor o entre los coches mientras abre.",
+            });
+            return;
+        }
+
+        var abiertos = new List<string>();
+        foreach (Campana.Edificio e in Campana.Edificios)
+            if (!Campana.Terminado(e.id) && Campana.Abierto(e)) abiertos.Add(e.nombre);
+        var cerrados = new List<string>();
+        foreach (Campana.Edificio e in Campana.Edificios)
+            if (!Campana.Terminado(e.id) && !Campana.Abierto(e)) cerrados.Add(e.nombre + " (" + e.requisito.ToLowerInvariant() + ")");
+
+        p.Add(new Pagina
+        {
+            encabezado = $"{n} DE {total} EDIFICIOS EVACUADOS",
+            titulo = titulo,
+            cuerpo = abiertos.Count > 0
+                ? "Puertas abiertas: " + string.Join(", ", abiertos) + "."
+                : "Faltan: " + Campana.Faltantes() + ".",
+            nota = cerrados.Count > 0 ? "Siguen cerradas: " + string.Join("; ", cerrados) + "." : "Las puertas con luz verde están abiertas.",
+        });
     }
 
     // ------------------------------------------------------------------ dibujo
