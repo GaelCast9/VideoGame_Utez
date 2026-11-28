@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Mat_Aud_CanchaMadera
-  m_Shader: {fileID: 4800000, guid: 933532a4fcc9baf4fa0491de14d08ed7, type: 3}
+  m_Shader: {fileID: 4800000, guid: 99dfa4fba8653f14e91f2b33f747c843, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -17,8 +17,7 @@ Material:
   m_EnableInstancingVariants: 1
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
-  stringTagMap:
-    RenderType: Opaque
+  stringTagMap: {}
   disabledShaderPasses:
   - MOTIONVECTORS
   m_LockedProperties: 
@@ -31,6 +30,10 @@ Material:
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
         m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DescascaradoTex:
+        m_Texture: {fileID: 2800000, guid: bf09593456f25d4499999c9c4db044c7, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _DetailAlbedoMap:
@@ -55,6 +58,10 @@ Material:
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
         m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MugreTex:
+        m_Texture: {fileID: 2800000, guid: 384f27a642f839643b1a638ed58a50f4, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _OcclusionMap:
@@ -84,6 +91,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _AddPrecomputedVelocity: 0
+    - _Agua: 0.3
     - _AlphaClip: 0
     - _AlphaToMask: 0
     - _Blend: 0
@@ -97,17 +105,32 @@ Material:
     - _DetailNormalMapScale: 1
     - _DstBlend: 0
     - _DstBlendAlpha: 0
+    - _EmisionSucia: 0.35
+    - _Envejecido: 0.55
     - _EnvironmentReflections: 1
+    - _Escala: 4
+    - _Escurrido: 0.25
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
+    - _Grietas: 0.35
+    - _Humedad: 0.45
+    - _Local: 0
     - _Metallic: 0
+    - _Mugre: 0.3
     - _OcclusionStrength: 1
+    - _Oxido: 0.15
     - _Parallax: 0.005
+    - _Pelado: 0.08
+    - _PeladoAbajo: 0.5
+    - _Polvo: 0.3
+    - _Protege: 1
     - _QueueOffset: 0
     - _ReceiveShadows: 1
+    - _Relieve: 1
     - _ScreenSpaceReflections: 1
     - _ScreenSpaceReflectionsContributeTransparent: 1
+    - _Semilla: 11
     - _Smoothness: 0.52
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
@@ -120,6 +143,11 @@ Material:
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _ColorAgua: {r: 0.72, g: 0.58, b: 0.38, a: 1}
+    - _ColorMugre: {r: 0.6, g: 0.52, b: 0.42, a: 1}
+    - _ColorOxido: {r: 0.42, g: 0.2, b: 0.08, a: 1}
+    - _ColorPolvo: {r: 0.52, g: 0.5, b: 0.46, a: 1}
+    - _ColorSustrato: {r: 0.47, g: 0.46, b: 0.43, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []

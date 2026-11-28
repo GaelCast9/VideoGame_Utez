@@ -110,6 +110,7 @@ public static class Dev_SetupAuditorioUTEZ
         public Material cancha, linea, tablero, aro, grada, puerta;
         public Material corPiso, corMuro, corTecho, cristal;
         public Material pantalla;
+        public Material sangre;
     }
 
     // ---------------------------------------------------------------- PASO 1
@@ -149,6 +150,7 @@ public static class Dev_SetupAuditorioUTEZ
         ConstruirGradas(escena, mats);
         ConstruirCorredor(escena, mats);
         ConstruirAuditorioPequeno(escena, mats);
+        ConstruirSuciedadYSangre(escena, mats);
         HornearNavMesh(escena);
         DesactivarOclusion();
 
@@ -365,6 +367,88 @@ public static class Dev_SetupAuditorioUTEZ
         Debug.Log($"[AuditorioUTEZ] Texturas uniformadas en {piezas} piezas (posiciones intactas).");
     }
 
+    // ---------------------------------------------------------------- suciedad y sangre
+    [MenuItem("Tools/TurnoNocturno/Auditorio UTEZ/Piezas/Suciedad y sangre", priority = 111)]
+    public static void RehacerSuciedadYSangre()
+    {
+        if (Application.isPlaying)
+        {
+            Debug.LogError("[AuditorioUTEZ] Sal de Play Mode antes de aplicar suciedad y sangre.");
+            return;
+        }
+
+        if (!File.Exists(Nivel))
+        {
+            Debug.LogError($"[AuditorioUTEZ] No existe {Nivel}. Corre primero 'Reconstruir auditorio (todo)'.");
+            return;
+        }
+
+        GuardarEscenasAbiertas();
+
+        Scene escena = EditorSceneManager.OpenScene(Nivel, OpenSceneMode.Single);
+        Mats mats = CrearMateriales();
+        ConstruirSuciedadYSangre(escena, mats);
+
+        EditorSceneManager.MarkSceneDirty(escena);
+        EditorSceneManager.SaveScene(escena);
+
+        Debug.Log("[AuditorioUTEZ] Suciedad y sangre aplicadas (materiales y manchas).");
+    }
+
+    static void ConstruirSuciedadYSangre(Scene s, Mats mats)
+    {
+        GameObject root = Buscar(s, RootName);
+        if (root == null)
+        {
+            root = new GameObject(RootName);
+            SceneManager.MoveGameObjectToScene(root, s);
+        }
+
+        Transform anterior = root.transform.Find("Suciedad_Sangre");
+        if (anterior != null)
+            Object.DestroyImmediate(anterior.gameObject);
+
+        var decals = new GameObject("Suciedad_Sangre").transform;
+        decals.SetParent(root.transform, false);
+
+        // Manchas en el piso (y = 0.06 sobre el piso, 0.47 sobre la plataforma)
+        (Vector3 pos, float yaw, float size)[] piso =
+        {
+            (new Vector3(-3.2f, 0.06f, 6.5f), 20f, 2.6f),
+            (new Vector3(4.5f, 0.06f, -3.0f), -35f, 2.2f),
+            (new Vector3(-1.0f, 0.06f, -8.5f), 70f, 3.0f),
+            (new Vector3(2.0f, 0.06f, 0.5f), 45f, 1.6f),
+            (new Vector3(-12.0f, 0.06f, -2.0f), 110f, 2.4f),
+            (new Vector3(10.8f, 0.47f, 1.5f), 15f, 2.0f),
+        };
+
+        foreach (var p in piso)
+            Sangre(decals, p.pos, Quaternion.Euler(90f, p.yaw, 0f), p.size, mats.sangre);
+
+        // Manchas en los muros
+        (Vector3 pos, float yaw, float size)[] pared =
+        {
+            (new Vector3(-17.44f, 1.30f, -8.0f), 90f, 1.8f),
+            (new Vector3(17.44f, 1.60f, 8.0f), -90f, 2.0f),
+            (new Vector3(-17.44f, 1.10f, 2.0f), 90f, 1.4f),
+        };
+
+        foreach (var p in pared)
+            Sangre(decals, p.pos, Quaternion.Euler(0f, p.yaw, 0f), p.size, mats.sangre);
+    }
+
+    static void Sangre(Transform padre, Vector3 pos, Quaternion rot, float tam, Material material)
+    {
+        var go = GameObject.CreatePrimitive(PrimitiveType.Quad);
+        go.name = "Mancha_Sangre";
+        Object.DestroyImmediate(go.GetComponent<Collider>());
+        go.transform.SetParent(padre, false);
+        go.transform.position = pos;
+        go.transform.rotation = rot;
+        go.transform.localScale = new Vector3(tam, tam, 1f);
+        go.GetComponent<MeshRenderer>().sharedMaterial = material;
+    }
+
     // ---------------------------------------------------------------- limpieza de Level_01
     static void LimpiarEscenaBase(Scene s)
     {
@@ -427,6 +511,9 @@ public static class Dev_SetupAuditorioUTEZ
 
             // Pantalla del auditorio pequeño
             pantalla = MatSolido("Mat_Aud_Pantalla", new Color(0.05f, 0.05f, 0.06f), 0.15f),
+
+            // Manchas de sangre (textura que ya existe del monstruo)
+            sangre = MatSangre(),
         };
 
         // La lámpara que ya existe en las aulas (si no está, una blanca mate)
@@ -461,6 +548,7 @@ public static class Dev_SetupAuditorioUTEZ
             m.SetFloat("_BumpScale", 1f);
         }
 
+        AplicarDeterioro(m, 0.55f, Semilla(nombre));
         EditorUtility.SetDirty(m);
         return m;
     }
@@ -481,6 +569,7 @@ public static class Dev_SetupAuditorioUTEZ
             m.SetTextureScale("_BaseMap", new Vector2(1f, 1f));
         }
 
+        AplicarDeterioro(m, 0.30f, 11f);
         EditorUtility.SetDirty(m);
         return m;
     }
@@ -513,6 +602,71 @@ public static class Dev_SetupAuditorioUTEZ
         m.enableInstancing = true;
         EditorUtility.SetDirty(m);
         return m;
+    }
+
+    static Material MatSangre()
+    {
+        Material m = MaterialNuevo("Mat_Aud_Sangre");
+        m.SetColor("_BaseColor", new Color(0.38f, 0.02f, 0.015f, 1f));
+        m.SetFloat("_Smoothness", 0.30f);
+        m.SetFloat("_Metallic", 0f);
+        m.SetFloat("_Surface", 1f);
+        m.SetFloat("_Blend", 0f);
+        m.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha);
+        m.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+        m.SetInt("_ZWrite", 0);
+        m.SetFloat("_Cull", 0f);
+        m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+        m.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent;
+        m.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(Arte + "Textures/Personajes/Mancha_Sangre.png"));
+        m.enableInstancing = true;
+        EditorUtility.SetDirty(m);
+        return m;
+    }
+
+    /// <summary>Pone el shader de deterioro del juego (mugre, pintura caída, humedad, óxido).</summary>
+    static void AplicarDeterioro(Material m, float mugre, float semilla)
+    {
+        Shader sh = Shader.Find("TurnoNocturno/Deterioro");
+        if (sh == null)
+        {
+            Debug.LogWarning("[AuditorioUTEZ] Falta el shader TurnoNocturno/Deterioro.");
+            return;
+        }
+
+        m.shader = sh;
+        m.SetTexture("_DescascaradoTex", AssetDatabase.LoadAssetAtPath<Texture2D>(Arte + "Terror/Textures/T_Terror_Descascarado.png"));
+        m.SetTexture("_MugreTex", AssetDatabase.LoadAssetAtPath<Texture2D>(Arte + "Terror/Textures/T_Terror_Mugre.png"));
+        m.SetFloat("_Escala", 4f);
+        m.SetFloat("_Local", 0f);
+        m.SetFloat("_Semilla", semilla);
+        m.SetFloat("_Envejecido", 0.55f);
+        m.SetFloat("_Pelado", mugre > 0.4f ? 0.18f : 0.08f);
+        m.SetFloat("_PeladoAbajo", 0.50f);
+        m.SetColor("_ColorSustrato", new Color(0.47f, 0.46f, 0.43f));
+        m.SetFloat("_Grietas", 0.35f);
+        m.SetFloat("_Relieve", 1f);
+        m.SetFloat("_Mugre", mugre);
+        m.SetColor("_ColorMugre", new Color(0.60f, 0.52f, 0.42f));
+        m.SetFloat("_Escurrido", 0.25f);
+        m.SetFloat("_Agua", 0.30f);
+        m.SetColor("_ColorAgua", new Color(0.72f, 0.58f, 0.38f));
+        m.SetFloat("_Humedad", 0.45f);
+        m.SetFloat("_Polvo", 0.30f);
+        m.SetColor("_ColorPolvo", new Color(0.52f, 0.50f, 0.46f));
+        m.SetFloat("_Oxido", 0.15f);
+        m.SetColor("_ColorOxido", new Color(0.42f, 0.20f, 0.08f));
+        m.SetFloat("_Protege", 1f);
+        m.SetFloat("_EmisionSucia", 0.35f);
+        EditorUtility.SetDirty(m);
+    }
+
+    static float Semilla(string texto)
+    {
+        int h = 17;
+        foreach (char c in texto)
+            h = h * 31 + c;
+        return Mathf.Abs(h % 97);
     }
 
     static Material MaterialNuevo(string nombre, bool unlit = false)
