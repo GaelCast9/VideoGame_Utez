@@ -853,7 +853,9 @@ public static class Dev_SetupAuditorioUTEZ
         m.SetFloat("_Smoothness", 0.92f);
         m.SetFloat("_Surface", 1f);                                   // transparente
         m.SetFloat("_Blend", 0f);
-        m.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha);
+        // (2026-11-28) como lo deja URP al validar (alfa que conserva el especular)
+        m.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.One);
+        m.EnableKeyword("_ALPHAPREMULTIPLY_ON");
         m.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
         m.SetInt("_ZWrite", 0);
         m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
@@ -871,7 +873,8 @@ public static class Dev_SetupAuditorioUTEZ
         m.SetFloat("_Metallic", 0f);
         m.SetFloat("_Surface", 1f);
         m.SetFloat("_Blend", 0f);
-        m.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha);
+        m.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.One);   // (2026-11-28) ver MatCristal
+        m.EnableKeyword("_ALPHAPREMULTIPLY_ON");
         m.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
         m.SetInt("_ZWrite", 0);
         m.SetFloat("_Cull", 0f);
@@ -892,6 +895,8 @@ public static class Dev_SetupAuditorioUTEZ
         m.SetFloat("_Metallic", 0.15f);
         m.SetColor("_EmissionColor", new Color(0.10f, 0.55f, 0.25f) * 0.55f);
         m.EnableKeyword("_EMISSION");
+        // (2026-11-28) sin esto la marca "emisión negra" hace que URP apague _EMISSION al reimportar
+        m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
         m.enableInstancing = true;
         EditorUtility.SetDirty(m);
         return m;

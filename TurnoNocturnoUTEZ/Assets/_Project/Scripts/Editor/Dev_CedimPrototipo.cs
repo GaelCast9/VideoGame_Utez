@@ -204,6 +204,7 @@ public sealed class Dev_CedimPrototipo
         carbon=Mat("Caucho",new Color(.10f,.12f,.13f)); rotulo=Mat("Azul petróleo",new Color(.065f,.18f,.19f));
         verde=Mat("Evacuación",new Color(.10f,.38f,.23f)); rojo=Mat("Laca bermellón",new Color(.64f,.14f,.095f));
         piloto=Mat("Piloto",Color.white); piloto.EnableKeyword("_EMISSION"); piloto.SetColor("_EmissionColor",Color.white*.65f);
+        piloto.globalIlluminationFlags=MaterialGlobalIlluminationFlags.RealtimeEmissive; // (2026-11-28) si no, URP apaga _EMISSION al reimportar
         formas=new CedimModelos(new[]{lona,metal,laton,granate,hilo,carbon});
     }
     Material Mat(string nombre,Color c,string textura=null,float brillo=.24f,float met=0)
@@ -296,6 +297,7 @@ public sealed class Dev_CedimPrototipo
         m.SetFloat("_AlphaClip",1);m.SetFloat("_Cutoff",.34f);m.EnableKeyword("_ALPHATEST_ON");
         m.renderQueue=2450;m.SetOverrideTag("RenderType","TransparentCutout");
         m.EnableKeyword("_EMISSION");m.SetColor("_EmissionColor",new Color(.31f,.31f,.26f));
+        m.globalIlluminationFlags=MaterialGlobalIlluminationFlags.RealtimeEmissive; // (2026-11-28) ver Piloto
         var mesh=AssetDatabase.LoadAssetAtPath<Mesh>(Carpeta+"Senaletica.asset");
         if(!mesh){mesh=new Mesh();AssetDatabase.CreateAsset(mesh,Carpeta+"Senaletica.asset");}
         mesh.Clear();mesh.SetVertices(letras);mesh.SetUVs(0,coordenadas);mesh.SetTriangles(indices,0);mesh.RecalculateNormals();mesh.RecalculateBounds();

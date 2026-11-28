@@ -39,6 +39,7 @@ public sealed class VigilanteMirada : MonoBehaviour
     bool _atrapado;
     float _paso;
     PuertaSala _puertaEnMovimiento;
+    PlayerHideController _escondite;
 
     public void Configurar(Transform destino, GameObject bloqueo, Renderer cuerpo, Material material,
         Transform puerta, Transform visual, Renderer luz)
@@ -56,6 +57,7 @@ public sealed class VigilanteMirada : MonoBehaviour
     {
         var motor = FindAnyObjectByType<PlayerMotor>();
         _jugador = motor.GetComponent<CharacterController>();
+        _escondite = motor.GetComponent<PlayerHideController>();
         _camara = motor.GetComponentInChildren<Camera>();
         _agente = gameObject.AddComponent<NavMeshAgent>();
         _agente.speed = velocidad;
@@ -94,6 +96,13 @@ public sealed class VigilanteMirada : MonoBehaviour
                 ActivarPlaca();
                 SonidosJuego.Confirmar();
             }
+        }
+
+        // (2026-11-28) escondido no sabe dónde estás: se queda quieto hasta que salgas
+        if (_escondite != null && _escondite.IsHidden)
+        {
+            Detener();
+            return;
         }
 
         Vector3 torso = transform.position + Vector3.up * 1.35f;

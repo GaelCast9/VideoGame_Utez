@@ -37,7 +37,13 @@ public class MisionAuditorio : MonoBehaviour, IInteractable
         }
     }
 
-    void Start() => Total++;
+    void Start()
+    {
+        Total++;
+        // (2026-11-28) brillan como todo lo que se puede recoger
+        if (GetComponent<BrilloObjeto>() == null)
+            gameObject.AddComponent<BrilloObjeto>();
+    }
 
     /// <summary>Ya están todas las piezas (la pausa marca el objetivo).</summary>
     public static bool Completa => Total > 0 && Recogidos >= Mathf.Max(3, Total);
