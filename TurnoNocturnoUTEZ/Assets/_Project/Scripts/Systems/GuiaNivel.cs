@@ -127,6 +127,15 @@ public class GuiaNivel : MonoBehaviour
                         : "Cruza el portón del campus";
                     destino = porton != null ? porton.transform.position : salida;
                 }
+                else if (gabinete != null && gabinete.RequiereOrdenCedim && RunProgress.Instance?.OrdenCedim != true)
+                {
+                    bool evacuada = RunProgress.Instance?.Docencia3Evacuada == true;
+                    string escenaDestino = evacuada ? "Level_Cedim_Prototipo" : "Level_Docencia3";
+                    objetivo = evacuada ? "Entra al CEDIM y envía la orden del portón" : "Entra a Docencia 3 y completa la evacuación";
+                    var portal = System.Array.Find(FindObjectsByType<BuildingPortalDoor>(FindObjectsSortMode.None),
+                        puerta => puerta.EscenaDestino == escenaDestino);
+                    destino = portal != null ? portal.transform.position : (Vector3?)null;
+                }
                 else if (Tiene("fuse_industrial"))
                 {
                     objetivo = "Mete el fusible en el gabinete eléctrico (esquina noreste del estacionamiento)";

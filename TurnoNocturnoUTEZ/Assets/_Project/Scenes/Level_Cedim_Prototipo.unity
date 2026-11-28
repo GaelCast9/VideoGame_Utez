@@ -24075,6 +24075,7 @@ GameObject:
   - component: {fileID: 1006710673}
   - component: {fileID: 1006710672}
   - component: {fileID: 1006710671}
+  - component: {fileID: 1006710675}
   m_Layer: 0
   m_Name: "CEDIM \xB7 La \xFAltima transmisi\xF3n"
   m_TagString: Untagged
@@ -24294,6 +24295,44 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GuiaNivel
   primeraPista: 75
   entrePistas: 150
+--- !u!114 &1006710675
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1006710668}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bab4d862ce52ea44a3dbd6fa80c664d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelBootstrap
+  levelId: Level_Cedim_Prototipo
+  startDifficulty: 0
+  disableDynamicEscalation: 1
+  objectiveHud: {fileID: 1006710673}
+  hideGlobalObjectiveTracker: 1
+  keepGlobalObjectiveTracker: 0
+  clearRunProgressOnThisLevel: 0
+  restoreRunItems: 1
+  itemCatalog:
+  - {fileID: 11400000, guid: eedd5a1925521ad4daa633180b6657f3, type: 2}
+  - {fileID: 11400000, guid: c8dfa84adf03d244ea70d73e3ac60d05, type: 2}
+  - {fileID: 11400000, guid: 2784d75853e8d0e4fa73013095deb0fe, type: 2}
+  - {fileID: 11400000, guid: bd53d26c0edbf804193243474010fba0, type: 2}
+  - {fileID: 11400000, guid: 10ee40cf602b7e4498eca2bff0144f1e, type: 2}
+  - {fileID: 11400000, guid: 45b97047bd411e84386e3b96ab43e866, type: 2}
+  - {fileID: 11400000, guid: 9f0f5439401379a48b51de7bc54b49c9, type: 2}
+  - {fileID: 11400000, guid: 0ff09ba350b12c840bfc36e7c2447481, type: 2}
+  - {fileID: 11400000, guid: 15f99db51b33c8d4b958e459011f5562, type: 2}
+  - {fileID: 11400000, guid: d2b260d38ae25eb4bae7138cb56dee49, type: 2}
+  - {fileID: 11400000, guid: edf29bf1e8960df4bb7b4415749d0435, type: 2}
+  - {fileID: 11400000, guid: 7ca8d0c6dee01814caefd85b3eefbb9a, type: 2}
+  - {fileID: 11400000, guid: 60ec11361c31a1b40a8d0d14c51159c6, type: 2}
+  - {fileID: 11400000, guid: 71629ed7430541b4ab7494e92ce2db95, type: 2}
+  - {fileID: 11400000, guid: 0217c6078cb5ebc43aba3cbc3e851c60, type: 2}
+  showLevelBanner: 1
+  levelBannerSeconds: 2.8
 --- !u!1 &1012826744
 GameObject:
   m_ObjectHideFlags: 0

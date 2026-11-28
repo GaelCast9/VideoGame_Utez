@@ -204,7 +204,7 @@ public static class Dev_SetupDocencia3
         luz.range = alcance;
     }
 
-    static Transform CrearPortal(Transform padre, string nombre, Vector3 posicion, string destino,
+    internal static Transform CrearPortal(Transform padre, string nombre, Vector3 posicion, string destino,
         string prompt, string letrero, float giro = 0)
     {
         var portal = new GameObject(nombre).transform;

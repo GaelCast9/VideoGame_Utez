@@ -36,6 +36,22 @@ public sealed class CedimPrototipo : MonoBehaviour
 
     public bool AvisoLeido => aviso;
     public bool LineaRestablecida => alimentacion;
+    public int EtapaGuardada => OrdenEnviada ? 3 : alimentacion ? 2 : aviso ? 1 : 0;
+
+    public void RestaurarEtapa(int etapa)
+    {
+        aviso = etapa >= 1;
+        alimentacion = etapa >= 2;
+        OrdenEnviada = etapa >= 3;
+        if (!alimentacion) return;
+
+        entrada = Entrada.Libre;
+        for (int i = 0; i < circuitos.Length; i++)
+        {
+            circuitos[i].activo = true;
+            if (bloque != null) Iluminar(i);
+        }
+    }
     public CedimEstacion.Tipo PasoActual => OrdenEnviada ? CedimEstacion.Tipo.Salida :
         alimentacion ? CedimEstacion.Tipo.Consola : aviso ? CedimEstacion.Tipo.Alimentacion : CedimEstacion.Tipo.Aviso;
 
@@ -83,7 +99,7 @@ public sealed class CedimPrototipo : MonoBehaviour
     void Start()
     {
         hud = FindAnyObjectByType<GameplayHud>();
-        hud.ShowLevelBanner(TemaUI.NombreNivel(gameObject.scene.name));
+
         bloque = new MaterialPropertyBlock();
         jugador = FindAnyObjectByType<PlayerMotor>().transform;
         for (int i = 0; i < circuitos.Length; i++) Iluminar(i);
@@ -211,7 +227,14 @@ public sealed class CedimPrototipo : MonoBehaviour
                 Decir("Evacuación activa. Los cortes duran 6 s. Salida OESTE al final de la galería.");
                 break;
             case CedimEstacion.Tipo.Salida:
-                if (OrdenEnviada) SceneManager.LoadScene("Level_03");
+                if (OrdenEnviada)
+                {
+                    var progreso = RunProgress.Ensure();
+                    progreso.OrdenCedim = true;
+                    progreso.RegresoDesdeCedim = true;
+                    progreso.RememberFromInventory(jugador.GetComponent<Inventory>());
+                    SceneManager.LoadScene("Level_03");
+                }
                 else Decir("Salida bloqueada. Envía la orden desde CÓMPUTO 05.");
                 break;
         }

@@ -98,11 +98,53 @@ public sealed class Dev_CedimPrototipo
         ConfigurarInterfaz(nivel);
         AssetDatabase.SaveAssets();
         EditorSceneManager.SaveScene(escena,Escena,true);
+        InstalarAcceso();
         EditorSceneManager.OpenScene(Escena);
         // Permite reintentar con el director común, que carga por buildIndex.
         if(!EditorBuildSettings.scenes.Any(s=>s.path==Escena))
             EditorBuildSettings.scenes=EditorBuildSettings.scenes.Append(new EditorBuildSettingsScene(Escena,true)).ToArray();
     }
+    const string Exterior = "Assets/_Project/Scenes/Level_03.unity";
+
+    public static void InstalarAcceso()
+    {
+        var escena = EditorSceneManager.OpenScene(Exterior);
+        if (!GameObject.Find("Portal_Cedim"))
+        {
+            var portal = Dev_SetupDocencia3.CrearPortal(null, "Portal_Cedim", V(17.85f, 1.27f, 28f),
+                "Level_Cedim_Prototipo", "E — Entrar al CEDIM", "CEDIM", 90f);
+            var llegada = new GameObject("Regreso desde CEDIM").transform;
+            llegada.SetParent(portal);
+            llegada.SetPositionAndRotation(V(16.1f, .14f, 28f), Quaternion.Euler(0, 185, 0));
+            portal.GetComponent<BuildingPortalDoor>().ConfigurarAccesoCedim(llegada);
+        }
+        Object.FindAnyObjectByType<ElectricalPanel>().ConfigurarOrdenCedim();
+        Object.FindAnyObjectByType<LevelObjectiveHud>().SetLines(TemaUI.NombreNivel("Level_03"), new[] {
+            "Evacúa Docencia 3 y envía la orden de apertura desde el CEDIM.",
+            "Inserta el fusible en el gabinete eléctrico de la esquina noreste.",
+            "Cruza el portón cuando termine de abrir."
+        });
+        EditorSceneManager.MarkSceneDirty(escena);
+        EditorSceneManager.SaveScene(escena);
+    }
+
+    public static void ConfigurarCampana(CedimPrototipo cedim)
+    {
+        if (!cedim.TryGetComponent(out LevelBootstrap bootstrap))
+            bootstrap = cedim.gameObject.AddComponent<LevelBootstrap>();
+
+        var datos = new SerializedObject(bootstrap);
+        datos.FindProperty("levelId").stringValue = "Level_Cedim_Prototipo";
+        datos.FindProperty("objectiveHud").objectReferenceValue = cedim.GetComponent<LevelObjectiveHud>();
+        var catalogo = AssetDatabase.FindAssets("t:ItemDefinition", new[] { "Assets/_Project/ScriptableObjects/Items" });
+        var items = datos.FindProperty("itemCatalog");
+        items.arraySize = catalogo.Length;
+        for (int i = 0; i < catalogo.Length; i++)
+            items.GetArrayElementAtIndex(i).objectReferenceValue =
+                AssetDatabase.LoadAssetAtPath<ItemDefinition>(AssetDatabase.GUIDToAssetPath(catalogo[i]));
+        datos.ApplyModifiedPropertiesWithoutUndo();
+    }
+
     public static void ConfigurarInterfaz(CedimPrototipo cedim)
     {
         T Componente<T>() where T : Component =>
@@ -120,6 +162,8 @@ public sealed class Dev_CedimPrototipo
             Sala("02 Confección",-14,-8), Sala("04 Textiles",0,-8), Sala("06 Acabados",13,-8),
             Sala("Vigilancia",16,-16), Sala("Baño",24,8), Sala("Oficina",24,-8)
         });
+
+        ConfigurarCampana(cedim);
 
         var superficie = Componente<NavMeshSurface>();
         superficie.collectObjects = CollectObjects.Children;

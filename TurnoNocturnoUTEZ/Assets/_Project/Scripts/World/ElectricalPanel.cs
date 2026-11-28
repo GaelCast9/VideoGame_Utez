@@ -17,11 +17,27 @@ public class ElectricalPanel : MonoBehaviour, IInteractable
     [SerializeField] string mensajeSinFusible = "Necesitas el fusible.";
     [SerializeField] string mensajeEncendido = "";
 
+    [SerializeField] bool requiereOrdenCedim;
     public bool IsPowered => isPowered;
+    public bool RequiereOrdenCedim => requiereOrdenCedim;
+
+    public void ConfigurarOrdenCedim() => requiereOrdenCedim = true;
+
+    public void RestaurarCorrienteDeCampana()
+    {
+        if (!requiereOrdenCedim || isPowered || RunProgress.Instance?.CorrientePorton != true)
+            return;
+
+        isPowered = true;
+        OnPowerRestored?.Invoke();
+    }
 
     public string GetPrompt()
     {
-        return isPowered ? promptPowered : promptNeedFuse;
+        if (isPowered) return promptPowered;
+        return requiereOrdenCedim && RunProgress.Instance?.OrdenCedim != true
+            ? "E — Falta la orden del CEDIM"
+            : promptNeedFuse;
     }
 
     public bool CanInteract(GameObject interactor)
@@ -33,6 +49,12 @@ public class ElectricalPanel : MonoBehaviour, IInteractable
     {
         if (isPowered)
             return;
+
+        if (requiereOrdenCedim && RunProgress.Instance?.OrdenCedim != true)
+        {
+            Avisar("Envía la orden desde el laboratorio del CEDIM antes de insertar el fusible.");
+            return;
+        }
 
         Inventory inventory = interactor.GetComponent<Inventory>();
         if (inventory == null)
@@ -58,6 +80,7 @@ public class ElectricalPanel : MonoBehaviour, IInteractable
         }
 
         isPowered = true;
+        if (requiereOrdenCedim) RunProgress.Ensure().CorrientePorton = true;
         Debug.Log("[ElectricalPanel] Fusible insertado. Energía restaurada.", this);
         NoiseBus.Emit(transform.position, 8f, "power_restored", gameObject);
         Avisar(mensajeEncendido);
