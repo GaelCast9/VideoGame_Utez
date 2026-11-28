@@ -111,6 +111,7 @@ public static class Dev_SetupAuditorioUTEZ
         public Material corPiso, corMuro, corTecho, cristal;
         public Material pantalla;
         public Material sangre;
+        public Material mision;
     }
 
     // ---------------------------------------------------------------- PASO 1
@@ -151,6 +152,7 @@ public static class Dev_SetupAuditorioUTEZ
         ConstruirCorredor(escena, mats);
         ConstruirAuditorioPequeno(escena, mats);
         ConstruirProps(escena, mats);
+        ConstruirEscondites(escena);
         ConstruirMision(escena, mats);
         ConstruirSuciedadYSangre(escena, mats);
         ConfigurarMonstruo(escena);
@@ -398,6 +400,32 @@ public static class Dev_SetupAuditorioUTEZ
         Debug.Log("[AuditorioUTEZ] Suciedad y sangre aplicadas (materiales y manchas).");
     }
 
+    [MenuItem("Tools/TurnoNocturno/Auditorio UTEZ/Piezas/Escondites", priority = 112)]
+    public static void RehacerEscondites()
+    {
+        if (Application.isPlaying)
+        {
+            Debug.LogError("[AuditorioUTEZ] Sal de Play Mode antes de colocar los escondites.");
+            return;
+        }
+
+        if (!File.Exists(Nivel))
+        {
+            Debug.LogError($"[AuditorioUTEZ] No existe {Nivel}. Corre primero 'Reconstruir auditorio (todo)'.");
+            return;
+        }
+
+        GuardarEscenasAbiertas();
+
+        Scene escena = EditorSceneManager.OpenScene(Nivel, OpenSceneMode.Single);
+        ConstruirEscondites(escena);
+
+        EditorSceneManager.MarkSceneDirty(escena);
+        EditorSceneManager.SaveScene(escena);
+
+        Debug.Log("[AuditorioUTEZ] Escondites colocados (5 lockers).");
+    }
+
     static void ConstruirSuciedadYSangre(Scene s, Mats mats)
     {
         GameObject root = Buscar(s, RootName);
@@ -513,6 +541,47 @@ public static class Dev_SetupAuditorioUTEZ
         go.transform.position += new Vector3(destino.x - b.center.x, destino.y - b.min.y, destino.z - b.center.z);
     }
 
+    static void ConstruirEscondites(Scene s)
+    {
+        GameObject root = Buscar(s, RootName);
+        if (root == null)
+        {
+            root = new GameObject(RootName);
+            SceneManager.MoveGameObjectToScene(root, s);
+        }
+
+        Transform anterior = root.transform.Find("Escondites");
+        if (anterior != null)
+            Object.DestroyImmediate(anterior.gameObject);
+
+        var escondites = new GameObject("Escondites").transform;
+        escondites.SetParent(root.transform, false);
+
+        // Paredes del salón, corredor y los dos cuartos del auditorio
+        ColocarEscondite(escondites, new Vector3(-3.0f, 0.05f, 13.55f), 180f);
+        ColocarEscondite(escondites, new Vector3(4.0f, 0.05f, -13.55f), 0f);
+        ColocarEscondite(escondites, new Vector3(-21.35f, 0.05f, -10.0f), 90f);
+        ColocarEscondite(escondites, new Vector3(14.2f, 0.46f, -6.85f), 180f);
+        ColocarEscondite(escondites, new Vector3(14.2f, 0.46f, 6.85f), 0f);
+    }
+
+    static void ColocarEscondite(Transform padre, Vector3 destino, float yaw)
+    {
+        string ruta = "Assets/_Project/Prefabs/Interactables/Locker_HideSpot.prefab";
+        var pf = AssetDatabase.LoadAssetAtPath<GameObject>(ruta);
+        if (pf == null)
+        {
+            Debug.LogWarning("[AuditorioUTEZ] No existe " + ruta);
+            return;
+        }
+
+        var go = (GameObject)PrefabUtility.InstantiatePrefab(pf, padre);
+        go.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+
+        Bounds b = BoundsDe(go);
+        go.transform.position += new Vector3(destino.x - b.center.x, destino.y - b.min.y, destino.z - b.center.z);
+    }
+
     static void ConstruirMision(Scene s, Mats mats)
     {
         GameObject root = Buscar(s, RootName);
@@ -575,7 +644,7 @@ public static class Dev_SetupAuditorioUTEZ
             vis.transform.localPosition = Vector3.zero;
             vis.transform.localScale = new Vector3(0.45f, 0.35f, 0.45f);
             Object.DestroyImmediate(vis.GetComponent<Collider>());
-            vis.GetComponent<MeshRenderer>().sharedMaterial = mats.lampara;
+            vis.GetComponent<MeshRenderer>().sharedMaterial = mats.mision;
 
             var luzGo = new GameObject("Luz_Pieza");
             luzGo.transform.SetParent(go.transform, false);
@@ -584,8 +653,8 @@ public static class Dev_SetupAuditorioUTEZ
             var luz = luzGo.AddComponent<Light>();
             luz.type = LightType.Point;
             luz.color = new Color(0.55f, 1f, 0.75f);
-            luz.intensity = 1.2f;
-            luz.range = 3.2f;
+            luz.intensity = 0.50f;
+            luz.range = 2.2f;
             luz.shadows = LightShadows.None;
 
             var mision = go.AddComponent<MisionAuditorio>();
@@ -701,6 +770,9 @@ public static class Dev_SetupAuditorioUTEZ
 
             // Manchas de sangre (textura que ya existe del monstruo)
             sangre = MatSangre(),
+
+            // Pieza de la misión (verde apagado, no deslumbra)
+            mision = MatMision(),
         };
 
         // La lámpara que ya existe en las aulas (si no está, una blanca mate)
@@ -806,6 +878,20 @@ public static class Dev_SetupAuditorioUTEZ
         m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
         m.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent;
         m.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(Arte + "Textures/Personajes/Mancha_Sangre.png"));
+        m.enableInstancing = true;
+        EditorUtility.SetDirty(m);
+        return m;
+    }
+
+    /// <summary>Material apagado de las piezas de la misión (verde con poca emisión).</summary>
+    static Material MatMision()
+    {
+        Material m = MaterialNuevo("Mat_Aud_Mision");
+        m.SetColor("_BaseColor", new Color(0.06f, 0.10f, 0.07f));
+        m.SetFloat("_Smoothness", 0.40f);
+        m.SetFloat("_Metallic", 0.15f);
+        m.SetColor("_EmissionColor", new Color(0.10f, 0.55f, 0.25f) * 0.55f);
+        m.EnableKeyword("_EMISSION");
         m.enableInstancing = true;
         EditorUtility.SetDirty(m);
         return m;
