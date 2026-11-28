@@ -377,7 +377,9 @@ riesgos serios son estos: **nunca se había hecho un `.exe`**, que es condición
 - 2026-11-22: **el `.exe`** (282 MB, Windows 64). La IA ahora busca donde te vio por última vez y oye menos a través del piso.
 - 2026-11-22: **guía del jugador** (pedido del usuario tras el primer `.exe`): introducción de cada nivel, objetivo siempre en pantalla, mapa del edificio (M), objetos que brillan, FPS desde el inicio (F3) y "Cómo jugar" (`02-tecnico/31-guia-del-jugador.md`).
 - 2026-11-24: **Nivel Poolrooms UTEZ y Jefe Araña Gigante** (`Level_Poolrooms.unity`, `02-tecnico/32-nivel-poolrooms.md`): complejo subterráneo no lineal de 6 alas (`68 × 76 m`) generado desde Blender (`05-arte/blender/poolrooms/01_poolrooms.py`), 3 válvulas hidráulicas (`PoolValve.cs`), esclusa del fusible industrial, iluminación oscura focalizada por tragaluz con sombras suaves, batería extendida 5× y Jefe Araña (`PoolSpiderBoss.cs`) que camina por suelo seco, paredes y techo sin entrar jamás al agua.
-- Siguiente: que el equipo juegue el `.exe` en sus PCs y reporte (paso 6, `02-tecnico/30-build-exe.md`), y conectar la caída desde la zona exterior de la alberca del campus cuando esté lista.
+- 2026-11-25 al 27: **Docencia 3 y el CEDIM** (Lalo, `33-nivel-docencia-3.md`) y **el Auditorio** (Josué).
+- 2026-11-28: **la explanada como lobby** (pedido del usuario). Se integraron los cuatro edificios del equipo: las puertas tienen estado, al terminar un edificio vuelves frente a su puerta, y el portón abre con los cuatro (`02-tecnico/34-explanada-lobby.md`). La puerta de las Poolrooms está en la malla del este.
+- Siguiente: que el equipo juegue el `.exe` en sus PCs y reporte (paso 6, `02-tecnico/30-build-exe.md`).
 
 ## Estado al 2026-09-09 (histórico)
 

@@ -12,8 +12,8 @@ columna **Mostrar** dice qué enseñar en la demostración para que el profesor 
 | # | Condición | Estado |
 | --- | --- | --- |
 | 1 | Build ejecutable y funcional | ✅ 2026-11-22: `Builds/Windows/TurnoNocturnoUTEZ.exe` (`02-tecnico/30-build-exe.md`); falta que el equipo lo juegue en sus PCs |
-| 2 | Gameplay real | ✅ Tres niveles con objetivo, enemigo, escondites y objetos |
-| 3 | Iniciar y llegar a victoria, derrota o finalización | ✅ Menú → nivel 1 → 2 → 3 → "ESCAPASTE"; derrota "TE ENCONTRÓ" |
+| 2 | Gameplay real | ✅ Docencia 4, el apagón, la explanada y cuatro edificios, cada uno con objetivo, amenaza y objetos |
+| 3 | Iniciar y llegar a victoria, derrota o finalización | ✅ Menú → nivel 1 → 2 → la explanada → los cuatro edificios → portón → "ESCAPASTE"; derrota "TE ENCONTRÓ" |
 | 4 | Mecánicas obligatorias del GDD implementadas | ✅ Las del GDD definitivo (las de la v2.0 que no se hicieron están marcadas ahí) |
 | 5 | Sin error crítico en la demostración | ✅ en el editor y en el `.exe`: el menú y los tres niveles abren sin excepciones. Falta una partida completa en el `.exe` |
 | 6 | Los integrantes conocen el proyecto | Estudiar `03-guia-defensa.md` |
@@ -32,8 +32,8 @@ columna **Mostrar** dice qué enseñar en la demostración para que el profesor 
 | | Los valores reaccionan a las acciones | 3 | 100 % | Correr gasta estamina, la linterna gasta batería, recoger llena | — |
 | | Límites y validaciones | 2 | 100 % | `Mathf.Clamp` en estamina, batería e inventario (`Inventory.cs:135`); la batería llena no se recoge | Recoger una batería con la linterna llena |
 | | Condiciones claras de victoria y derrota | 2 | 100 % | Portón (`ExitGate`), atrapada (`AtrapadaJugador`, `GameOverDirector`) | — |
-| Nivel y progresión | 3 niveles jugables de inicio a fin | 3 | 100 % | Level_01, Level_02, Level_03 | Recorrido completo |
-| | Progresión o incremento de dificultad | 3 | 100 % | Fácil → Media → Difícil por nivel (`LevelBootstrap` + perfiles); el nivel 3 además a la intemperie | Comparar la persecución del nivel 1 con la del 3 |
+| Nivel y progresión | 3 niveles jugables de inicio a fin | 3 | 100 % | Level_01, Level_02 y la explanada (Level_03), más 4 edificios: Docencia 3, Auditorio, CEDIM, Poolrooms (`34-explanada-lobby.md`) | Recorrido completo; las puertas de la explanada |
+| | Progresión o incremento de dificultad | 3 | 100 % | Fácil → Media → Difícil por nivel (`LevelBootstrap` + perfiles); la explanada abre edificios según lo evacuado (CEDIM tras Docencia 3, Poolrooms con 2) y el portón pide los 4 | Comparar la persecución del nivel 1 con la del 3 |
 | | Un segundo nivel que modifique la experiencia | 2 | 100 % | Nivel 2: el mismo edificio en apagón; nivel 3: exterior abierto | — |
 | UI / HUD | Muestra lo necesario | 2 | 100 % | Avisos de interacción, batería, estamina, barra rápida | — |
 | | Responde al estado del juego | 2 | 100 % | HUD mínimo que aparece cuando hace falta; batería que late cuando queda poca; el objetivo cambia solo ("NUEVO OBJETIVO") al recoger la llave o el fusible; los objetos recogibles brillan | Gastar la linterna; recoger la llave |

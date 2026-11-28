@@ -116,7 +116,8 @@ y pongan su nombre:
 | 1. Jugador | Movimiento y `deltaTime`, estamina, cámara, linterna, mano y cuerpo | |
 | 2. Interacción y objetos | `Interactor`, inventario, barra rápida, recoger, lanzar, ruido | |
 | 3. IA | `EnemyBrain` (FSM), NavMesh, escondites, dificultad, puertas | |
-| 4. Niveles y progresión | Los tres niveles, salidas, tablero y portón, `RunProgress`, guardado | |
+| 4. Niveles y progresión | Los niveles, la explanada y sus puertas (`Campana`), salidas, tablero y portón, `RunProgress`, guardado | |
+| 7. Edificios del equipo | Docencia 3 y el CEDIM (Lalo), el Auditorio (Josué), las Poolrooms (PanAdir): cada autor explica el suyo (`32`, `33`, `34`) | Lalo, Josué, PanAdir |
 | 5. Interfaz y flujo | Menús, pausa, HUD, `TemaUI`, pantallas finales, gráficos ajustables | |
 | 6. Arte, luz y audio | Blender por scripts, tema de terror, niebla, animación procedural, sonidos | |
 

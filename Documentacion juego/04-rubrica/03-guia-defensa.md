@@ -833,6 +833,46 @@ Perder en cualquier nivel: te atrapa → "TE ENCONTRÓ". Ganar: cruzar el portó
 
 ---
 
+### La explanada como lobby (2026-11-28)
+
+**Qué hace.** El estacionamiento (`Level_03`) es el lobby de la campaña:
+- **Las puertas:** cuatro, a Docencia 3, el Auditorio, el CEDIM y las Poolrooms (las hicieron Lalo,
+  Josué y PanAdir).
+- **El estado de cada puerta:** verde abierta, roja cerrada (con el motivo) o blanca evacuada.
+- **Al terminar un edificio:** vuelves frente a su puerta.
+- **El portón:** abre con los cuatro evacuados y el fusible.
+
+Detalle en `02-tecnico/34-explanada-lobby.md`.
+
+**Cómo está hecho.**
+- **`Campana`** (`Assets/_Project/Scripts/Systems/Campana.cs`): la tabla de edificios. Para cada
+  uno guarda su escena y cuándo se abre: el CEDIM con Docencia 3, las Poolrooms con 2 evacuados.
+  También tiene `VolverALaExplanada`.
+- **El estado vive en `RunProgress`** (`DontDestroyOnLoad`) y lo guarda `SaveSystem`.
+- **`BuildingPortalDoor`:** la puerta calcula su estado, pinta el indicador y da el punto de llegada.
+  `LevelBootstrap` pone ahí al jugador al volver.
+- **La salida de cada edificio** pide su propia condición (`Campana.SalidaLista`): las válvulas o las
+  piezas.
+- **Lo recogido en la explanada** se anota con una clave estable por objeto y se confirma al cruzar
+  una puerta o al guardar. Si mueres antes, vuelve.
+
+**Preguntas probables.**
+
+- **P: ¿Por qué el lobby es el estacionamiento y no una escena nueva?**
+  R: Encaja con la historia (escapar del campus), ya tenía puertas y nos ahorró días de arte. La
+  progresión es como la del castillo de Mario 64, pero dentro de nuestro campus.
+- **P: ¿Cómo sabe el juego frente a qué puerta ponerte?**
+  R: La salida de cada edificio deja anotada la escena de la que vienes (`LlegadaDesde`). Al cargar la
+  explanada, `LevelBootstrap` busca la puerta que lleva a esa escena y te pone en su punto de
+  llegada, de espaldas a ella.
+- **P: ¿Por qué no reaparecen las baterías?**
+  R: Cada objeto de la explanada tiene una clave (escena + ruta en la jerarquía). Al recogerlo queda
+  pendiente y se confirma al cruzar una puerta o al guardar. Si mueres antes, el inventario regresa
+  y el objeto vuelve.
+- **P: ¿Qué pasa si agregamos otro edificio?**
+  R: Una entrada en `Campana.Edificios`, su puerta en el menú `Tools → TurnoNocturno → Campaña → 1` y
+  su texto en la introducción y la guía.
+
 ## 10. Guardado
 
 **Qué hace.** Una sola ranura de checkpoint en PlayerPrefs. Se guarda:

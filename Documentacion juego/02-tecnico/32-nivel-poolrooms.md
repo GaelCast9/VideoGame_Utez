@@ -1,5 +1,7 @@
 # Nivel Poolrooms UTEZ y Jefe Araña Gigante (2026-11-24)
 
+> (2026-11-28) Las Poolrooms son uno de los cuatro edificios de la explanada (`34-explanada-lobby.md`): su puerta **POOLROOMS** está en la malla del este y se abre con 2 edificios evacuados. Se sale con las 3 válvulas (ya no pide el fusible: con el inventario de la campaña traes el del nivel 2) y vuelves frente a la puerta. El nivel tiene NavMesh para su plano.
+
 Nuevo nivel explorable no lineal ([`Assets/_Project/Scenes/Level_Poolrooms.unity`](../../TurnoNocturnoUTEZ/Assets/_Project/Scenes/Level_Poolrooms.unity)) inspirado en las *Poolrooms* de *Escape the Backrooms* y en la estructura de progresión por zonas del campus de la UTEZ.
 
 ---

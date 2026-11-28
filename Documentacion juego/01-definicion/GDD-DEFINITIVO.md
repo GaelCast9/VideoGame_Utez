@@ -9,7 +9,7 @@
 **Modelado 3D:** Blender 5.2 (todo por scripts de Python)
 **Equipo:** Mesino Escobar Diego Adir, Brito Vega Victor Javier, Rosales García Josue Manuel,
 Casarrubias Alemán José Eduardo, Castañeda Beltrán Gael, Garduño Cruz Sergio Jhoel
-**Duración de una partida:** 20–40 minutos (tres niveles)
+**Duración de una partida:** 45–75 minutos (Docencia 4, el apagón, la explanada y sus cuatro edificios)
 
 > **Cómo leer este documento.** Sigue las 30 secciones del GDD del equipo
 > (`00-fuentes/GDD_Turno_Nocturno_UTEZ.md`, v2.0) y de la plantilla del profesor, pero describe
@@ -130,16 +130,23 @@ objetos para distraer, cambiar el objeto en la mano y ordenar el inventario.
 
 # 7. Progresión
 
-- **Por niveles:** Docencia 4 → Docencia 4 sin luz → el estacionamiento. Cada nivel cambia la
-  experiencia: el 2 es el mismo mapa a oscuras con luces de emergencia; el 3 es abierto, a la
-  intemperie, con coches como cobertura.
+- **Por niveles:** Docencia 4 → Docencia 4 sin luz → **la explanada** (el estacionamiento), que es
+  el lobby de la campaña (2026-11-28, `02-tecnico/34-explanada-lobby.md`):
+  - desde ella se entra a cuatro edificios: Docencia 3, el Auditorio, el CEDIM y las Poolrooms;
+  - al terminar cada uno vuelves frente a su puerta;
+  - el CEDIM se abre con Docencia 3 evacuado y las Poolrooms con dos edificios evacuados;
+  - el portón abre con los cuatro evacuados y el fusible.
+
+  Cada nivel cambia la experiencia: el 2 es el mismo mapa a oscuras; la explanada es abierta, a la
+  intemperie; cada edificio tiene su propia amenaza.
 - **Por dificultad:** la entidad va en Fácil, Media y Difícil en los niveles 1, 2 y 3
   (`LevelBootstrap` pone la de cada nivel). El `DifficultyDirector` sabe subirla dentro del nivel
   (al recoger la llave o al dar corriente), pero esa escalada está **apagada**: cada nivel tiene la
   suya.
-- **Por objetos:** `RunProgress` guarda el inventario al completar cada nivel, pero solo el nivel 3
-  lo devuelve (`restoreRunItems`): ahí llega el fusible del nivel 2. El nivel 2 empieza con las
-  manos vacías, porque la llave ya se usó para salir del 1 y nada del 2 la pide.
+- **Por objetos:** `RunProgress` guarda el inventario al completar cada nivel. El nivel 2 empieza con
+  las manos vacías, porque la llave ya se usó para salir del 1 y nada del 2 la pide. De la explanada
+  en adelante, el inventario entra y sale de cada edificio (`restoreRunItems`). Lo recogido en la
+  explanada no reaparece al volver.
 
 # 8. Historia y narrativa
 
@@ -192,6 +199,17 @@ lámparas fundidas, basura y niebla (`22-tema-terror.md`).
 | **Diseño** | Dos plantas; las salas se cargan al acercarte | El mismo mapa, otro juego: casi a oscuras | Abierto, con una vuelta (andador–escalera–estacionamiento–rampa–andén) para perder a la entidad |
 | **Doc** | `20-fase7-interior-docencia4.md` | `25-nivel2-apagon.md` | `26-nivel3-exterior.md` |
 
+**Los edificios de la explanada** (2026-11-25 al 28, del equipo; detalle en `34-explanada-lobby.md`):
+
+| | Docencia 3 | Auditorio | CEDIM | Poolrooms |
+| --- | --- | --- | --- | --- |
+| **Autor** | Lalo | Josué | Lalo | PanAdir |
+| **Amenaza** | El Vigilante: avanza mientras no lo miras | El Espectro (la IA de Docencia 4) | El Operador: solo se mueve por los tramos con corriente | La Araña: camina por lo seco, paredes y techo; no entra al agua |
+| **Objetivo** | El registro del aula 101 y la placa del laboratorio | Las 3 piezas | Rearmar la línea y transmitir la orden | Las 3 válvulas |
+| **Se abre** | Desde el inicio | Desde el inicio | Con Docencia 3 evacuado | Con 2 edificios evacuados |
+| **Escondites** | Los casilleros de Docencia 4 (escondido no te encuentra) | 5 casilleros | No (el juego es cortar la corriente) | El agua y 5 escondites |
+| **Doc** | `33-nivel-docencia-3.md` | `34-explanada-lobby.md` | `34-explanada-lobby.md` | `32-nivel-poolrooms.md` |
+
 # 11. Personajes
 
 ### Elías (protagonista)
@@ -218,7 +236,8 @@ Detalle en §21.
 
 # 13. Jefes
 
-**No aplica.** La entidad es invencible: el desafío es evadirla.
+Ningún enemigo se puede vencer: el desafío es evadirlo. El más parecido a un jefe es la **Araña de
+las Poolrooms** (PanAdir), con sus propias reglas de movimiento (`32-nivel-poolrooms.md`).
 
 # 14. Controles
 
@@ -286,8 +305,10 @@ flowchart LR
     M -->|Continuar| G[Último guardado]
     M --> O[Opciones / Gráficos]
     L1 -->|EXIT con la llave| C1[Tarjeta: Nivel 2] --> L2[Nivel 2]
-    L2 -->|Acceso con el fusible| C2[Tarjeta: Nivel 3] --> L3[Nivel 3]
-    L3 -->|Cruzar el portón| V[ESCAPASTE]
+    L2 -->|Acceso con el fusible| C2[Tarjeta: Nivel 3] --> L3[La explanada]
+    L3 -->|Puerta de un edificio| E[Docencia 3 / Auditorio / CEDIM / Poolrooms]
+    E -->|Edificio evacuado| L3
+    L3 -->|4/4 + fusible: cruzar el portón| V[ESCAPASTE]
     L1 & L2 & L3 -->|Esc| P[Pausa]
     P -->|Continuar| L1
     L1 & L2 & L3 -->|Atrapado| D[TE ENCONTRÓ]

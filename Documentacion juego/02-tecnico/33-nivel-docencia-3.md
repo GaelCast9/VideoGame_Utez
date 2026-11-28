@@ -1,5 +1,7 @@
 # Docencia 3 y el Vigilante
 
+> (2026-11-28) Docencia 3 es ahora uno de los cuatro edificios de la explanada (`34-explanada-lobby.md`): es obligatorio, al salir vuelves frente a su puerta y abre el CEDIM. El Vigilante ya no te encuentra escondido.
+
 Antes de activar el gabinete del estacionamiento de `Level_03`, toma el andador y usa la puerta iluminada **DOCENCIA 3**. La visita es opcional. Las dos puertas de evacuación devuelven al inicio del exterior con el inventario de la partida.
 
 ## Edificio y recorrido
