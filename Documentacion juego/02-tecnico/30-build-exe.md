@@ -57,7 +57,7 @@ Unity pide no distribuirlos). Para jugar se necesitan:
 - `dstorage.dll` y `dstoragecore.dll`;
 - las carpetas `TurnoNocturnoUTEZ_Data`, `MonoBleedingEdge` y `D3D12`.
 
-El de hoy ya está hecho: `TurnoNocturnoUTEZ/Builds/TurnoNocturnoUTEZ_Windows_2026-11-22.zip` (184 MB).
+El de hoy ya está hecho: `TurnoNocturnoUTEZ/Builds/TurnoNocturnoUTEZ_Windows_2026-11-28.zip` (207 MB, con la explanada y los cuatro edificios).
 Se probó descomprimiéndolo en otra carpeta: el nivel 3 abrió sin excepciones.
 
 Se descomprime en cualquier carpeta y se abre el `.exe`. La primera vez el juego elige la
