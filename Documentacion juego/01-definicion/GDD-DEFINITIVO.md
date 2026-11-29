@@ -208,7 +208,7 @@ lámparas fundidas, basura y niebla (`22-tema-terror.md`).
 | **Objetivo** | El registro del aula 101 y la placa del laboratorio | Las 3 piezas | Rearmar la línea y transmitir la orden | Las 3 válvulas |
 | **Se abre** | Desde el inicio | Desde el inicio | Con Docencia 3 evacuado | Con 2 edificios evacuados |
 | **Escondites** | Los casilleros de Docencia 4 (escondido no te encuentra) | 5 casilleros | No (el juego es cortar la corriente) | El agua y 5 escondites |
-| **Doc** | `33-nivel-docencia-3.md` | `34-explanada-lobby.md` | `34-explanada-lobby.md` | `32-nivel-poolrooms.md` |
+| **Doc** | `33-nivel-docencia-3.md` | `36-nivel-auditorio.md` | `35-nivel-cedim.md` | `32-nivel-poolrooms.md` |
 
 # 11. Personajes
 

@@ -25,6 +25,8 @@ Carpeta maestra del proyecto (Unity + C# + Blender).
 | **El `.exe`**: cómo se compila, qué se comparte, cómo se prueba y cómo se reporta un bug | [`02-tecnico/30-build-exe.md`](02-tecnico/30-build-exe.md) |
 | **Guía del jugador**: introducción de cada nivel, objetivo en pantalla, mapa, brillo de objetos y FPS | [`02-tecnico/31-guia-del-jugador.md`](02-tecnico/31-guia-del-jugador.md) |
 | **La explanada como lobby**: las puertas a Docencia 3, el Auditorio, el CEDIM y las Poolrooms, y cómo se conectan | [`02-tecnico/34-explanada-lobby.md`](02-tecnico/34-explanada-lobby.md) |
+| **Los edificios del equipo**: Poolrooms (`32`), Docencia 3 (`33`), CEDIM (`35`) y Auditorio (`36`) | `02-tecnico/32`, `33`, `35`, `36` |
+| **Estado del proyecto y siguientes pasos** (qué falta para la entrega, quién y para cuándo) | [`03-produccion/03-estado-y-siguientes-pasos.md`](03-produccion/03-estado-y-siguientes-pasos.md) |
 | **Nivel Poolrooms UTEZ y Jefe Araña**: complejo no lineal de 6 alas, 3 válvulas hidráulicas, IA en suelo seco/paredes/techo y kit de Blender | [`02-tecnico/32-nivel-poolrooms.md`](02-tecnico/32-nivel-poolrooms.md) · [`05-arte/blender/poolrooms/LEEME.md`](05-arte/blender/poolrooms/LEEME.md) |
 | Repartir la defensa entre el equipo | [`03-produccion/01-roles-audio-animacion.md`](03-produccion/01-roles-audio-animacion.md) (final) |
 | Capturas de las pruebas en Unity | `05-arte/exports-unity/` |
@@ -39,7 +41,7 @@ Carpeta maestra del proyecto (Unity + C# + Blender).
 | --- | --- |
 | `00-fuentes/` | Docs originales profesor/equipo (referencia) |
 | `01-definicion/` | Decisiones + GDD definitivo |
-| `02-tecnico/` | Unity, MCP, arquitectura, una guía por sistema (01–34) |
+| `02-tecnico/` | Unity, MCP, arquitectura, una guía por sistema (01–36) |
 | `03-produccion/` | Plan de fases, roles, lista de audio |
 | `04-rubrica/` | Checklist de la rúbrica, guía de defensa y el análisis de septiembre |
 | `05-arte/` | Blender (`blender/`, scripts en `blender/props/`), sonido (`audio/`), catálogo de objetos, referencias y capturas |

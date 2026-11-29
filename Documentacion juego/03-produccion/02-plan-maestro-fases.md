@@ -379,7 +379,7 @@ riesgos serios son estos: **nunca se había hecho un `.exe`**, que es condición
 - 2026-11-24: **Nivel Poolrooms UTEZ y Jefe Araña Gigante** (`Level_Poolrooms.unity`, `02-tecnico/32-nivel-poolrooms.md`): complejo subterráneo no lineal de 6 alas (`68 × 76 m`) generado desde Blender (`05-arte/blender/poolrooms/01_poolrooms.py`), 3 válvulas hidráulicas (`PoolValve.cs`), esclusa del fusible industrial, iluminación oscura focalizada por tragaluz con sombras suaves, batería extendida 5× y Jefe Araña (`PoolSpiderBoss.cs`) que camina por suelo seco, paredes y techo sin entrar jamás al agua.
 - 2026-11-25 al 27: **Docencia 3 y el CEDIM** (Lalo, `33-nivel-docencia-3.md`) y **el Auditorio** (Josué).
 - 2026-11-28: **la explanada como lobby** (pedido del usuario). Se integraron los cuatro edificios del equipo: las puertas tienen estado, al terminar un edificio vuelves frente a su puerta, y el portón abre con los cuatro (`02-tecnico/34-explanada-lobby.md`). La puerta de las Poolrooms está en la malla del este.
-- Siguiente: que el equipo juegue el `.exe` en sus PCs y reporte (paso 6, `02-tecnico/30-build-exe.md`).
+- Siguiente: ver `03-estado-y-siguientes-pasos.md` (qué falta para la entrega, quién y para cuándo).
 
 ## Estado al 2026-09-09 (histórico)
 
