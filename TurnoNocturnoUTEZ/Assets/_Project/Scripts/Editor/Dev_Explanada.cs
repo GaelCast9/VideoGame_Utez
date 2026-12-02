@@ -1,4 +1,5 @@
 #if UNITY_EDITOR
+using System.IO;
 using System.Text;
 using Unity.AI.Navigation;
 using UnityEditor;
@@ -11,8 +12,8 @@ using UnityEngine.AI;
 /// <c>02-tecnico/32-explanada-lobby.md</c>). Se puede correr las veces que haga falta: busca lo que
 /// ya existe y lo acomoda.
 ///
-///   Level_03        · puertas del Auditorio y de las Poolrooms en la malla del este (copias de la
-///                     puerta de Docencia 3 de Lalo, con su letrero);
+///   Level_03        · puertas del Auditorio, de las Poolrooms y de la Biblioteca en la malla del
+///                     este (copias de la puerta de Docencia 3 de Lalo, con su letrero);
 ///                   · un punto de llegada frente a cada puerta que no lo tenga;
 ///                   · el tablero de evacuación en el andador, de frente al inicio del nivel.
 ///   Auditorio,      · LevelBootstrap con restoreRunItems: el inventario de la campaña entra y sale.
@@ -35,6 +36,9 @@ public static class Dev_Explanada
     {
         new PuertaNueva { nombreObjeto = "Portal_Auditorio", nombre = "Auditorio", escena = "Level_Auditorio", letrero = "AUDITORIO", entrar = "E — Entrar al Auditorio", z = 46f },
         new PuertaNueva { nombreObjeto = "Portal_Poolrooms", nombre = "Poolrooms", escena = "Level_Poolrooms", letrero = "POOLROOMS", entrar = "E — Bajar a las cisternas (Poolrooms)", z = 56f },
+        // (2026-12-02) la Biblioteca. La z sigue el hueco de la malla después de las Poolrooms (46, 56, 66);
+        // si al correr esto sale "AVISO: sin NavMesh frente a Portal_Biblioteca", ajusta la z aquí.
+        new PuertaNueva { nombreObjeto = "Portal_Biblioteca", nombre = "Biblioteca", escena = "Level_Biblioteca", letrero = "BIBLIOTECA", entrar = "E — Entrar a la Biblioteca", z = 66f },
     };
 
     const float XMalla = 22.82f;   // la malla del este está en x = 23.0 (N3_Malla_Este_*)
@@ -49,6 +53,7 @@ public static class Dev_Explanada
         ArmarLevel03(log);
         CampanaEnEdificio("Level_Auditorio", log);
         CampanaEnEdificio("Level_Poolrooms", log);
+        CampanaEnEdificio("Level_Biblioteca", log);
         HornearPlanoPoolrooms(log);
         ArreglarMateriales(log);
 
@@ -229,7 +234,11 @@ public static class Dev_Explanada
 
     static void CampanaEnEdificio(string nombre, StringBuilder log)
     {
-        var escena = EditorSceneManager.OpenScene(Escenas + nombre + ".unity", OpenSceneMode.Single);
+        // (2026-12-02) un edificio puede estar registrado en Campana pero su escena todavía no
+        // existir (la Biblioteca antes de correr su generador): no es un error, se salta
+        string ruta = Escenas + nombre + ".unity";
+        if (!File.Exists(ruta)) { log.Append($"{nombre}: su escena todavía no existe, se salta. "); return; }
+        var escena = EditorSceneManager.OpenScene(ruta, OpenSceneMode.Single);
         var boot = Object.FindAnyObjectByType<LevelBootstrap>();
         if (boot == null) { log.Append($"FALTA LevelBootstrap en {nombre}. "); return; }
         var so = new SerializedObject(boot);

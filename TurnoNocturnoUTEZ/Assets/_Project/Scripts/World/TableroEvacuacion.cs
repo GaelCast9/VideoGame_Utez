@@ -81,8 +81,8 @@ public class TableroEvacuacion : MonoBehaviour, IInteractable
         string aviso;
         if (Campana.Todos)
             aviso = _gabinete != null && _gabinete.IsPowered
-                ? "Los cuatro edificios evacuados y el portón con corriente: crúzalo."
-                : "Los cuatro edificios evacuados. Mete el fusible en el gabinete de la esquina noreste.";
+                ? $"Los {Campana.Total} edificios evacuados y el portón con corriente: crúzalo."
+                : $"Los {Campana.Total} edificios evacuados. Mete el fusible en el gabinete de la esquina noreste.";
         else
         {
             Campana.Edificio sig = Campana.Siguiente();

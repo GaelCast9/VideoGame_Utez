@@ -17,8 +17,9 @@ public class ElectricalPanel : MonoBehaviour, IInteractable
     [SerializeField] string mensajeSinFusible = "Necesitas el fusible.";
     [SerializeField] string mensajeEncendido = "";
 
-    // (2026-11-28) en la explanada de la campaña: pide los cuatro edificios evacuados (la orden
+    // (2026-11-28) en la explanada de la campaña: pide TODOS los edificios evacuados (la orden
     // del CEDIM es uno de ellos). El nombre del campo se quedó por compatibilidad con la escena.
+    // (2026-12-02) el número sale de Campana.Total: con la Biblioteca ya son cinco.
     [SerializeField] bool requiereOrdenCedim;
     public bool IsPowered => isPowered;
     public bool RequiereOrdenCedim => requiereOrdenCedim;
@@ -54,7 +55,7 @@ public class ElectricalPanel : MonoBehaviour, IInteractable
 
         if (requiereOrdenCedim && !Campana.Todos)
         {
-            Avisar($"El portón solo abre con los cuatro edificios evacuados. Faltan: {Campana.Faltantes()}.");
+            Avisar($"El portón solo abre con los {Campana.Total} edificios evacuados. Faltan: {Campana.Faltantes()}.");
             SonidosJuego.Error();
             return;
         }

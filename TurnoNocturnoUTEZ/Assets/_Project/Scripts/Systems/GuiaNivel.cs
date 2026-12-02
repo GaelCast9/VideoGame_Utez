@@ -76,7 +76,11 @@ public class GuiaNivel : MonoBehaviour
         GameplayHud hud = FindAnyObjectByType<GameplayHud>();
         if (hud == null || MapaNivel.Abierto)
             return;
-        string pista = _escena == "Level_Docencia3"
+        string pista = _escena == "Level_Biblioteca"
+            ? (_pistas % 2 == 0
+                ? "Al Velador le atrae la luz, no el ruido: con la linterna apagada no te encuentra."
+                : "Las lámparas que enciendes se quedan prendidas, y él ronda esas salas. Vuelve a oscuras.")
+            : _escena == "Level_Docencia3"
             ? "Sigue el punto del mapa. La mirilla permite vigilar el pasillo. Si pierdes de vista al Vigilante, te perseguirá."
             : _cedim != null && _pistas % 2 == 1
             ? "El Operador sigue la corriente. Busca en las lámparas el símbolo del tablero."
@@ -216,6 +220,23 @@ public class GuiaNivel : MonoBehaviour
                 break;
             }
 
+            // (2026-12-02) la Biblioteca: encender las lámparas del archivo y salir por servicio
+            case "Level_Biblioteca":
+            {
+                int total = LamparaEmergencia.Total;
+                if (total > 0 && LamparaEmergencia.Encendidas < total)
+                {
+                    objetivo = $"Enciende las lámparas de emergencia del archivo ({LamparaEmergencia.Encendidas}/{total})";
+                    destino = BuscarLamparaApagada(_jugador != null ? _jugador.position : Vector3.zero);
+                }
+                else
+                {
+                    objetivo = "Sal por la puerta de servicio del vestíbulo";
+                    destino = salida;
+                }
+                break;
+            }
+
             default:
                 objetivo = "Encuentra la salida";
                 destino = salida;
@@ -289,6 +310,23 @@ public class GuiaNivel : MonoBehaviour
             if (t.isActiveAndEnabled) return t.transform.position;
         ExitGate porton = FindAnyObjectByType<ExitGate>();
         return porton != null ? porton.transform.position : (Vector3?)null;
+    }
+
+    static Vector3? BuscarLamparaApagada(Vector3 desde)
+    {
+        LamparaEmergencia mejor = null;
+        float mejorDist = float.MaxValue;
+        foreach (LamparaEmergencia l in FindObjectsByType<LamparaEmergencia>())
+        {
+            if (l == null || !l.isActiveAndEnabled || l.Encendida) continue;
+            float d = (l.transform.position - desde).sqrMagnitude;
+            if (d < mejorDist)
+            {
+                mejorDist = d;
+                mejor = l;
+            }
+        }
+        return mejor != null ? mejor.transform.position : (Vector3?)null;
     }
 
     static Vector3? BuscarValvulaPendiente(Vector3 desde)

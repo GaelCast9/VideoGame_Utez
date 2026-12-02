@@ -135,7 +135,11 @@ public class BuildingPortalDoor : MonoBehaviour, IInteractable
 
     public string GetPrompt()
     {
-        if (HasAccess(null)) return enterPrompt;
+        // (2026-12-02) la salida de un edificio dice qué le falta antes de pulsar E
+        if (HasAccess(null))
+            return VaALaExplanada && Campana.Actual != null && !Campana.SalidaLista(out string falta)
+                ? falta
+                : enterPrompt;
         Campana.Edificio e = Edificio;
         if (e != null && (Campana.Terminado(e.id) || !Campana.Abierto(e))) return MotivoCerrada();
         return lockedPrompt;
@@ -158,6 +162,18 @@ public class BuildingPortalDoor : MonoBehaviour, IInteractable
             GameplayHud hud = FindAnyObjectByType<GameplayHud>();
             if (hud != null)
                 hud.ShowFeedback(MotivoCerrada(), 2.6f);
+            return;
+        }
+
+        // (2026-12-02) la salida de un edificio pide su condicion, igual que LevelCompleteTrigger:
+        // sin esto se podia entrar, dar media vuelta y salir con el edificio dado por evacuado
+        if (VaALaExplanada && Campana.Actual != null && !Campana.SalidaLista(out string motivoSalida))
+        {
+            NoiseBus.Emit(transform.position, 3f, "door_locked_rattle", gameObject);
+            SonidosJuego.Error();
+            GameplayHud avisoSalida = FindAnyObjectByType<GameplayHud>();
+            if (avisoSalida != null)
+                avisoSalida.ShowFeedback(motivoSalida, 3.5f);
             return;
         }
 

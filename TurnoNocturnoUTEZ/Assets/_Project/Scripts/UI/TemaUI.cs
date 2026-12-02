@@ -180,6 +180,7 @@ public static class TemaUI
             case "Level_Docencia3": return "Docencia 3 — El Vigilante";
             case "Level_Poolrooms": return "Poolrooms — El complejo";
             case "Level_Auditorio": return "Auditorio UTEZ";
+            case "Level_Biblioteca": return "Biblioteca — El Velador";
             default: return escena;
         }
     }

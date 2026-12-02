@@ -7,13 +7,19 @@ using UnityEngine.SceneManagement;
 /// Mario 64: por puertas se conectan las escenas y al acabar una vuelves para ir a la siguiente").
 ///
 /// El lobby es el estacionamiento (Level_03): en el andador y la malla del este están las puertas
-/// de los cuatro edificios. Cada edificio es un nivel; al terminarlo vuelves a la explanada, frente
-/// a su puerta. El portón del campus abre cuando los cuatro reportan su evacuación.
+/// de los edificios. Cada edificio es un nivel; al terminarlo vuelves a la explanada, frente a su
+/// puerta. El portón del campus abre cuando TODOS reportan su evacuación (<see cref="Todos"/>).
 ///
 ///   Docencia 3   abierto desde el inicio           (Lalo: el Vigilante)
 ///   Auditorio    abierto desde el inicio           (Josué: las 3 piezas)
 ///   CEDIM        cuando Docencia 3 está evacuado   (Lalo: el Operador)
 ///   Poolrooms    con 2 edificios evacuados         (PanAdir: la Araña y las válvulas)
+///   Biblioteca   cuando el Auditorio está evacuado (Víctor: el Velador y las lámparas)
+///
+/// Para agregar un edificio basta una entrada más en <see cref="Edificios"/> y, si tiene condición
+/// propia para salir, un caso en <see cref="SalidaLista"/>. Todo lo demás (el tablero, el mapa, la
+/// lista de la pausa, la tarjeta de "edificio evacuado", el guardado y el portón) sale de aquí.
+/// Ver 02-tecnico/38-nivel-biblioteca.md.
 ///
 /// Esta clase es lo único que sabe de edificios: las puertas (<see cref="BuildingPortalDoor"/>),
 /// las salidas de cada nivel, la guía, la pausa, el mapa, el tablero y el gabinete le preguntan aquí.
@@ -49,6 +55,9 @@ public static class Campana
             requisito = "Evacúa Docencia 3 para abrir el CEDIM", abierto = () => Terminado("docencia3") },
         new Edificio { id = "poolrooms", nombre = "Poolrooms", escena = "Level_Poolrooms", conArticulo = "a las Poolrooms", evacuado = "Poolrooms evacuadas",
             requisito = "Evacúa 2 edificios para bajar a las cisternas", abierto = () => Cuantos >= 2 },
+        // (2026-12-02) la Biblioteca: el Velador y las lámparas de emergencia (38-nivel-biblioteca.md)
+        new Edificio { id = "biblioteca", nombre = "Biblioteca", escena = "Level_Biblioteca", conArticulo = "a la Biblioteca", evacuado = "Biblioteca evacuada",
+            requisito = "Evacúa el Auditorio para abrir la Biblioteca", abierto = () => Terminado("auditorio") },
     };
 
     public static int Total => Edificios.Length;
@@ -132,6 +141,15 @@ public static class Campana
                 if (MisionAuditorio.Completa) return true;
                 motivo = $"Te faltan piezas ({MisionAuditorio.Recogidos}/{Mathf.Max(3, MisionAuditorio.Total)}).";
                 return false;
+            case "biblioteca":
+            {
+                // sin lámparas en la escena (un nivel a medio armar) la salida no se bloquea:
+                // nunca hay que dejar al jugador encerrado por una escena incompleta
+                int total = LamparaEmergencia.Total;
+                if (total <= 0 || LamparaEmergencia.Encendidas >= total) return true;
+                motivo = $"El archivo sigue a oscuras: enciende las lámparas de emergencia ({LamparaEmergencia.Encendidas}/{total}).";
+                return false;
+            }
             default:
                 return true;
         }

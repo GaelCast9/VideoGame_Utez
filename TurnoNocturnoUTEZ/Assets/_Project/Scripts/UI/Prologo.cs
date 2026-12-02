@@ -246,6 +246,26 @@ public class Prologo : MonoBehaviour
                     nota = "El agua es tu refugio: si la araña te persigue en lo seco, salta al agua para obligarla a subir al techo y marcharse a otra ala.",
                 });
                 break;
+
+            // (2026-12-02) la Biblioteca: el Velador y la linterna (38-nivel-biblioteca.md). Estas
+            // dos páginas no son adorno: sin ellas el jugador no sabe que la luz lo delata y el
+            // nivel es injusto.
+            case "Level_Biblioteca":
+                p.Add(new Pagina
+                {
+                    encabezado = "BIBLIOTECA  ·  UTEZ",
+                    titulo = "El Velador",
+                    cuerpo = "Entre las estanterías hay algo que no ve ni oye: sigue la luz. Con la linterna apagada le puedes pasar al lado y no se entera. En cuanto la enciendes y te tiene a la vista, va directo por ti.",
+                    nota = "F apaga la linterna. Apagarla mientras te persigue no basta: sigue unos segundos hacia donde vio la luz.",
+                });
+                p.Add(new Pagina
+                {
+                    encabezado = "TU OBJETIVO",
+                    titulo = "Ilumina el archivo",
+                    cuerpo = "Enciende las lámparas de emergencia del archivo. Cada una se queda prendida, y el Velador ronda las salas con luz: el camino de vuelta no va a ser el mismo que el de ida.",
+                    nota = "Las filas de estanterías cortan la línea de vista, y los casilleros te tapan la luz. Al salir por la puerta de servicio vuelves a la explanada.",
+                });
+                break;
         }
         return p;
     }
@@ -265,11 +285,18 @@ public class Prologo : MonoBehaviour
                 titulo = "La explanada",
                 cuerpo = "Por fin afuera. Pero el portón del campus no abre: necesita corriente y el reporte de evacuación de cada edificio. La entidad salió detrás de ti.",
             });
+            // (2026-12-02) la lista sale de Campana.Edificios: al agregar un edificio este texto
+            // se actualiza solo (antes decía "Docencia 3, el Auditorio, el CEDIM y las Poolrooms")
+            var nombres = new List<string>();
+            foreach (Campana.Edificio e in Campana.Edificios) nombres.Add(e.nombre);
+            string lista = nombres.Count > 1
+                ? string.Join(", ", nombres.GetRange(0, nombres.Count - 1)) + " y " + nombres[nombres.Count - 1]
+                : string.Join(", ", nombres);
             p.Add(new Pagina
             {
                 encabezado = "TU OBJETIVO",
                 titulo = "Evacúa los edificios",
-                cuerpo = "En el andador y en la malla del este están las puertas de Docencia 3, el Auditorio, el CEDIM y las Poolrooms. Termina cada uno y vuelves aquí, frente a su puerta. Con los cuatro evacuados, mete el fusible en el gabinete de la esquina noreste y cruza el portón.",
+                cuerpo = $"En el andador y en la malla del este están las puertas de {lista}. Termina cada uno y vuelves aquí, frente a su puerta. Con los {total} evacuados, mete el fusible en el gabinete de la esquina noreste y cruza el portón.",
                 nota = "La luz sobre cada puerta dice si está abierta (verde), cerrada (roja) o ya evacuada (blanca). El tablero del andador y el mapa (M) marcan el avance.",
             });
             return;

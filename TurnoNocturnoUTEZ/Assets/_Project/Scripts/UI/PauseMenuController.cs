@@ -444,7 +444,7 @@ public class PauseMenuController : MonoBehaviour
                     objetivos.Add((false, "Salir por el acceso principal"));
                     break;
                 case "Level_03":
-                    // (2026-11-28) la explanada: los cuatro edificios, después el gabinete y el portón
+                    // (2026-11-28) la explanada: todos los edificios, después el gabinete y el portón
                     foreach (Campana.Edificio e in Campana.Edificios)
                     {
                         string nota = Campana.Terminado(e.id) ? "" : Campana.Abierto(e) ? " — puerta abierta" : " — " + e.requisito.ToLowerInvariant();
