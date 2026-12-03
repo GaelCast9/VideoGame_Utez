@@ -11,6 +11,16 @@ acabar una vuelves al lobby para ir a la siguiente.
   entrega.
 - **Docencia 4 sigue siendo la entrada y el tutorial:** los niveles 1 y 2.
 
+**El lobby es zona segura: no lleva monstruo (2026-12-03).**
+- Reutilizar la escena trajo también al enemigo del Nivel 3 original (`Enemy_Espectro` y su ronda
+  `EnemyWaypoints`, de `26-nivel3-exterior.md`, fase 7.7), cuando el estacionamiento era un nivel
+  completo con persecución. Al volverse lobby el 28-nov se quedaron ahí por olvido: te perseguían
+  mientras escogías edificio.
+- Se quitaron de la escena, y `Dev_Explanada.QuitarMonstruo` los vuelve a quitar cada vez que se
+  rearma la campaña, para que regenerar `Level_03` no los traiga de vuelta.
+- La tensión del nivel sigue siendo la del Nivel 3: las farolas apagadas hasta el fusible, la
+  niebla y el portón. Los escondites (el contenedor) se quedan como props.
+
 ## Cómo se juega
 
 ```
@@ -155,4 +165,8 @@ consola.
 
   Su salida puede ser un `LevelCompleteTrigger` o una `BuildingPortalDoor` hacia `Level_03`.
 - **Volver a armar la explanada** (si alguien regenera `Level_03`): `Tools → TurnoNocturno →
-  Campaña → 1`.
+  Campaña → 1`. Esto también deja el lobby sin monstruo.
+- **Si alguna vez se quiere monstruo en la explanada:** habría que quitar la llamada a
+  `QuitarMonstruo` en `Dev_Explanada.ArmarLevel03` y volver a poner el enemigo con
+  `Tools → TurnoNocturno → Nivel 3 → 1`, que lo acomoda y le arma la ronda de 12 puntos pero ya no
+  lo crea.

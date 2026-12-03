@@ -15,7 +15,8 @@ using UnityEngine.AI;
 ///   Level_03        · puertas del Auditorio, de las Poolrooms y de la Biblioteca en la malla del
 ///                     este (copias de la puerta de Docencia 3 de Lalo, con su letrero);
 ///                   · un punto de llegada frente a cada puerta que no lo tenga;
-///                   · el tablero de evacuación en el andador, de frente al inicio del nivel.
+///                   · el tablero de evacuación en el andador, de frente al inicio del nivel;
+///                   · sin monstruo: el lobby es zona segura (ver QuitarMonstruo).
 ///   Auditorio,      · LevelBootstrap con restoreRunItems: el inventario de la campaña entra y sale.
 ///   Poolrooms
 ///   Poolrooms       · un NavMesh solo para el plano del mapa (la Araña no lo usa).
@@ -131,9 +132,32 @@ public static class Dev_Explanada
             log.Append($"llegada de {d.name} en {p}. ");
         }
 
+        QuitarMonstruo(log);
         ArmarTablero(log);
         EditorSceneManager.MarkSceneDirty(escena);
         EditorSceneManager.SaveScene(escena);
+    }
+
+    /// <summary>
+    /// (2026-12-03) La explanada es el lobby: es zona segura y no lleva monstruo. El enemigo
+    /// (<c>Enemy_Espectro</c>) y su ronda (<c>EnemyWaypoints</c>) venian del Nivel 3 original
+    /// (<c>26-nivel3-exterior.md</c>, fase 7.7), cuando el estacionamiento era un nivel completo,
+    /// y al volverse lobby el 2026-11-28 se quedaron ahi por olvido. Aqui se quitan, para que
+    /// rearmar la campana no los traiga de vuelta.
+    /// </summary>
+    static void QuitarMonstruo(StringBuilder log)
+    {
+        int n = 0;
+        foreach (var cerebro in Object.FindObjectsByType<EnemyBrain>(FindObjectsInactive.Include))
+        {
+            if (cerebro == null) continue;
+            log.Append($"fuera el monstruo '{cerebro.name}' (el lobby es zona segura). ");
+            Object.DestroyImmediate(cerebro.gameObject);
+            n++;
+        }
+        GameObject ronda = GameObject.Find("EnemyWaypoints");
+        if (ronda != null) { Object.DestroyImmediate(ronda); log.Append("fuera su ronda. "); n++; }
+        if (n == 0) log.Append("sin monstruo en la explanada. ");
     }
 
     static float Piso(Vector3 p)
