@@ -3,6 +3,11 @@
 El 5.º edificio de la campaña. Plan y auditoría previa en
 [`37-auditoria-logica-y-nuevo-edificio.md`](37-auditoria-logica-y-nuevo-edificio.md).
 
+> **Libros, desorden y tres Veladores (2026-12-03).** Los estantes estaban vacíos y el nivel se
+> sentía grande para un solo monstruo. Ahora el acervo tiene libros de verdad
+> ([`39-asset-de-libros.md`](39-asset-de-libros.md)), rondan **tres Veladores** (uno por zona), y
+> hay carritos de devolución, sillas fuera de sitio, libros por el piso y letreros. Está en el §7.
+
 > **2.ª planta (2026-12-02, por la tarde).** La primera versión era un cuarto de 34 × 26 m con
 > tres filas de estantes y se jugaba sin encender la linterna. Está rehecha: 60 × 44 m con nueve
 > zonas, construida con el kit del campus en vez de cajas de colores, y con luz de luna por las
@@ -15,7 +20,7 @@ El 5.º edificio de la campaña. Plan y auditoría previa en
 | Planta | 60 × 44 m, un solo piso, 3.05 m de alto (el módulo de `AulasUTEZ/Wall`) |
 | `id` de campaña | `biblioteca` (**no cambiar**: va en las partidas guardadas) |
 | Se abre | al evacuar el Auditorio |
-| Monstruo | el **Velador** — le atrae la luz |
+| Monstruo | **tres Veladores** (desde el 2026-12-03, §7) — les atrae la luz |
 | Misión | encender las **3 lámparas de emergencia**: archivo, hemeroteca y sala de cómputo |
 | Salida | la puerta de servicio del vestíbulo, detrás de una reja |
 | Puerta en la explanada | `Portal_Biblioteca` en `(22.8, 0.5, 40)` — la primera de las tres de la malla del este |
@@ -100,6 +105,8 @@ cancelas.
 - Cada hilera está **partida** por el cruce en `z = −5 … −2`. Es deliberado: sin ese corte, meterse
   a un pasillo con el Velador en la boca es muerte segura y el nivel se vuelve injusto.
 - Estantes a **1.95 m**: por encima de la vista, cortan la línea de vista de verdad.
+- **Con libros desde el 2026-12-03** (§7): y no solo se ven, también es lo que hace que corten la
+  vista de verdad, porque el estante por sí solo dejaba pasar el rayo entre tabla y tabla.
 
 ### Las 3 lámparas
 
@@ -296,7 +303,8 @@ Corriendo el paso 1 desde el editor, sin errores de consola:
 | --- | --- |
 | NavMesh | 1690 triángulos |
 | Lámparas | **3/3** alcanzables desde el inicio, con `PathComplete` |
-| Rondas del Velador | **15/15** waypoints alcanzables |
+| Rondas de los Veladores | **17/17**, **8/8** y **10/10** waypoints alcanzables (2026-12-03) |
+| Libros | 392 caras de estante llenas de 238 estantes, 413 objetos |
 | Casilleros | **9/9** sobre NavMesh |
 | Linterna | 5.5 / 30 m / 74° en la instancia de esta escena |
 | Luces | 24 encendidas, 4 con sombra |
@@ -315,8 +323,117 @@ escena no lo esté: para juzgar la luz **hay que entrar en Play**.
 | 1 | **El primer sitio donde tocar el brillo ya no son las luces, es el grade.** Subir o bajar `postExposure` (hoy `−0.45`) antes que nada | `Volumen_Biblioteca.asset` / `Dev_SetupBiblioteca.AjustarPostproceso` |
 | 2 | Si aun así se juega sin linterna, bajar `Luces_Tenues` (hoy `0.1`) o quitar focos de luna | `Dev_SetupBiblioteca` |
 | 3 | `alcanceLuz = 24` y `velocidadAtraido = 4.15`: si no da tiempo a reaccionar, baja la velocidad antes que el alcance (el alcance es lo que hace legible la regla) | Inspector del Velador |
-| 4 | `CriaturaProcedural.LateUpdate` lanza `NullReferenceException` cada frame con el visual del Velador. No afecta al NavMesh ni a la mecánica, pero ensucia la consola y hay que mirarlo | `Enemy/CriaturaProcedural.cs:392` |
+| 4 | ~~`CriaturaProcedural.LateUpdate` lanza `NullReferenceException` cada frame~~ **No reproduce** (2026-12-03): con los tres Veladores en Play, 0 errores en consola. Si vuelve a salir, el `_bloque` nulo de la línea 392 significa que el `Awake` se rompió antes de acabar | `Enemy/CriaturaProcedural.cs:392` |
 | 5 | La escena sigue en **binario** (salió así por copiarse de `Level_01`). Conviene pasarla a texto mientras nadie más la ha tocado (E14 de la auditoría 37) | — |
-| 6 | Falta un letrero de "BIBLIOTECA" en la fachada y props sueltos (libros tirados, carritos, sillas fuera de sitio) | `Dev_SetupBiblioteca` |
-| 7 | El nivel no tiene `SealedLockerDirector` a propósito (al Velador le dan igual los casilleros). Si alguna vez entra un `EnemyBrain` aquí, hay que agregarlo | — |
+| 6 | ~~Libros, letrero y props sueltos~~ **Hecho** (§7): estantes llenos, letrero de BIBLIOTECA y de zona, 5 carritos, 10 sillas fuera de sitio y 71 libros por el piso | `Dev_SetupBiblioteca` |
+| 7 | El nivel no tiene `SealedLockerDirector` a propósito (a los Veladores les dan igual los casilleros). Si alguna vez entra un `EnemyBrain` aquí, hay que agregarlo | — |
+| 9 | **El reparto de los tres hay que sentirlo jugando** (§7): si agobia, lo primero que hay que tocar es el `alcance` de los dos nuevos (hoy 18 m), no su velocidad | `Dev_SetupBiblioteca.Veladores` |
 | 8 | Si la campaña queda demasiado larga para la demostración, está la variante de §2.7 de la auditoría 37: un campo `obligatorio` en `Campana.Edificio` deja la Biblioteca como edificio extra y el portón sigue pidiendo 4 | `Systems/Campana.cs` |
+
+---
+
+## 7. Los libros y los tres Veladores (2026-12-03)
+
+### Los estantes ya no están vacíos
+
+El `Estante.prefab` del kit es una rejilla abierta: cuatro postes de 3 cm y cuatro tablas. Con 238
+estantes a la vista, que estuvieran vacíos era lo primero que se notaba al entrar.
+
+El asset de libros y cómo está hecho están en [`39-asset-de-libros.md`](39-asset-de-libros.md); se
+genera con `Tools → TurnoNocturno → Props → 1`. Aquí los pone
+`Dev_SetupBiblioteca.LlenarEstantes`, que corre dentro del paso 1 de siempre:
+
+| | |
+| --- | --- |
+| Caras llenas | **392** de 238 estantes · **413 objetos** en total |
+| Qué se salta | **7 caras** contra un muro o contra otro estante (un rayo de 40 cm lo decide) y **77** dejadas vacías a propósito, una de cada seis |
+| Coste | una llamada de dibujo por cara (un solo material), ~500 triángulos cada una, **sin sombras** |
+| NavMesh | **los libros no lo tocan**: sigue en 1690 triángulos, y los 13 destinos del nivel (3 lámparas, la salida y los 9 casilleros) siguen siendo alcanzables desde el inicio. Con los carritos del desorden queda en **1774** |
+
+**Y además cierran las hileras.** El collider de los libros tapa el hueco de 48 cm entre tabla y
+tabla por el que se colaba el rayo del Velador. "Las filas de estanterías cortan la línea de vista"
+(§1) ahora es verdad del todo.
+
+### Tres Veladores, uno por zona
+
+Con uno solo, un edificio de 60 × 44 m se recorría demasiado tranquilo. Ahora son tres, definidos
+en `Dev_SetupBiblioteca.Veladores`:
+
+| Monstruo | Su zona | Ronda | Alcance de la luz | Arranca |
+| --- | --- | --- | --- | --- |
+| `El_Velador` | acervo, hemeroteca y nave — 32 m alrededor de (0, −4) | 17 puntos | 24 m | 9 s |
+| `El_Velador_Norte` | lectura, salas de trabajo, cubículos y archivo — 20 m alrededor de (−13, 13) | 8 puntos | 18 m | 15 s |
+| `El_Velador_Este` | cómputo, nave este y la boca del vestíbulo — 24 m alrededor de (17, 2) | 10 puntos | 18 m | 20 s |
+
+Los puntos de ronda van por el centro de los pasillos del acervo (x = ±7.6, ±10.7, ±13.8, ±16.9,
+±20.0, ±23.1), por la nave (x = −5…5) y por el cruce (z = −5…−2). El paso 1 los comprueba y lo dice
+en la consola: `El_Velador: 17/17 puntos de ronda alcanzables`.
+
+**Tres no son tres veces más difícil, y eso es a propósito.** El Velador corre a 4.15 m/s, más de
+lo que corre el jugador sin estamina: tres persiguiendo a la vez convertirían encender la linterna
+en medio del acervo en muerte segura, y el nivel dejaría de tener lectura. Así que `Velador.cs`
+reparte el papel (ver el bloque "los tres a la vez"):
+
+- **solo uno persigue a la vez.** El primero que ve la luz se queda el turno;
+- **los otros dos sí reaccionan,** pero en `Perdiendo`: van hacia donde vieron la luz a 2.6 m/s. Te
+  cierran la salida en vez de alcanzarte, que es lo que hace que tres den miedo y uno no;
+- **cada uno vuelve a su zona** cuando te pierde (`zonaRadio`), y solo se desvía a una lámpara
+  encendida si esa lámpara cae dentro de su zona. Sin eso los tres acabarían amontonados donde se
+  vio la última luz y el resto del edificio se quedaría vacío;
+- **el aviso de "Algo vino hacia la luz…" sale una sola vez** entre los tres, no una por monstruo;
+- arrancan **escalonados** (9, 15 y 20 s) y con prioridades de esquiva distintas, para que no se
+  traben si se cruzan en un pasillo.
+
+### Lo comprobado en Play (2026-12-03)
+
+Entrando en Play en `Level_Biblioteca`, **0 errores y 0 avisos** en consola, y:
+
+```
+[Velador] El_Velador listo: 17 puntos de ronda, zona 32 m alrededor de (0, -4), luz a 24 m, arranca en 9 s.
+[Velador] El_Velador_Norte listo: 8 puntos de ronda, zona 20 m alrededor de (-13, 13), luz a 18 m, arranca en 15 s.
+[Velador] El_Velador_Este listo: 10 puntos de ronda, zona 24 m alrededor de (17, 2), luz a 18 m, arranca en 20 s.
+[Velador] El_Velador empieza a rondar hacia (0.00, 0.00, -12.00).        ← a los 9 s
+[Velador] El_Velador_Norte empieza a rondar hacia (-24.00, 0.00, 8.50).  ← a los 15 s
+[Velador] El_Velador_Este empieza a rondar hacia (12.00, 0.00, 11.00).   ← a los 20 s
+```
+
+**Lo que no está comprobado** y hay que jugar: si tres agobian o si el reparto se nota, y si los
+dos nuevos se cruzan demasiado por el acervo. El primer número que hay que tocar es su `alcance`
+(18 m), no su velocidad: el alcance es lo que hace legible la regla.
+
+### El desorden y los letreros
+
+Lo que hace que parezca una biblioteca abandonada a media noche y no un render. Lo pone
+`Dev_SetupBiblioteca.ConstruirDesorden`, con un `System.Random` de **semilla fija**: volver a
+generar el nivel da exactamente el mismo desorden, que si no, cada build se ve distinta.
+
+| Qué | Cuánto | Dónde |
+| --- | --- | --- |
+| Carritos de devolución | **5** (3 con libros encima) | nave central ×2, lectura, vestíbulo, hemeroteca |
+| Sillas fuera de sitio | **10**, 3 de ellas **volcadas** | lectura, salas, vestíbulo y cómputo |
+| Libros por el piso | **71** — sueltos en los 12 pasillos del acervo y 8 montones mal apilados | todo el nivel |
+| Papeles y tazas | 9 papeles, una taza en la recepción y una rota en el piso | recepción y pasos |
+
+**Lo delicado aquí es qué lleva collider.**
+
+- **Los carritos sí**, uno solo en la raíz: son estorbos de verdad. Por eso van **siempre en sitio
+  ancho** (la nave de 10 m, el vestíbulo, lectura) y **nunca en un pasillo del acervo**, que mide
+  2.2 m y se cerraría.
+- **Lo del suelo no** (libros, papeles, tazas): sin collider no carva el NavMesh, no te frena al
+  caminar y, sobre todo, **no se mete en el rayo de visión del Velador**. Es pintura.
+
+Para que no se vuelva a colar un carrito donde no debe, el paso 1 ahora termina con
+`ComprobarDestinos()`: desde donde arranca el jugador, comprueba que se llega a las 3 lámparas, a
+la salida y a los 9 casilleros, y lo dice en la consola —
+`[Biblioteca] 13/13 destinos alcanzables desde el inicio`. Si algún día sale un error ahí, lo
+primero que hay que mirar es si un carrito nuevo cerró un paso.
+
+**Los letreros.** El grande de `BIBLIOTECA` va en el muro de la recepción mirando al sur, que es
+por donde entra el jugador, y hay cuatro de zona (`HEMEROTECA`, `LECTURA`, `SALA DE CÓMPUTO`,
+`ARCHIVO`) puestos **para quien llega**: se leen cruzando el acervo, que es como se busca cada
+lámpara. Usan la fuente fuerte del tema, igual que el letrero de `SERVICIO` de la puerta.
+
+> **Ojo con la orientación.** Un `TextMesh` se lee de frente desde su **−z local**: un letrero que
+> se lee caminando hacia el norte va con **yaw 0**, y uno que se lee caminando hacia el sur con
+> **yaw 180**. Al revés sale **en espejo**, y así salieron los cinco la primera vez. El de
+> `SERVICIO` ya estaba bien (se lee desde dentro del vestíbulo, mirando al sur).

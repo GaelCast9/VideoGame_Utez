@@ -89,6 +89,9 @@ public static class Dev_SetupBiblioteca
     const string PfExtintor = Pasillo + "Extinguisher.prefab";
     const string PfTeclado = "Assets/_Project/Art/Prefabs/Props/Teclado.prefab";
     const string PfLibro = "Assets/_Project/Art/Prefabs/Props/Libro.prefab";
+    const string PfPapeles = "Assets/_Project/Art/Prefabs/Props/Papeles.prefab";
+    const string PfTaza = "Assets/_Project/Art/Prefabs/Props/Taza.prefab";
+    const string PfTazaRota = "Assets/_Project/Art/Prefabs/Props/TazaRota.prefab";
 
     // materiales reales del campus, de los que se sacan las copias con repetición
     const string MatLoseta = "Assets/_Project/Art/Materials/PasilloUTEZ/Mat_UTEZ_FloorTile.mat";
@@ -169,11 +172,15 @@ public static class Dev_SetupBiblioteca
         GameObject reja = ConstruirVestibuloYSalida(root, mats);
         ConstruirLamparas(root, mats, reja);
         ConstruirEscondites(root);
+        LlenarEstantes(root);
+        ConstruirDesorden(root, mats);
         AjustarLuzGlobal(escena);
         AjustarPostproceso(escena);
-        ColocarVelador(escena, root);
+        ColocarVeladores(escena, root);
         ConfigurarJugadorYHud(escena);
         HornearNavMesh(escena);
+        ComprobarRondas();
+        ComprobarDestinos();
         DesactivarOclusion();
 
         EditorSceneManager.MarkSceneDirty(escena);
@@ -188,6 +195,10 @@ public static class Dev_SetupBiblioteca
                   "  · luz de luna por las ventanas del perímetro y las claraboyas de la nave\n" +
                   "  · 3 lámparas de emergencia: archivo (NO), hemeroteca (O) y cómputo (NE)\n" +
                   "  · 9 casilleros, 4 de ellos dentro de las salas cerradas\n" +
+                  "  · los estantes llenos de libros (Dev_LibrosAsset)\n" +
+                  "  · desorden: carritos de devolución, sillas fuera de sitio y libros por el piso\n" +
+                  "  · letrero de BIBLIOTECA en la recepción y letreros de zona\n" +
+                  $"  · {Veladores.Length} Veladores, uno por zona\n" +
                   "  · SIGUIENTE: Tools → TurnoNocturno → Biblioteca → 2 (la puerta en la explanada)");
     }
 
@@ -972,42 +983,134 @@ public static class Dev_SetupBiblioteca
         Debug.Log($"[Biblioteca] {sitios.Length} casilleros, 4 de ellos dentro de salas cerradas.");
     }
 
-    // ---------------------------------------------------------------- el Velador
-    static void ColocarVelador(Scene s, Transform root)
+    // ---------------------------------------------------------------- los Veladores
+    /// <summary>
+    /// Un Velador y su zona. Con uno solo (2026-12-02) el nivel de 60 × 44 se sentía vacío: te lo
+    /// cruzabas cada minuto y medio. Ahora son tres, cada uno rondando lo suyo, así que siempre hay
+    /// alguien cerca sin que ninguno tenga que recorrer el edificio entero.
+    ///
+    /// Que sean tres NO multiplica por tres la dificultad: <see cref="Velador"/> reparte el papel
+    /// de perseguidor, y solo uno se lanza a la vez (ver "los tres a la vez" en ese script). Los
+    /// otros dos van hacia la luz a velocidad de ronda y te cierran la salida.
+    /// </summary>
+    struct ZonaVelador
     {
-        GameObject anterior = Buscar(s, "El_Velador");
-        if (anterior != null) Object.DestroyImmediate(anterior);
+        public string nombre;
+        public Vector3 inicio;
+        public Vector3 centro;
+        public float radio;
+        /// <summary>Hasta dónde le llega la linterna del jugador, en metros.</summary>
+        public float alcance;
+        /// <summary>Segundos quieto al empezar el nivel. Escalonados para que no arranquen a la vez.</summary>
+        public float espera;
+        public Vector3[] ronda;
+    }
 
-        var velador = new GameObject("El_Velador");
-        SceneManager.MoveGameObjectToScene(velador, s);
-        velador.transform.SetPositionAndRotation(new Vector3(0f, 0.05f, 0f), Quaternion.Euler(0f, 180f, 0f));
+    /// <summary>
+    /// Las tres zonas. Los puntos van por el centro de los pasillos del acervo
+    /// (x = ±7.6, ±10.7, ±13.8, ±16.9, ±20.0, ±23.1), por la nave central (x = −5…5) y por el
+    /// cruce (z = −5…−2). <see cref="ComprobarRondas"/> avisa en la consola si alguno queda fuera
+    /// del NavMesh.
+    /// </summary>
+    static readonly ZonaVelador[] Veladores =
+    {
+        new ZonaVelador
+        {
+            // el de siempre: el acervo, la hemeroteca y la nave. El más peligroso y el que más
+            // alcance tiene, porque es la zona por la que hay que pasar para todo.
+            nombre = "El_Velador",
+            inicio = new Vector3(0f, 0.05f, -8f),
+            centro = new Vector3(0f, 0f, -4f),
+            radio = 32f,
+            alcance = 24f,
+            espera = 9f,
+            ronda = new[]
+            {
+                new Vector3(0f, 0f, -12f),    new Vector3(-7.6f, 0f, -10f),
+                new Vector3(-13.8f, 0f, -11f), new Vector3(-20f, 0f, -10f),
+                new Vector3(-27f, 0f, -6f),   new Vector3(-27f, 0f, 0f),
+                new Vector3(-13.8f, 0f, -3.5f), new Vector3(0f, 0f, -3.5f),
+                new Vector3(13.8f, 0f, -3.5f), new Vector3(23.1f, 0f, -8f),
+                new Vector3(16.9f, 0f, -11f), new Vector3(7.6f, 0f, -10f),
+                new Vector3(0f, 0f, -8f),     new Vector3(-10.7f, 0f, 3f),
+                new Vector3(0f, 0f, 2f),      new Vector3(10.7f, 0f, 3f),
+                new Vector3(20f, 0f, 2f),
+            },
+        },
+        new ZonaVelador
+        {
+            // el ala norte: lectura, las salas de trabajo, los cubículos y el archivo (lámpara 01)
+            nombre = "El_Velador_Norte",
+            inicio = new Vector3(-12f, 0.05f, 10f),
+            centro = new Vector3(-13f, 0f, 13f),
+            radio = 20f,
+            alcance = 18f,
+            espera = 15f,
+            ronda = new[]
+            {
+                new Vector3(-24f, 0f, 8.5f),  new Vector3(-15f, 0f, 10f),
+                new Vector3(-6f, 0f, 8.5f),   new Vector3(2f, 0f, 10f),
+                new Vector3(-10f, 0f, 12.5f), new Vector3(-25f, 0f, 12.5f),
+                new Vector3(-26f, 0f, 18f),   new Vector3(-15f, 0f, 12.5f),
+            },
+        },
+        new ZonaVelador
+        {
+            // el este: la sala de cómputo (lámpara 03), la nave este y la boca del vestíbulo.
+            // Es el que te encuentra al entrar al nivel, pero arranca 20 s tarde.
+            nombre = "El_Velador_Este",
+            inicio = new Vector3(20f, 0.05f, 9f),
+            centro = new Vector3(17f, 0f, 2f),
+            radio = 24f,
+            alcance = 18f,
+            espera = 20f,
+            ronda = new[]
+            {
+                new Vector3(12f, 0f, 11f),   new Vector3(20f, 0f, 9f),
+                new Vector3(26f, 0f, 14f),   new Vector3(20f, 0f, 19f),
+                new Vector3(10f, 0f, 18f),   new Vector3(27f, 0f, 2f),
+                new Vector3(23.1f, 0f, -6f), new Vector3(16.9f, 0f, -11f),
+                new Vector3(16f, 0f, -17f),  new Vector3(10f, 0f, -19f),
+            },
+        },
+    };
+
+    static void ColocarVeladores(Scene s, Transform root)
+    {
+        foreach (ZonaVelador z in Veladores)
+        {
+            GameObject anterior = Buscar(s, z.nombre);
+            if (anterior != null) Object.DestroyImmediate(anterior);
+        }
+        GameObject rondasViejas = Buscar(s, "Rondas_Velador");
+        if (rondasViejas != null) Object.DestroyImmediate(rondasViejas);
 
         var rondas = new GameObject("Rondas_Velador").transform;
         rondas.SetParent(root, false);
-        Vector3[] puntos =
-        {
-            new Vector3(8f, 0f, -18f),
-            new Vector3(-6f, 0f, -19f),
-            new Vector3(0f, 0f, -16f),
-            new Vector3(0f, 0f, -10f),
-            new Vector3(27f, 0f, -8f),
-            new Vector3(0f, 0f, -3.5f),
-            new Vector3(-27f, 0f, -1f),
-            new Vector3(0f, 0f, 3f),
-            new Vector3(-20f, 0f, 10f),
-            new Vector3(-25f, 0f, 17f),
-            new Vector3(-15f, 0f, 16.5f),
-            new Vector3(-5f, 0f, 16.5f),
-            new Vector3(0f, 0f, 10f),
-            new Vector3(12f, 0f, 11f),
-            new Vector3(26f, 0f, 19f),
-        };
-        var transforms = new Transform[puntos.Length];
-        for (int i = 0; i < puntos.Length; i++)
+
+        int n = 0;
+        foreach (ZonaVelador z in Veladores)
+            ColocarUnVelador(s, rondas, z, n++);
+
+        Debug.Log($"[Biblioteca] {Veladores.Length} Veladores colocados. Solo uno persigue a la vez: " +
+                  "los otros van hacia la luz a velocidad de ronda (ver Velador.cs).");
+    }
+
+    static void ColocarUnVelador(Scene s, Transform rondas, ZonaVelador z, int indice)
+    {
+        var velador = new GameObject(z.nombre);
+        SceneManager.MoveGameObjectToScene(velador, s);
+        velador.transform.SetPositionAndRotation(z.inicio, Quaternion.Euler(0f, 180f, 0f));
+
+        var grupo = new GameObject("Ronda_" + z.nombre).transform;
+        grupo.SetParent(rondas, false);
+
+        var transforms = new Transform[z.ronda.Length];
+        for (int i = 0; i < z.ronda.Length; i++)
         {
             var wp = new GameObject($"WP_{i + 1:00}").transform;
-            wp.SetParent(rondas, false);
-            wp.localPosition = puntos[i];
+            wp.SetParent(grupo, false);
+            wp.localPosition = z.ronda[i];
             transforms[i] = wp;
         }
 
@@ -1023,6 +1126,8 @@ public static class Dev_SetupBiblioteca
         agente.angularSpeed = 480f;
         agente.stoppingDistance = 0.4f;
         agente.autoBraking = false;
+        // prioridades distintas: si dos se cruzan en un pasillo, uno cede y no se quedan trabados
+        agente.avoidancePriority = 50 + indice;
 
         var cuerpo = velador.AddComponent<CapsuleCollider>();
         cuerpo.center = Vector3.up * 1.05f;
@@ -1039,11 +1144,468 @@ public static class Dev_SetupBiblioteca
             figura = vis.transform;
         }
         else
-            Debug.LogWarning($"[Biblioteca] No existe {MonstruoPrefab}: el Velador queda invisible. " +
+            Debug.LogWarning($"[Biblioteca] No existe {MonstruoPrefab}: {z.nombre} queda invisible. " +
                              "Corre Tools → TurnoNocturno → Monstruo → 1.");
 
         var comp = velador.AddComponent<Velador>();
-        comp.Configurar(transforms, ojo, figura);
+        comp.Configurar(transforms, ojo, figura, z.centro, z.radio, z.alcance, z.espera);
+    }
+
+    /// <summary>
+    /// Después de hornear: ¿cada punto de ronda cae sobre el NavMesh y se llega a él desde donde
+    /// arranca su monstruo? Un punto suelto no rompe nada (el Velador pasa al siguiente), pero si
+    /// fallan varios es que la zona quedó incomunicada y ese monstruo no se va a mover de su sitio.
+    /// </summary>
+    static void ComprobarRondas()
+    {
+        foreach (Velador v in Object.FindObjectsByType<Velador>(FindObjectsInactive.Include))
+        {
+            ZonaVelador? zona = null;
+            foreach (ZonaVelador z in Veladores)
+                if (z.nombre == v.name) zona = z;
+            if (zona == null) continue;
+
+            Vector3 desde = v.transform.position;
+            if (NavMesh.SamplePosition(desde, out NavMeshHit casa, 4f, NavMesh.AllAreas))
+                desde = casa.position;
+            else
+                Debug.LogError($"[Biblioteca] {v.name} arranca fuera del NavMesh ({v.transform.position}): " +
+                               "no se va a mover. Cambia su 'inicio' en Veladores.");
+
+            int bien = 0;
+            var camino = new NavMeshPath();
+            foreach (Vector3 p in zona.Value.ronda)
+            {
+                if (!NavMesh.SamplePosition(p, out NavMeshHit hit, 2.5f, NavMesh.AllAreas))
+                {
+                    Debug.LogWarning($"[Biblioteca] {v.name}: el punto de ronda {p} no cae en el NavMesh " +
+                                     "(¿dentro de un estante o de una sala cerrada?).");
+                    continue;
+                }
+                if (NavMesh.CalculatePath(desde, hit.position, NavMesh.AllAreas, camino)
+                    && camino.status == NavMeshPathStatus.PathComplete)
+                    bien++;
+                else
+                    Debug.LogWarning($"[Biblioteca] {v.name}: no hay camino hasta {p}.");
+            }
+            Debug.Log($"[Biblioteca] {v.name}: {bien}/{zona.Value.ronda.Length} puntos de ronda alcanzables.");
+        }
+    }
+
+    // ---------------------------------------------------------------- los libros
+    /// <summary>
+    /// Llena de libros las tablas de todos los <c>Estante.prefab</c> del nivel. El asset lo genera
+    /// <see cref="Dev_LibrosAsset"/> (Tools → TurnoNocturno → Props → 1); si todavía no existe,
+    /// esto avisa y sigue, y el nivel queda como antes.
+    ///
+    /// <list type="bullet">
+    ///   <item><b>Una malla por cara de estante</b> (la rejilla: sus cuatro tablas de golpe) en vez
+    ///     de un objeto por tabla: 4 veces menos objetos y un solo collider.</item>
+    ///   <item><b>La cara pegada a un muro o a otro estante no se llena:</b> no se ve, y serían
+    ///     cientos de objetos de más. Se mira con un rayo de 40 cm hacia afuera.</item>
+    ///   <item><b>Uno de cada seis se queda vacío</b> y la variante se escoge por la posición, así
+    ///     que el acervo no se ve calcado y la elección no cambia si se vuelve a generar.</item>
+    /// </list>
+    ///
+    /// <b>Esto es gameplay, no decoración.</b> El Estante es una rejilla abierta de cuatro postes y
+    /// cuatro tablas: un rayo del Velador a la altura del pecho se colaba entre tabla y tabla, así
+    /// que "las hileras cortan la línea de vista" era verdad a medias. El collider de los libros
+    /// tapa el hueco y ahora sí.
+    /// </summary>
+    static void LlenarEstantes(Transform root)
+    {
+        var rejilla = AssetDatabase.LoadAssetAtPath<GameObject>(Dev_LibrosAsset.PrefabRejilla);
+        var hilera = AssetDatabase.LoadAssetAtPath<GameObject>(Dev_LibrosAsset.PrefabHilera);
+        if (rejilla == null || hilera == null)
+        {
+            Debug.LogWarning("[Biblioteca] Faltan los prefabs de libros: los estantes se quedan vacíos. " +
+                             "Corre Tools → TurnoNocturno → Props → 1 - Generar el asset de libros.");
+            return;
+        }
+
+        var padre = new GameObject("Libros").transform;
+        padre.SetParent(root, false);
+
+        // los colliders se acaban de crear: sin esto los rayos miran posiciones viejas
+        Physics.SyncTransforms();
+
+        var estantes = new List<Transform>();
+        foreach (Transform t in root.GetComponentsInChildren<Transform>(true))
+            if (t.name.StartsWith("Estante") && t.GetComponentInChildren<Renderer>() != null)
+                estantes.Add(t);
+
+        int caras = 0, vacias = 0, pegadas = 0;
+        foreach (Transform est in estantes)
+        {
+            Bounds b = BoundsDe(est.gameObject);
+            if (b.size.y < 0.5f || b.size.z < 0.25f)
+                continue;
+
+            bool esAlto = Mathf.Abs(b.size.y - Dev_LibrosAsset.AltoEstante) < 0.05f;
+
+            for (int lado = 0; lado < 2; lado++)
+            {
+                float signo = lado == 0 ? 1f : -1f;
+                Vector3 fuera = new(signo, 0f, 0f);
+                Vector3 desde = new(b.center.x + signo * (b.size.x * 0.5f + 0.03f), b.min.y + b.size.y * 0.5f, b.center.z);
+
+                // ¿hay un muro o el estante de al lado a menos de 40 cm? entonces esa cara no se ve
+                if (Physics.Raycast(desde, fuera, 0.4f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+                {
+                    pegadas++;
+                    continue;
+                }
+
+                int semilla = Mathf.Abs(Mathf.RoundToInt(b.center.x * 7.3f + b.center.z * 13.1f + b.min.y * 3.7f) + lado * 31);
+                if (semilla % 6 == 0)
+                {
+                    vacias++;
+                    continue;     // un estante vacío de cada seis
+                }
+
+                if (esAlto)
+                    PonerLibros(padre, rejilla, Dev_LibrosAsset.Variante(true, semilla),
+                        new Vector3(b.center.x + signo * (b.size.x * 0.5f - 0.12f), b.min.y, b.center.z),
+                        signo, new Vector3(b.size.z, 1f, 1f));
+                else
+                    foreach (var (y, alto) in TablasDe(b))
+                    {
+                        if (alto < 0.12f) continue;
+                        PonerLibros(padre, hilera, Dev_LibrosAsset.Variante(false, semilla + Mathf.RoundToInt(y * 10f)),
+                            new Vector3(b.center.x + signo * (b.size.x * 0.5f - 0.12f), y, b.center.z),
+                            signo, new Vector3(b.size.z, Mathf.Clamp(alto / 0.30f, 0.45f, 1f), 1f));
+                    }
+                caras++;
+            }
+        }
+
+        Debug.Log($"[Biblioteca] Libros: {caras} caras de estante llenas de {estantes.Count} estantes " +
+                  $"({pegadas} caras contra un muro u otro estante, {vacias} dejadas vacías a propósito).");
+    }
+
+    /// <summary>Las tablas de un estante ya colocado: a qué altura está cada una y cuánto hueco deja.</summary>
+    static IEnumerable<(float y, float alto)> TablasDe(Bounds b)
+    {
+        float[] tablas = Dev_LibrosAsset.Tablas;
+        for (int i = 0; i < tablas.Length; i++)
+        {
+            float y = b.min.y + tablas[i] * b.size.y;
+            float techo = i + 1 < tablas.Length ? b.min.y + tablas[i + 1] * b.size.y : b.max.y;
+            yield return (y, techo - y - 0.03f);
+        }
+    }
+
+    static void PonerLibros(Transform padre, GameObject prefab, Mesh malla, Vector3 pos, float signo, Vector3 escala)
+    {
+        var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab, padre);
+        // la hilera corre a lo largo de x del prefab y el lomo mira a +z: girada 90° queda a lo
+        // largo del ancho del estante (z del mundo) con el lomo hacia el pasillo
+        go.transform.SetPositionAndRotation(pos, Quaternion.Euler(0f, signo > 0f ? 90f : 270f, 0f));
+        go.transform.localScale = escala;
+        if (malla != null)
+        {
+            var mf = go.GetComponent<MeshFilter>();
+            if (mf != null) mf.sharedMesh = malla;
+        }
+    }
+
+    // ---------------------------------------------------------------- desorden y letreros
+    /// <summary>
+    /// Lo que hace que una biblioteca parezca abandonada a media noche y no un render: carritos de
+    /// devolución a medio vaciar, sillas fuera de sitio y volcadas, libros y papeles por el piso, y
+    /// una taza rota. Y los letreros, que en un edificio de 60 × 44 m a oscuras son lo único que te
+    /// dice dónde estás.
+    ///
+    /// <b>Qué lleva collider y qué no, que aquí es lo delicado:</b>
+    /// <list type="bullet">
+    ///   <item><b>Los carritos SÍ</b> (uno solo, en la raíz): son estorbos de verdad, así que van
+    ///     siempre en sitio ancho —la nave, el vestíbulo, lectura— y nunca en un pasillo del
+    ///     acervo, que mide 2.2 m y se cerraría. <see cref="ComprobarDestinos"/> avisa si alguno
+    ///     dejó algo incomunicado.</item>
+    ///   <item><b>Lo del suelo NO</b> (libros, papeles, tazas): sin collider no carvan el NavMesh,
+    ///     no te frenan al caminar y no se cuelan en el rayo de visión del Velador. Son pintura.</item>
+    /// </list>
+    ///
+    /// Todo sale de un <c>System.Random</c> con semilla fija: volver a generar el nivel da
+    /// exactamente el mismo desorden, que si no, cada build se ve distinta.
+    /// </summary>
+    static void ConstruirDesorden(Transform root, Mats mats)
+    {
+        var padre = new GameObject("Desorden").transform;
+        padre.SetParent(root, false);
+        var rnd = new System.Random(20261203);
+        float Entre(float a, float b) => a + (float)rnd.NextDouble() * (b - a);
+
+        Letreros(padre);
+
+        // ---- carritos de devolución, siempre en sitio ancho
+        foreach (var (pos, yaw, llenos) in new[]
+                 {
+                     (new Vector3(1.8f, 0f, -9.5f), 18f, 2),    // nave central
+                     (new Vector3(-2.2f, 0f, 2.5f), -65f, 1),   // nave, junto al cruce norte
+                     (new Vector3(-19f, 0f, 10.4f), 100f, 2),   // lectura
+                     (new Vector3(6.5f, 0f, -16.2f), -25f, 0),  // vestíbulo, vacío
+                     (new Vector3(-26.5f, 0f, -6.5f), 8f, 1),   // hemeroteca
+                 })
+            Carrito(padre, mats, pos, yaw, llenos);
+
+        // ---- sillas fuera de sitio: unas giradas y otras volcadas
+        foreach (var (pos, yaw, volcada) in new[]
+                 {
+                     (new Vector3(-22.5f, 0f, 9.6f), 35f, false),
+                     (new Vector3(-13.2f, 0f, 10.2f), -70f, true),
+                     (new Vector3(-5.2f, 0f, 12.6f), 120f, false),
+                     (new Vector3(-16.8f, 0f, 12.8f), -20f, false),
+                     (new Vector3(0.8f, 0f, 9.2f), 160f, true),
+                     (new Vector3(-27.5f, 0f, -1.6f), 55f, false),
+                 })
+        {
+            GameObject silla = Prefab(padre, PfSillaPal, pos, new Vector3(0.44f, 0.88f, 0.42f), yaw);
+            if (volcada) Volcar(silla, yaw);
+        }
+        foreach (var (pos, yaw, volcada) in new[]
+                 {
+                     (new Vector3(3.2f, 0f, -17.2f), -40f, false),
+                     (new Vector3(12.8f, 0f, 8.4f), 75f, true),
+                     (new Vector3(22f, 0f, 12.2f), -15f, false),
+                     (new Vector3(-9.5f, 0f, -16.8f), 145f, false),
+                 })
+        {
+            GameObject silla = Prefab(padre, PfSillaOf, pos, new Vector3(0.6f, 0.96f, 0.6f), yaw);
+            if (volcada) Volcar(silla, yaw);
+        }
+
+        // ---- libros por el piso: sueltos en los pasillos del acervo y montones en las salas
+        var pasillos = new List<float>();
+        for (int i = 0; i < HilerasPorBloque; i++)
+        {
+            float x = MedioNave + FondoEstante * 0.5f + 0.6f + i * PasoHilera + PasoHilera * 0.5f;
+            pasillos.Add(x);
+            pasillos.Add(-x);
+        }
+
+        int sueltos = 0;
+        foreach (float x in pasillos)
+        {
+            int cuantos = rnd.Next(1, 4);
+            for (int i = 0; i < cuantos; i++)
+            {
+                float z = Entre(-13f, 5f);
+                if (z > ZCruceA && z < ZCruceB) z += 3f;    // el cruce se deja despejado
+                LibroTirado(padre, new Vector3(x + Entre(-0.5f, 0.5f), 0f, z), Entre(0f, 360f), Entre(0f, 12f));
+                sueltos++;
+            }
+        }
+        foreach (Vector3 centro in new[]
+                 {
+                     new Vector3(0f, 0f, -11f), new Vector3(-1.5f, 0f, 1.2f), new Vector3(-17f, 0f, 9.4f),
+                     new Vector3(-26f, 0f, -9f), new Vector3(9f, 0f, -18.6f), new Vector3(20f, 0f, 10.5f),
+                     new Vector3(-28f, 0f, 17.5f), new Vector3(2.5f, 0f, 16.5f),
+                 })
+        {
+            int cuantos = rnd.Next(3, 6);
+            float y = 0f;
+            for (int i = 0; i < cuantos; i++)
+            {
+                // un montón mal apilado: cada libro un poco corrido y girado sobre el anterior
+                LibroTirado(padre, centro + new Vector3(Entre(-0.08f, 0.08f), y, Entre(-0.08f, 0.08f)),
+                    Entre(0f, 360f), 0f);
+                y += 0.052f;
+                sueltos++;
+            }
+            for (int i = 0; i < 2; i++)
+                LibroTirado(padre, centro + new Vector3(Entre(-0.9f, 0.9f), 0f, Entre(-0.9f, 0.9f)),
+                    Entre(0f, 360f), Entre(0f, 15f));
+            sueltos += 2;
+        }
+
+        // ---- papeles y las dos tazas
+        int papeles = 0;
+        foreach (Vector3 p in new[]
+                 {
+                     new Vector3(-10.5f, 0f, -15.6f), new Vector3(-13.6f, 0f, -18.4f),
+                     new Vector3(0.9f, 0f, -12.4f),  new Vector3(-6.2f, 0f, 3.4f),
+                     new Vector3(-20.4f, 0f, 11.2f), new Vector3(-24.6f, 0f, 17.8f),
+                     new Vector3(11.5f, 0f, 9.6f),   new Vector3(24.2f, 0f, 17.2f),
+                     new Vector3(16.4f, 0f, -19.2f),
+                 })
+        {
+            if (SinCollider(Prefab(padre, PfPapeles, p, new Vector3(0.34f, 0.02f, 0.28f), Entre(0f, 360f))))
+                papeles++;
+        }
+        SinCollider(Prefab(padre, PfTaza, new Vector3(-11.2f, 1.1f, -16.5f), new Vector3(0.11f, 0.1f, 0.09f), 40f));
+        SinCollider(Prefab(padre, PfTazaRota, new Vector3(-9.8f, 0f, -18.2f), new Vector3(0.13f, 0.07f, 0.11f), -70f));
+
+        Debug.Log($"[Biblioteca] Desorden: 5 carritos, 10 sillas fuera de sitio (3 volcadas), " +
+                  $"{sueltos} libros por el piso y {papeles} papeles. Lo del suelo va SIN collider: " +
+                  "ni carva el NavMesh ni tapa la vista del Velador.");
+    }
+
+    /// <summary>
+    /// Un carrito de devoluciones: dos tablas, cuatro postes y cuatro ruedas, con un solo collider
+    /// en la raíz. Las piezas se hacen con <see cref="Caja"/> y no con el kit porque no hay carrito
+    /// en el kit del campus, y un cubo con las medidas buenas se lee perfecto a esta luz.
+    /// </summary>
+    static void Carrito(Transform padre, Mats mats, Vector3 pos, float yaw, int tablasConLibros)
+    {
+        var carro = new GameObject("Carrito_Devoluciones").transform;
+        carro.SetParent(padre, false);
+        carro.SetPositionAndRotation(pos, Quaternion.Euler(0f, yaw, 0f));
+
+        const float Largo = 0.92f, Fondo = 0.46f;
+        float[] alturas = { 0.36f, 0.76f };
+
+        foreach (float y in alturas)
+            Caja(carro, "Tabla", new Vector3(0f, y, 0f), new Vector3(Largo, 0.035f, Fondo), mats.libros, false);
+        foreach (float sx in new[] { -1f, 1f })
+        foreach (float sz in new[] { -1f, 1f })
+        {
+            Caja(carro, "Poste", new Vector3(sx * (Largo * 0.5f - 0.03f), 0.42f, sz * (Fondo * 0.5f - 0.03f)),
+                new Vector3(0.035f, 0.84f, 0.035f), mats.lampara, false);
+            Caja(carro, "Rueda", new Vector3(sx * (Largo * 0.5f - 0.08f), 0.045f, sz * (Fondo * 0.5f - 0.06f)),
+                new Vector3(0.09f, 0.09f, 0.045f), mats.puerta, false);
+        }
+        // el asa
+        Caja(carro, "Asa", new Vector3(0f, 0.98f, -Fondo * 0.5f + 0.03f),
+            new Vector3(Largo - 0.06f, 0.035f, 0.035f), mats.lampara, false);
+
+        var caja = carro.gameObject.AddComponent<BoxCollider>();
+        caja.center = new Vector3(0f, 0.5f, 0f);
+        caja.size = new Vector3(Largo, 1f, Fondo);
+
+        // los libros que lleva encima, con el mismo asset de los estantes
+        var hilera = AssetDatabase.LoadAssetAtPath<GameObject>(Dev_LibrosAsset.PrefabHilera);
+        if (hilera == null) return;
+        for (int i = 0; i < Mathf.Min(tablasConLibros, alturas.Length); i++)
+        {
+            var go = (GameObject)PrefabUtility.InstantiatePrefab(hilera, carro);
+            var mf = go.GetComponent<MeshFilter>();
+            if (mf != null) mf.sharedMesh = Dev_LibrosAsset.Variante(false, 3 - i);
+            go.transform.SetLocalPositionAndRotation(
+                new Vector3(0f, alturas[i] + 0.018f, 0f), Quaternion.Euler(0f, i == 0 ? 0f : 180f, 0f));
+            go.transform.localScale = new Vector3(Largo - 0.12f, 1f, 1f);
+            SinCollider(go);
+        }
+    }
+
+    /// <summary>Un libro en el piso, girado y un poco caído de canto. Sin collider: es pintura.</summary>
+    static void LibroTirado(Transform padre, Vector3 pos, float yaw, float inclina)
+    {
+        GameObject go = Prefab(padre, PfLibro, pos, new Vector3(0.26f, 0.05f, 0.2f), yaw);
+        if (go == null) return;
+        if (inclina > 0.01f)
+            go.transform.rotation = Quaternion.Euler(0f, yaw, inclina);
+        SinCollider(go);
+    }
+
+    /// <summary>Tumba un mueble de lado y lo vuelve a apoyar en el piso.</summary>
+    static void Volcar(GameObject go, float yaw)
+    {
+        if (go == null) return;
+        go.transform.rotation = Quaternion.Euler(0f, yaw, 90f);
+        Bounds b = BoundsDe(go);
+        go.transform.position += Vector3.up * (go.transform.position.y - b.min.y);
+    }
+
+    /// <summary>Le quita los colliders a un prop decorativo. Devuelve true si el prop existe.</summary>
+    static bool SinCollider(GameObject go)
+    {
+        if (go == null) return false;
+        foreach (Collider c in go.GetComponentsInChildren<Collider>(true))
+            Object.DestroyImmediate(c);
+        return true;
+    }
+
+    /// <summary>
+    /// El letrero grande de la recepción y los de zona. A oscuras y sin minimapa abierto, son lo
+    /// único que te dice si el pasillo en el que estás es el acervo o la hemeroteca. Usan la fuente
+    /// fuerte del tema (<see cref="TemaUI.FuenteFuerte"/>), igual que el letrero de SERVICIO.
+    /// </summary>
+    static void Letreros(Transform padre)
+    {
+        // El TextMesh se lee de frente desde su −z local: un letrero que se lee caminando hacia el
+        // norte va con yaw 0, y uno que se lee caminando hacia el sur con yaw 180. Al revés sale
+        // en espejo (así salió la primera vez).
+        //
+        // Todos van puestos para quien LLEGA: el grande, para quien entra por el vestíbulo; los
+        // de zona, para quien cruza el acervo buscando las lámparas.
+
+        Letrero(padre, "BIBLIOTECA", new Vector3(0f, 2.55f, ZVestibulo - 0.12f), 0f, 0.26f,
+            new Color(0.96f, 0.88f, 0.62f));
+
+        foreach (var (texto, pos, yaw) in new[]
+                 {
+                     ("HEMEROTECA", new Vector3(XHemeroteca - 3.9f, 2.3f, -6f), 270f),
+                     ("LECTURA", new Vector3(-15f, 2.3f, ZLectura - 0.12f), 0f),
+                     ("SALA DE CÓMPUTO", new Vector3(12f, 2.3f, ZLectura - 0.12f), 0f),
+                     ("ARCHIVO", new Vector3(-25f, 2.3f, ZSalas - 0.12f), 0f),
+                 })
+            Letrero(padre, texto, pos, yaw, 0.11f, new Color(0.78f, 0.82f, 0.86f));
+    }
+
+    static void Letrero(Transform padre, string texto, Vector3 pos, float yaw, float tam, Color color)
+    {
+        var letrero = new GameObject("Letrero_" + texto.Replace(' ', '_')).AddComponent<TextMesh>();
+        letrero.transform.SetParent(padre, false);
+        letrero.transform.SetPositionAndRotation(pos, Quaternion.Euler(0f, yaw, 0f));
+        letrero.text = texto;
+        letrero.anchor = TextAnchor.MiddleCenter;
+        letrero.alignment = TextAlignment.Center;
+        letrero.characterSize = tam;
+        letrero.fontSize = 50;
+        letrero.color = color;
+        Font fuente = TemaUI.FuenteFuerte;
+        if (fuente != null)
+        {
+            letrero.font = fuente;
+            letrero.GetComponent<MeshRenderer>().sharedMaterial = fuente.material;
+        }
+    }
+
+    /// <summary>
+    /// Después de hornear: desde donde arranca el jugador, ¿se llega andando a las 3 lámparas, a la
+    /// salida y a los 9 casilleros? Es la comprobación que faltaba en el paso 1, y ahora importa
+    /// más: los carritos del desorden son estorbos de verdad y un NavMesh es fácil de estrangular.
+    /// </summary>
+    static void ComprobarDestinos()
+    {
+        GameObject jugador = GameObject.FindGameObjectWithTag("Player");
+        Vector3 desde = jugador != null ? jugador.transform.position : Vector3.zero;
+        if (!NavMesh.SamplePosition(desde, out NavMeshHit casa, 3f, NavMesh.AllAreas))
+        {
+            Debug.LogError("[Biblioteca] El jugador arranca fuera del NavMesh.");
+            return;
+        }
+        desde = casa.position;
+
+        var destinos = new List<(string, Vector3)>();
+        foreach (var l in Object.FindObjectsByType<LamparaEmergencia>(FindObjectsInactive.Include))
+            destinos.Add(("lámpara " + l.name, l.transform.position));
+        GameObject salida = GameObject.Find("Salida_Servicio");
+        if (salida != null) destinos.Add(("la salida", salida.transform.position));
+        int n = 0;
+        foreach (Transform t in Object.FindObjectsByType<Transform>(FindObjectsInactive.Include))
+            if (t.name.StartsWith("Locker_HideSpot"))
+                destinos.Add(("casillero " + ++n, t.position));
+
+        var camino = new NavMeshPath();
+        int bien = 0;
+        foreach (var (nombre, p) in destinos)
+        {
+            if (!NavMesh.SamplePosition(p, out NavMeshHit hit, 3f, NavMesh.AllAreas))
+            {
+                Debug.LogWarning($"[Biblioteca] {nombre} queda fuera del NavMesh ({p}).");
+                continue;
+            }
+            if (NavMesh.CalculatePath(desde, hit.position, NavMesh.AllAreas, camino)
+                && camino.status == NavMeshPathStatus.PathComplete)
+                bien++;
+            else
+                Debug.LogError($"[Biblioteca] NO se llega a {nombre} desde el inicio. " +
+                               "¿Un carrito del desorden cerrando un paso?");
+        }
+        Debug.Log($"[Biblioteca] {bien}/{destinos.Count} destinos alcanzables desde el inicio " +
+                  "(las 3 lámparas, la salida y los casilleros).");
     }
 
     // ---------------------------------------------------------------- jugador y HUD

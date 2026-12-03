@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -17,6 +18,11 @@ using UnityEngine.AI;
 /// <see cref="DifficultyDirector"/> sobreescribe los números de todos los EnemyBrain de la escena
 /// con el perfil compartido, así que un monstruo con reglas propias no puede ser uno de ellos
 /// (igual que el Vigilante, el Operador y la Araña).
+///
+/// <b>En la Biblioteca hay tres (2026-12-03), uno por zona:</b> el acervo y la hemeroteca, el ala
+/// norte (lectura, salas, cubículos y archivo) y el este (cómputo y el vestíbulo). Cada uno ronda
+/// lo suyo y vuelve a su zona cuando te pierde (<see cref="zonaRadio"/>), y <b>solo uno persigue a
+/// la vez</b>: los otros dos van hacia la luz despacio. Ver el bloque "los tres a la vez".
 ///
 /// Lo que reusa del proyecto: <see cref="NavMeshAgent"/>, <see cref="FlashlightController.IsOn"/>,
 /// <see cref="PlayerHideController.IsHidden"/>, <see cref="BancoSonidos"/> para los pasos y
@@ -66,6 +72,12 @@ public sealed class Velador : MonoBehaviour
     [Tooltip("Cada cuántos destinos de ronda prefiere una lámpara encendida (0 = nunca).")]
     [SerializeField] int cadaCuantoVaALaLuz = 2;
 
+    [Header("Su zona")]
+    [Tooltip("El centro de la zona que le toca vigilar. Lo pone el generador del nivel.")]
+    [SerializeField] Vector3 zonaCentro;
+    [Tooltip("Radio de su zona, en metros. 0 = sin zona, ronda por donde sea (el de siempre).")]
+    [SerializeField] float zonaRadio;
+
     [Header("Debug")]
     [SerializeField] bool dibujarGizmos = true;
 
@@ -88,8 +100,55 @@ public sealed class Velador : MonoBehaviour
     int _indiceRonda = -1;
     int _destinosDeRonda;
     bool _atrapado;
-    bool _avisado;
+    bool _arrancado;
     readonly RaycastHit[] _impactos = new RaycastHit[24];
+
+    // ------------------------------------------------------------------ los tres a la vez
+    //
+    // (2026-12-03) La Biblioteca tiene tres Veladores, cada uno en su zona. Dos cosas que con uno
+    // solo no existían y hay que compartir entre todos:
+    //
+    //   · EL AVISO. "Algo vino hacia la luz…" explica la mecánica y va una sola vez por partida,
+    //     no una por monstruo.
+    //   · QUIÉN SE LANZA. El Velador corre a 4.15 m/s, más que el jugador sin estamina: con tres
+    //     persiguiendo a la vez, encender la linterna en medio del acervo sería muerte segura y el
+    //     nivel dejaría de tener lectura. Así que SOLO UNO persigue. Los otros sí reaccionan a la
+    //     luz, pero en Perdiendo: van hacia donde la vieron a 2.6 m/s. Te cierran el paso en vez de
+    //     alcanzarte, que es lo que hace que tres den miedo y uno no.
+    //
+    // Las dos son estáticas y se reinician solas: cuando la lista se queda vacía (la escena se
+    // descargó) el primero que despierta en la siguiente las pone a cero.
+    static readonly List<Velador> _vivos = new();
+    static Velador _cazador;
+    static bool _avisoDado;
+
+    void OnEnable()
+    {
+        if (_vivos.Count == 0)
+        {
+            _avisoDado = false;
+            _cazador = null;
+        }
+        if (!_vivos.Contains(this)) _vivos.Add(this);
+    }
+
+    void OnDisable()
+    {
+        _vivos.Remove(this);
+        if (_cazador == this) _cazador = null;
+    }
+
+    /// <summary>Nadie más está persiguiendo ahora mismo, así que este se puede lanzar.</summary>
+    bool LeTocaCazar => _cazador == null || _cazador == this || !_cazador.Persiguiendo;
+
+    /// <summary>¿Ese punto cae dentro de la zona que le toca? Sin zona, todo el nivel es suya.</summary>
+    bool EnZona(Vector3 p)
+    {
+        if (zonaRadio <= 0f) return true;
+        Vector2 a = new(p.x, p.z);
+        Vector2 b = new(zonaCentro.x, zonaCentro.z);
+        return Vector2.Distance(a, b) <= zonaRadio;
+    }
 
     public Estado EstadoActual => _estado;
     /// <summary>Te está persiguiendo ahora mismo (lo usa el HUD y las pruebas).</summary>
@@ -133,6 +192,10 @@ public sealed class Velador : MonoBehaviour
         _agente.speed = velocidadRonda;
         _agente.isStopped = true;
         _ultimoPunto = transform.position;
+
+        Debug.Log($"[Velador] {name} listo: {(rondas == null ? 0 : rondas.Length)} puntos de ronda, " +
+                  $"zona {(zonaRadio > 0f ? $"{zonaRadio:0.#} m alrededor de ({zonaCentro.x:0.#}, {zonaCentro.z:0.#})" : "todo el nivel")}, " +
+                  $"luz a {alcanceLuz:0.#} m, arranca en {esperaInicial:0.#} s.", this);
     }
 
     void BuscarJugador()
@@ -180,7 +243,13 @@ public sealed class Velador : MonoBehaviour
         {
             _ultimoPunto = _jugador.position;
             _ultimaLuz = Time.time;
-            CambiarEstado(Estado.Atraido);
+            if (LeTocaCazar)
+            {
+                _cazador = this;
+                CambiarEstado(Estado.Atraido);
+            }
+            else
+                CambiarEstado(Estado.Perdiendo);   // el que no caza converge despacio
         }
         else if (_estado == Estado.Atraido || _estado == Estado.Perdiendo)
         {
@@ -277,11 +346,19 @@ public sealed class Velador : MonoBehaviour
     {
         _destinosDeRonda++;
 
+        // si una persecución lo sacó de su zona, lo primero es volver: si no, los tres acabarían
+        // amontonados donde se vio la última luz y el resto del nivel se quedaría vacío
+        if (!EnZona(transform.position))
+        {
+            IrAUnPuntoCerca(zonaCentro, zonaRadio * 0.5f);
+            return;
+        }
+
         // cada tantos destinos se va a una lámpara encendida: la luz que tú dejaste prendida
         if (cadaCuantoVaALaLuz > 0 && _destinosDeRonda % cadaCuantoVaALaLuz == 0)
         {
             Vector3? luz = LamparaEmergencia.LuzAlAzar();
-            if (luz.HasValue)
+            if (luz.HasValue && EnZona(luz.Value))
             {
                 IrAUnPuntoCerca(luz.Value, 3.5f);
                 return;
@@ -296,6 +373,11 @@ public sealed class Velador : MonoBehaviour
                 if (rondas[_indiceRonda] != null)
                 {
                     _agente.SetDestination(rondas[_indiceRonda].position);
+                    if (!_arrancado)
+                    {
+                        _arrancado = true;
+                        Debug.Log($"[Velador] {name} empieza a rondar hacia {rondas[_indiceRonda].position}.", this);
+                    }
                     return;
                 }
             }
@@ -327,21 +409,25 @@ public sealed class Velador : MonoBehaviour
         {
             Gritar();
             // la primera vez se le dice al jugador de qué va el nivel: sin esto es injusto
-            if (!_avisado)
+            if (!_avisoDado)
             {
-                _avisado = true;
+                _avisoDado = true;
                 GameplayHud hud = FindAnyObjectByType<GameplayHud>();
                 if (hud != null)
                     hud.ShowFeedback("Algo vino hacia la luz. Apaga la linterna (F) y rompe la línea de vista.", 5f);
             }
         }
-        else if (siguiente == Estado.Perdiendo && antes == Estado.Atraido)
+        else if (siguiente == Estado.Perdiendo)
         {
+            // también cuando entra desde Ronda: es el que vio la luz pero no le tocó cazar
             _finMerodeo = Time.time + merodeo;
             IrAUnPuntoCerca(_ultimoPunto, 3f);
         }
         else if (siguiente == Estado.Ronda)
             _destinosDeRonda = 0;
+
+        if (antes == Estado.Atraido && _cazador == this)
+            _cazador = null;
 
         Debug.Log($"[Velador] {antes} → {siguiente}", this);
     }
@@ -431,12 +517,21 @@ public sealed class Velador : MonoBehaviour
         _voz.PlayOneShot(grito, _banco.volMonstruo);
     }
 
-    /// <summary>La usa el generador del nivel para dejarlo listo sin tocar el Inspector.</summary>
-    public void Configurar(Transform[] puntosDeRonda, Transform puntoDeVista, Transform visual)
+    /// <summary>
+    /// La usa el generador del nivel para dejarlo listo sin tocar el Inspector.
+    /// <paramref name="radioZona"/> en 0 deja al monstruo suelto por todo el nivel (como estaba
+    /// cuando solo había uno); con un radio, ronda lo suyo y vuelve ahí después de perseguirte.
+    /// </summary>
+    public void Configurar(Transform[] puntosDeRonda, Transform puntoDeVista, Transform visual,
+        Vector3 centroZona = default, float radioZona = 0f, float alcance = -1f, float espera = -1f)
     {
         rondas = puntosDeRonda;
         ojo = puntoDeVista;
         figura = visual;
+        zonaCentro = centroZona;
+        zonaRadio = radioZona;
+        if (alcance > 0f) alcanceLuz = alcance;
+        if (espera >= 0f) esperaInicial = espera;
     }
 
     void OnDrawGizmosSelected()
@@ -447,6 +542,12 @@ public sealed class Velador : MonoBehaviour
         Vector3 origen = Application.isPlaying ? Origen() : transform.position + Vector3.up * 1.5f;
         Gizmos.color = new Color(1f, 0.85f, 0.25f, 0.9f);
         Gizmos.DrawWireSphere(origen, alcanceLuz);
+
+        if (zonaRadio > 0f)
+        {
+            Gizmos.color = new Color(0.5f, 1f, 0.6f, 0.5f);
+            Gizmos.DrawWireSphere(new Vector3(zonaCentro.x, 0.2f, zonaCentro.z), zonaRadio);
+        }
 
         if (rondas == null)
             return;
