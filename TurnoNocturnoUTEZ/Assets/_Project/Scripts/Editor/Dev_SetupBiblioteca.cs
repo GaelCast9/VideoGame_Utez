@@ -7,32 +7,42 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 using Object = UnityEngine.Object;
 
 /// <summary>
-/// Biblioteca UTEZ (2026-12-02) — el 5.º edificio de la campaña. Ver
-/// 02-tecnico/38-nivel-biblioteca.md y la auditoría 37.
+/// Biblioteca UTEZ — el 5.º edificio de la campaña. Ver 02-tecnico/38-nivel-biblioteca.md y la
+/// auditoría 37.
 ///
 /// El monstruo es el <see cref="Velador"/>: <b>le atrae la luz</b>. Con la linterna apagada no te
 /// encuentra; encendida y con línea de vista, va directo por ti. La misión son las
-/// <see cref="LamparaEmergencia"/> del archivo: cada una que enciendes se queda prendida y el
-/// Velador ronda esas salas, así que el camino de vuelta no es el de ida.
+/// <see cref="LamparaEmergencia"/>: cada una que enciendes se queda prendida y el Velador ronda
+/// esas zonas, así que el camino de vuelta no es el de ida.
 ///
-/// Planta (34 × 26 m, 4 m de alto). El pasillo central y los dos laterales son los corredores
-/// por donde se mueve el Velador; las filas de estanterías cortan la línea de vista:
+/// (2026-12-02, 3.ª planta) Biblioteca grande de un solo piso, 60 × 44 m, con la altura del
+/// módulo del campus (3.05 m, la de <c>AulasUTEZ/Wall</c>). Construida con el kit que ya existe
+/// —losetas, muros, ventanas, estantes, mostrador, mobiliario de aulas— en vez de cajas con
+/// colores inventados, que era lo que hacía que todo se viera café. La luz de luna entra por las
+/// ventanas del perímetro y por las claraboyas de la nave central: eso es lo único que se ve sin
+/// linterna.
 ///
-///        x=-17                   x=0                    x=17
-///   z=13  ┌───────────────────────────────────────────────┐
-///         │  lám.01        ARCHIVO         lám.03         │   lám.02 al fondo (0, 12)
-///   z=6   │ ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄ │
-///         │     ███████   │pasillo│   ███████             │   3 filas de estanterías
-///         │     ███████   │central│   ███████             │   (z = -1, 1.5 y 4)
-///   z=-1  │     ███████   │       │   ███████             │
-///         │ ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄ │
-///   z=-8  │        SALA DE LECTURA (mesas)                │
-///         │ ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄ │
-///   z=-13 └──[puerta de servicio]────VESTÍBULO────────────┘   el jugador entra aquí
+///        x=-30               x=-6  x=0  x=6                     x=30
+///  z=22   ┌──────────┬────────┬────────┬─────────────────────────┐
+///         │ ARCHIVO  │ Trab.A │ Trab.B │ Cub │                   │
+///         │ lám.01   │        │        │ 1-4 │   SALA DE         │
+///  z=14   ├──────────┴────────┴────────┴─────┤   CÓMPUTO         │
+///         │        L E C T U R A             │   lám.03          │
+///  z=6    ├───┬──────────────────────────────┴───────────────────┤
+///         │ H │  ░░ ░░ ░░ ░░ ░░ ░░ │nave│ ░░ ░░ ░░ ░░ ░░ ░░      │
+///         │ E │                    │ cen│                        │
+///         │ M │ ─ ─ ─ cruce z = -5 .. -2 ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─   │
+///         │lám│  ░░ ░░ ░░ ░░ ░░ ░░ │tral│ ░░ ░░ ░░ ░░ ░░ ░░      │
+///         │02 │        A C E R V O (12 hileras N–S)              │
+///  z=-14  ├───┴──────────────────────────────────────────────────┤
+///         │ casill. │  RECEPCIÓN  │      SALITA (sofás)          │
+///  z=-22  └──[servicio x=-8]──────────────[el jugador entra x=8]──┘
 ///
 /// Cómo se hace, igual que los otros cuatro edificios: se copia Level_01 (Docencia 4) para
 /// heredar jugador, HUD, audio, pausa, guardado y sistemas, y se borra el edificio.
@@ -56,22 +66,67 @@ public static class Dev_SetupBiblioteca
     const string LockerPrefab = "Assets/_Project/Prefabs/Interactables/Locker_HideSpot.prefab";
     const string MonstruoPrefab = "Assets/_Project/Art/Prefabs/Personajes/Monstruo.prefab";
 
-    // planta
-    const float Ancho = 34f;      // x de -17 a 17
-    const float Largo = 26f;      // z de -13 a 13
-    const float Alto = 4f;
-    const float Grosor = 0.3f;
+    // el kit del campus: lo mismo que usan las aulas, el pasillo y el CEDIM
+    const string Aulas = "Assets/_Project/Art/Prefabs/AulasUTEZ/";
+    const string Pasillo = "Assets/_Project/Art/Prefabs/PasilloUTEZ/";
+    const string PfMuro = Aulas + "Wall.prefab";              // 0.14 × 3.05 × 2.00
+    const string PfMuroVentana = Aulas + "WallWin.prefab";    // 0.15 × 3.05 × 2.00
+    const string PfMuroVino = Aulas + "WallVino.prefab";
+    const string PfPilar = Aulas + "PilarVino.prefab";        // 0.52 × 3.10 × 0.52
+    const string PfClaraboya = Aulas + "Claraboya.prefab";    // 1.10 × 0.53 × 1.10
+    const string PfEstante = Aulas + "Estante.prefab";        // 0.40 × 1.80 × 0.90
+    const string PfMostrador = Aulas + "Mostrador.prefab";    // 1.92 × 1.09 × 0.70
+    const string PfLockerDeco = Aulas + "Locker.prefab";
+    const string PfLampOff = Aulas + "LampOff.prefab";
+    const string PfMesa = Aulas + "Mesa.prefab";
+    const string PfPC = Aulas + "PC.prefab";
+    const string PfEquipo = Aulas + "Equipo.prefab";
+    const string PfSillaOf = Aulas + "SillaOficina.prefab";
+    const string PfSillaPal = Aulas + "SillaPaleta.prefab";
+    const string PfMampara = Aulas + "MamparaMesa.prefab";
+    const string PfBanca = Pasillo + "Bench.prefab";
+    const string PfExitSign = Pasillo + "ExitSign.prefab";
+    const string PfExtintor = Pasillo + "Extinguisher.prefab";
+    const string PfTeclado = "Assets/_Project/Art/Prefabs/Props/Teclado.prefab";
+    const string PfLibro = "Assets/_Project/Art/Prefabs/Props/Libro.prefab";
 
-    // zonas (en z)
-    const float ZVestibulo = -8f;     // del muro sur (-13) a aquí
-    const float ZArchivo = 6f;        // de aquí al muro norte (13)
-    static readonly float[] FilasEstanteria = { -1f, 1.5f, 4f };
-    const float MedioPasillo = 3.5f;  // el pasillo central va de -3.5 a 3.5
-    const float LateralLibre = 6f;    // los corredores laterales miden esto
+    // materiales reales del campus, de los que se sacan las copias con repetición
+    const string MatLoseta = "Assets/_Project/Art/Materials/PasilloUTEZ/Mat_UTEZ_FloorTile.mat";
+    const string MatPlafon = "Assets/_Project/Art/Materials/PasilloUTEZ/Mat_UTEZ_CeilingTile.mat";
+    const string MatMuroAula = "Assets/_Project/Art/Materials/AulasUTEZ/Mat_Aula_Wall.mat";
+
+    /// <summary>El posproceso del nivel. Vive junto a Volumen_Terror y Volumen_Exterior.</summary>
+    const string PerfilRuta = "Assets/_Project/Art/Terror/Volumen_Biblioteca.asset";
+
+    // ---------------------------------------------------------------- la planta
+    const float Ancho = 60f;      // x de -30 a 30
+    const float Largo = 44f;      // z de -22 a 22
+    /// <summary>La del módulo del campus (AulasUTEZ/Wall mide 3.05). No cambiar a la ligera.</summary>
+    const float Alto = 3.05f;
+    const float Grosor = 0.3f;
+    const float Modulo = 2f;      // lo que mide un panel de muro
+
+    const float HX = Ancho * 0.5f;   //  30
+    const float HZ = Largo * 0.5f;   //  22
+
+    // las cuatro bandas, en z
+    const float ZVestibulo = -14f;
+    const float ZLectura = 6f;
+    const float ZSalas = 14f;
+
+    // el acervo
+    const float XHemeroteca = -24f;
+    const float MedioNave = 5f;
+    const float PasoHilera = 3.1f;
+    const float FondoEstante = 0.9f;
+    const int HilerasPorBloque = 6;
+
+    const float ZCruceA = -5f;
+    const float ZCruceB = -2f;
 
     class Mats
     {
-        public Material piso, muro, techo, estante, libros, mesa, lampara, tubo, reja, puerta;
+        public Material piso, muro, techo, libros, lampara, tubo, reja, puerta, tela;
     }
 
     // ---------------------------------------------------------------- PASO 1
@@ -93,7 +148,6 @@ public static class Dev_SetupBiblioteca
         if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
             return;
 
-        // no se puede copiar encima de una escena abierta en memoria
         if (SceneManager.GetActiveScene().path == Nivel)
             EditorSceneManager.OpenScene(Level01, OpenSceneMode.Single);
 
@@ -106,11 +160,17 @@ public static class Dev_SetupBiblioteca
 
         Mats mats = CrearMateriales();
         Transform root = ConstruirCascaron(escena, mats);
-        ConstruirEstanterias(root, mats);
-        ConstruirSalaDeLectura(root, mats);
+        ConstruirMurosInteriores(root, mats);
+        ConstruirAcervo(root, mats);
+        ConstruirHemeroteca(root, mats);
+        ConstruirLectura(root, mats);
+        ConstruirSalasNorte(root, mats);
+        ConstruirComputo(root, mats);
         GameObject reja = ConstruirVestibuloYSalida(root, mats);
-        ConstruirArchivo(root, mats, reja);
+        ConstruirLamparas(root, mats, reja);
         ConstruirEscondites(root);
+        AjustarLuzGlobal(escena);
+        AjustarPostproceso(escena);
         ColocarVelador(escena, root);
         ConfigurarJugadorYHud(escena);
         HornearNavMesh(escena);
@@ -121,11 +181,13 @@ public static class Dev_SetupBiblioteca
         EnfocarVista();
 
         Debug.Log($"[Biblioteca] '{NivelId}' construido:\n" +
-                  $"  · {Ancho:0.#} × {Largo:0.#} m de planta, {Alto:0.#} m de alto\n" +
-                  $"  · {FilasEstanteria.Length} filas de estanterías (pasillo central de {MedioPasillo * 2f:0.#} m y dos laterales de {LateralLibre:0.#} m)\n" +
-                  "  · archivo al norte con 3 lámparas de emergencia (la misión)\n" +
-                  "  · puerta de servicio al suroeste, con reja que abre al encender las 3\n" +
-                  "  · 5 casilleros y el Velador rondando\n" +
+                  $"  · {Ancho:0.#} × {Largo:0.#} m de planta, {Alto:0.##} m de alto (el módulo del campus)\n" +
+                  "  · hecho con el kit real: losetas, muros y ventanas de AulasUTEZ, estantes,\n" +
+                  "    mostrador, pilares, mobiliario de aulas y props del pasillo\n" +
+                  $"  · acervo: {HilerasPorBloque * 2} hileras N–S de Estante.prefab, paso de {PasoHilera:0.0} m\n" +
+                  "  · luz de luna por las ventanas del perímetro y las claraboyas de la nave\n" +
+                  "  · 3 lámparas de emergencia: archivo (NO), hemeroteca (O) y cómputo (NE)\n" +
+                  "  · 9 casilleros, 4 de ellos dentro de las salas cerradas\n" +
                   "  · SIGUIENTE: Tools → TurnoNocturno → Biblioteca → 2 (la puerta en la explanada)");
     }
 
@@ -139,8 +201,6 @@ public static class Dev_SetupBiblioteca
             return;
         }
 
-        // Dev_Explanada ya sabe clonar la puerta de Docencia 3 con su letrero, su luz y el
-        // cierre por corriente del gabinete, y le crea el punto de llegada sobre el NavMesh.
         Dev_Explanada.Armar();
         Debug.Log("[Biblioteca] Revisa la consola de Dev_Explanada: si dice " +
                   "\"AVISO: sin NavMesh frente a Portal_Biblioteca\", ajusta su z en Dev_Explanada.Nuevas.");
@@ -149,7 +209,6 @@ public static class Dev_SetupBiblioteca
     // ---------------------------------------------------------------- limpiar la base
     static void LimpiarEscenaBase(Scene s)
     {
-        // la misma lista que usa el Auditorio para borrar Docencia 4 de la copia
         string[] destruir =
         {
             "Pasillo_UTEZ", "PlantaAlta_Gameplay", "Puertas", "CargadorSalas", "Reflejos",
@@ -157,7 +216,6 @@ public static class Dev_SetupBiblioteca
             "ExitGate_Porton", "ExitWinTrigger", "JammedLocker_Spawner_OBSOLETE", RootName,
             "Pasillo_Gameplay", "Pickup_Battery", "Pickup_Distractor",
             "LevelComplete_L01", "SealedLockerDirector",
-            // el Espectro y su perfil no van aquí: el monstruo de este nivel es el Velador
             "Enemy_Espectro", "EnemyWaypoints", "EnemyNavLinks", "DifficultyDirector",
             "Pickup_Key_Aula", "NoiseEar_Debug",
         };
@@ -171,7 +229,6 @@ public static class Dev_SetupBiblioteca
             if (go != null) go.SetActive(false);
         }
 
-        // el NavMesh horneado de Docencia 4 ya no corresponde
         foreach (NavMeshSurface vieja in Object.FindObjectsByType<NavMeshSurface>(FindObjectsInactive.Include))
             Object.DestroyImmediate(vieja);
 
@@ -184,22 +241,54 @@ public static class Dev_SetupBiblioteca
     }
 
     // ---------------------------------------------------------------- materiales
+    /// <summary>
+    /// Los del suelo, el techo y los muros son COPIAS de los materiales reales del campus con la
+    /// repetición ajustada al tamaño de la sala (si no, la loseta sale estirada). Los demás son
+    /// los cuatro que no tienen equivalente en el kit.
+    /// </summary>
     static Mats CrearMateriales()
     {
         AsegurarCarpeta(MatDir);
         return new Mats
         {
-            piso     = Solido("Mat_Bib_Piso", new Color(0.21f, 0.20f, 0.18f), 0.22f),
-            muro     = Solido("Mat_Bib_Muro", new Color(0.30f, 0.29f, 0.26f), 0.12f),
-            techo    = Solido("Mat_Bib_Techo", new Color(0.16f, 0.16f, 0.15f), 0.10f),
-            estante  = Solido("Mat_Bib_Estante", new Color(0.26f, 0.19f, 0.13f), 0.25f),
-            libros   = Solido("Mat_Bib_Libros", new Color(0.36f, 0.26f, 0.21f), 0.14f),
-            mesa     = Solido("Mat_Bib_Mesa", new Color(0.33f, 0.25f, 0.17f), 0.30f),
-            lampara  = Solido("Mat_Bib_Lampara", new Color(0.38f, 0.40f, 0.41f), 0.45f, 0.7f),
-            tubo     = Emisivo("Mat_Bib_Tubo", new Color(0.88f, 0.90f, 0.82f), new Color(2.4f, 2.5f, 2.1f)),
-            reja     = Solido("Mat_Bib_Reja", new Color(0.33f, 0.14f, 0.11f), 0.40f, 0.6f),
-            puerta   = Solido("Mat_Bib_Puerta", new Color(0.19f, 0.18f, 0.16f), 0.35f),
+            // una loseta cada 0.5 m, como en el pasillo
+            piso   = Copia("Mat_Bib_Piso", MatLoseta, new Vector2(Ancho / 0.5f, Largo / 0.5f)),
+            techo  = Copia("Mat_Bib_Techo", MatPlafon, new Vector2(Ancho / 0.6f, Largo / 0.6f)),
+            muro   = Copia("Mat_Bib_Muro", MatMuroAula, new Vector2(1f, 1f)),
+
+            libros  = Solido("Mat_Bib_Libros", new Color(0.34f, 0.27f, 0.24f), 0.14f),
+            lampara = Solido("Mat_Bib_Lampara", new Color(0.38f, 0.40f, 0.41f), 0.45f, 0.7f),
+            tubo    = Emisivo("Mat_Bib_Tubo", new Color(0.88f, 0.90f, 0.82f), new Color(2.4f, 2.5f, 2.1f)),
+            reja    = Solido("Mat_Bib_Reja", new Color(0.33f, 0.14f, 0.11f), 0.40f, 0.6f),
+            puerta  = Solido("Mat_Bib_Puerta", new Color(0.19f, 0.18f, 0.16f), 0.35f),
+            tela    = Solido("Mat_Bib_Tela", new Color(0.20f, 0.21f, 0.25f), 0.08f),
         };
+    }
+
+    /// <summary>Copia un material del campus al nivel y le pone la repetición que toca.</summary>
+    static Material Copia(string nombre, string origen, Vector2 repeticion)
+    {
+        var src = AssetDatabase.LoadAssetAtPath<Material>(origen);
+        if (src == null)
+        {
+            Debug.LogWarning($"[Biblioteca] No existe {origen}: se usa un color plano.");
+            return Solido(nombre, new Color(0.25f, 0.24f, 0.22f), 0.2f);
+        }
+
+        string ruta = MatDir + "/" + nombre + ".mat";
+        var m = AssetDatabase.LoadAssetAtPath<Material>(ruta);
+        if (m == null)
+        {
+            m = new Material(src);
+            AssetDatabase.CreateAsset(m, ruta);
+        }
+        else
+            m.CopyPropertiesFromMaterial(src);
+
+        m.mainTextureScale = repeticion;
+        if (m.HasProperty("_BaseMap")) m.SetTextureScale("_BaseMap", repeticion);
+        EditorUtility.SetDirty(m);
+        return m;
     }
 
     static Material Solido(string nombre, Color color, float suave, float metal = 0f)
@@ -211,6 +300,7 @@ public static class Dev_SetupBiblioteca
             m = new Material(Shader.Find("Universal Render Pipeline/Lit"));
             AssetDatabase.CreateAsset(m, ruta);
         }
+        m.shader = Shader.Find("Universal Render Pipeline/Lit");
         m.SetColor("_BaseColor", color);
         m.SetFloat("_Smoothness", suave);
         m.SetFloat("_Metallic", metal);
@@ -238,87 +328,475 @@ public static class Dev_SetupBiblioteca
         var casco = new GameObject("Cascaron").transform;
         casco.SetParent(root.transform, false);
 
-        float hx = Ancho * 0.5f, hz = Largo * 0.5f;
-
+        // suelo y techo: una sola caja cada uno, pero con el material real del campus y la
+        // repetición ajustada. Embaldosar 60 × 44 con el prefab de loseta serían ~10 000 objetos.
         Caja(casco, "Piso", new Vector3(0f, -Grosor * 0.5f, 0f), new Vector3(Ancho, Grosor, Largo), mats.piso);
-        // el techo se desactiva al hornear el NavMesh (si no, el mapa sale flotando)
         Caja(casco, "Techo", new Vector3(0f, Alto + Grosor * 0.5f, 0f), new Vector3(Ancho, Grosor, Largo), mats.techo);
 
-        Caja(casco, "Muro_Norte", new Vector3(0f, Alto * 0.5f, hz + Grosor * 0.5f), new Vector3(Ancho + Grosor * 2f, Alto, Grosor), mats.muro);
-        Caja(casco, "Muro_Oeste", new Vector3(-hx - Grosor * 0.5f, Alto * 0.5f, 0f), new Vector3(Grosor, Alto, Largo), mats.muro);
-        Caja(casco, "Muro_Este", new Vector3(hx + Grosor * 0.5f, Alto * 0.5f, 0f), new Vector3(Grosor, Alto, Largo), mats.muro);
-        // el muro sur es macizo: la puerta de servicio es un panel pegado a él (igual que los
-        // portales de Docencia 3), no un hueco. BuildingPortalDoor carga la escena con E.
-        Caja(casco, "Muro_Sur", new Vector3(0f, Alto * 0.5f, -hz - Grosor * 0.5f), new Vector3(Ancho + Grosor * 2f, Alto, Grosor), mats.muro);
+        // el perímetro, con los paneles de muro del kit. Las ventanas van donde dan a la calle y
+        // sirven para algo: el vestíbulo, el acervo del este, la hemeroteca y las salas del norte.
+        var muros = new GameObject("Muros_Perimetro").transform;
+        muros.SetParent(root.transform, false);
+        var luna = new GameObject("Luz_Luna").transform;
+        luna.SetParent(root.transform, false);
 
-        // luz de sala, muy tenue: la biblioteca se juega con la linterna, pero a oscuras totales
-        // no se puede ni caminar
-        var luces = new GameObject("Luces_Tenues").transform;
-        luces.SetParent(root.transform, false);
-        foreach (float z in new[] { -10f, -4f, 2f, 9f })
-        foreach (float x in new[] { -11f, 0f, 11f })
-            LuzTenue(luces, new Vector3(x, Alto - 0.4f, z));
+        // Dónde entra la luna. La lista es a mano y corta a propósito: cada entrada es un foco
+        // realtime, y pasarse de ~15 dispara el aviso de URP por el atlas de sombras (y el coste).
+        // El panel con ventana se pone en el módulo más cercano a cada una.
+        (Vector3 pos, float yaw)[] lunas =
+        {
+            (new Vector3(-17f, 0f, -HZ), 0f),    // vestíbulo, lado de la recepción
+            (new Vector3(5f, 0f, -HZ), 0f),      // vestíbulo, por donde entra el jugador
+            (new Vector3(19f, 0f, -HZ), 0f),     // vestíbulo, la salita
+            (new Vector3(HX, 0f, -11f), -90f),   // acervo este
+            (new Vector3(HX, 0f, -1f), -90f),    // acervo este, a la altura del cruce
+            (new Vector3(HX, 0f, 13f), -90f),    // sala de cómputo
+            (new Vector3(HX, 0f, 20f), -90f),    // sala de cómputo, el fondo (la lám.03)
+            (new Vector3(-HX, 0f, -7f), 90f),    // hemeroteca
+            (new Vector3(-HX, 0f, 3f), 90f),     // hemeroteca, el extremo norte
+            (new Vector3(-HX, 0f, 18f), 90f),    // archivo (la lám.01)
+            (new Vector3(-13f, 0f, HZ), 180f),   // sala de trabajo A
+            (new Vector3(-3f, 0f, HZ), 180f),    // sala de trabajo B
+        };
 
+        var conVentana = new HashSet<string>();
+        foreach (var (p, _) in lunas)
+            conVentana.Add(ModuloClave(p));
+
+        // sur (z = -22) y norte (z = 22): paneles a lo largo de x
+        for (float x = -HX + Modulo * 0.5f; x < HX; x += Modulo)
+        {
+            foreach (float z in new[] { -HZ, HZ })
+            {
+                bool ventana = conVentana.Contains(ModuloClave(new Vector3(x, 0f, z)));
+                Panel(muros, ventana ? PfMuroVentana : PfMuro, new Vector3(x, 0f, z), 90f);
+            }
+        }
+        // oeste (x = -30) y este (x = 30): paneles a lo largo de z
+        for (float z = -HZ + Modulo * 0.5f; z < HZ; z += Modulo)
+        {
+            foreach (float x in new[] { -HX, HX })
+            {
+                bool ventana = conVentana.Contains(ModuloClave(new Vector3(x, 0f, z)));
+                Panel(muros, ventana ? PfMuroVentana : PfMuro, new Vector3(x, 0f, z), 0f);
+            }
+        }
+
+        int ventanas = 0;
+        foreach (var (p, yaw) in lunas)
+        {
+            ventanas++;
+            // el foco va por dentro, a 2 m del muro: no se confía en que la luz atraviese el
+            // cristal del prefab (si proyecta sombra, no pasaría nada)
+            Vector3 dentro = p + Quaternion.Euler(0f, yaw, 0f) * new Vector3(0f, 0f, 2f);
+            HazDeLuna(luna, new Vector3(dentro.x, Alto - 0.45f, dentro.z), yaw,
+                1.6f, 13f, 72f, sombras: ventanas % 4 == 0);
+        }
+
+        // las claraboyas de la nave central: los charcos de luna que hacen legible el eje sin
+        // linterna, mientras los pasillos del acervo siguen negros
+        var tragaluces = new GameObject("Claraboyas").transform;
+        tragaluces.SetParent(root.transform, false);
+        foreach (float z in new[] { -11f, -6.5f, -2f, 2.5f })
+        {
+            Prefab(tragaluces, PfClaraboya, new Vector3(0f, Alto - 0.55f, z), new Vector3(2.6f, 0.5f, 2.6f));
+            HazDeLuna(tragaluces, new Vector3(0f, Alto - 0.3f, z), 90f, 2.1f, 9f, 62f,
+                sombras: Mathf.Approximately(z, -6.5f));
+        }
+
+        ConstruirLucesTenues(root.transform);
+        Debug.Log($"[Biblioteca] Perímetro con paneles del kit y {ventanas} haces de luna por ventana.");
         return root.transform;
     }
 
-    static void LuzTenue(Transform padre, Vector3 pos)
+    /// <summary>Un panel de muro del kit, apoyado en el suelo y centrado en <paramref name="pos"/>.</summary>
+    static void Panel(Transform padre, string ruta, Vector3 pos, float yaw)
     {
-        var go = new GameObject("Luz_Tenue");
+        Prefab(padre, ruta, new Vector3(pos.x, 0f, pos.z), new Vector3(0.14f, Alto, Modulo), yaw);
+    }
+
+    /// <summary>
+    /// Identifica el panel del perímetro que le toca a una posición, para saber cuáles llevan
+    /// ventana. Los paneles van centrados a medio módulo: -29, -27, … en el eje libre.
+    /// </summary>
+    static string ModuloClave(Vector3 p)
+    {
+        float x = Mathf.Abs(Mathf.Abs(p.x) - HX) < 0.01f ? Mathf.Sign(p.x) * HX : AlModulo(p.x);
+        float z = Mathf.Abs(Mathf.Abs(p.z) - HZ) < 0.01f ? Mathf.Sign(p.z) * HZ : AlModulo(p.z);
+        return $"{x:0.0}|{z:0.0}";
+    }
+
+    static float AlModulo(float v) => Mathf.Floor(v / Modulo) * Modulo + Modulo * 0.5f;
+
+    static void HazDeLuna(Transform padre, Vector3 pos, float yaw, float intensidad, float alcance,
+        float angulo, bool sombras)
+    {
+        var go = new GameObject("Luna");
         go.transform.SetParent(padre, false);
         go.transform.position = pos;
+        go.transform.rotation = Quaternion.Euler(55f, yaw, 0f);
         var l = go.AddComponent<Light>();
-        l.type = LightType.Point;
-        l.color = new Color(0.62f, 0.68f, 0.78f);
-        l.intensity = 0.32f;
-        l.range = 9f;
-        l.shadows = LightShadows.None;
+        l.type = LightType.Spot;
+        l.color = new Color(0.58f, 0.70f, 1f);
+        l.intensity = intensidad;
+        l.range = alcance;
+        l.spotAngle = angulo;
+        l.innerSpotAngle = angulo * 0.45f;
+        // solo unas pocas proyectan sombra: URP avisa en cuanto se juntan demasiadas
+        l.shadows = sombras ? LightShadows.Soft : LightShadows.None;
     }
 
-    // ---------------------------------------------------------------- estanterías
-    static void ConstruirEstanterias(Transform root, Mats mats)
+    /// <summary>
+    /// La luz de emergencia de la sala, muy tenue y SOLO sobre los ejes de circulación. El
+    /// acervo, la hemeroteca y las salas cerradas no llevan ninguna: ahí es donde hay que
+    /// encender la linterna, y encenderla es lo que trae al Velador.
+    /// </summary>
+    static void ConstruirLucesTenues(Transform root)
     {
-        var padre = new GameObject("Estanterias").transform;
-        padre.SetParent(root, false);
+        var luces = new GameObject("Luces_Tenues").transform;
+        luces.SetParent(root, false);
+        Vector3[] sitios =
+        {
+            new Vector3(-6f, 0f, -18f),
+            new Vector3(10f, 0f, -18f),
+            new Vector3(0f, 0f, -16f),
+            new Vector3(0f, 0f, 0f),
+            new Vector3(-12f, 0f, 10f),
+            new Vector3(0f, 0f, 10f),
+        };
+        foreach (Vector3 p in sitios)
+        {
+            var go = new GameObject("Luz_Tenue");
+            go.transform.SetParent(luces, false);
+            go.transform.position = new Vector3(p.x, Alto - 0.35f, p.z);
+            var l = go.AddComponent<Light>();
+            l.type = LightType.Point;
+            l.color = new Color(0.62f, 0.68f, 0.78f);
+            l.intensity = 0.1f;
+            l.range = 5f;
+            l.shadows = LightShadows.None;
+        }
+    }
 
-        float hx = Ancho * 0.5f;
-        float izqA = -hx + LateralLibre;          // -11
-        float izqB = -MedioPasillo;               // -3.5
-        float derA = MedioPasillo;                // 3.5
-        float derB = hx - LateralLibre;           // 11
+    static void AjustarLuzGlobal(Scene s)
+    {
+        int n = 0;
+        foreach (Light l in Object.FindObjectsByType<Light>(FindObjectsInactive.Include))
+        {
+            if (l.type != LightType.Directional) continue;
+            // apagada: en un interior de noche no pinta nada, y era lo que dibujaba la silueta de
+            // cada estante desde la puerta. La luna entra por las ventanas, no por aquí.
+            l.enabled = false;
+            l.intensity = 0f;
+            l.shadows = LightShadows.None;
+            n++;
+        }
+
+        RenderSettings.ambientMode = AmbientMode.Flat;
+        RenderSettings.ambientLight = new Color(0.030f, 0.036f, 0.052f);
+        RenderSettings.fog = true;
+        RenderSettings.fogMode = FogMode.ExponentialSquared;
+        RenderSettings.fogColor = new Color(0.020f, 0.026f, 0.040f);
+        RenderSettings.fogDensity = 0.028f;
+
+        int conSombra = 0, total = 0;
+        foreach (Light l in Object.FindObjectsByType<Light>(FindObjectsInactive.Include))
+        {
+            if (!l.enabled) continue;
+            total++;
+            if (l.shadows != LightShadows.None) conSombra++;
+        }
+
+        Debug.Log($"[Biblioteca] Luz: {n} direccional(es) apagada(s), ambiente azulado muy bajo, " +
+                  $"niebla exp² a 0.028. Luces encendidas: {total}, con sombra: {conSombra}.");
+    }
+
+    /// <summary>
+    /// El motivo por el que el nivel se veía de día: la escena hereda de Level_01 el
+    /// <c>Global Volume</c> con <c>SampleSceneProfile</c>, el perfil de la plantilla de Unity,
+    /// cuyo Tonemapping levanta los negros. <see cref="LimpiarEscenaBase"/> borra la raíz
+    /// "Terror" (la capa de <c>Dev_TemaTerror</c>), así que el nivel se quedaba sin grade propio.
+    /// Este perfil es el de la casa pero en oscuro. Es el primer sitio donde tocar si hay que
+    /// afinar el brillo general, antes que las luces.
+    /// </summary>
+    static void AjustarPostproceso(Scene s)
+    {
+        var perfil = AssetDatabase.LoadAssetAtPath<VolumeProfile>(PerfilRuta);
+        if (perfil == null)
+        {
+            perfil = ScriptableObject.CreateInstance<VolumeProfile>();
+            AssetDatabase.CreateAsset(perfil, PerfilRuta);
+        }
+
+        foreach (VolumeComponent c in perfil.components.ToList())
+        {
+            perfil.components.Remove(c);
+            Object.DestroyImmediate(c, true);
+        }
+
+        var tm = perfil.Add<Tonemapping>(true);
+        tm.mode.overrideState = true;
+        tm.mode.value = TonemappingMode.Neutral;
+
+        var ca = perfil.Add<ColorAdjustments>(true);
+        ca.postExposure.overrideState = true;
+        // (3.ª planta) -1.4 dejaba el nivel ilegible hasta con la linterna. Con la luna entrando
+        // por las ventanas hace falta menos mano dura aquí.
+        ca.postExposure.value = -0.45f;
+        ca.contrast.overrideState = true;
+        ca.contrast.value = 26f;
+        ca.saturation.overrideState = true;
+        ca.saturation.value = -22f;
+        ca.colorFilter.overrideState = true;
+        ca.colorFilter.value = new Color(0.88f, 0.94f, 1f);
+
+        var vg = perfil.Add<Vignette>(true);
+        vg.intensity.overrideState = true;
+        vg.intensity.value = 0.45f;
+        vg.smoothness.overrideState = true;
+        vg.smoothness.value = 0.45f;
+
+        var bl = perfil.Add<Bloom>(true);
+        bl.threshold.overrideState = true;
+        bl.threshold.value = 0.95f;
+        bl.intensity.overrideState = true;
+        bl.intensity.value = 0.7f;
+
+        var fg = perfil.Add<FilmGrain>(true);
+        fg.intensity.overrideState = true;
+        fg.intensity.value = 0.28f;
+        fg.response.overrideState = true;
+        fg.response.value = 0.75f;
+
+        EditorUtility.SetDirty(perfil);
+        AssetDatabase.SaveAssetIfDirty(perfil);
 
         int n = 0;
-        foreach (float z in FilasEstanteria)
+        foreach (Volume v in Object.FindObjectsByType<Volume>(FindObjectsInactive.Include))
         {
-            foreach (var (a, b) in new[] { (izqA, izqB), (derA, derB) })
+            if (!v.isGlobal) continue;
+            v.sharedProfile = perfil;
+            v.priority = 1f;
+            n++;
+        }
+
+        if (n == 0)
+            Debug.LogWarning("[Biblioteca] No hay ningún Volume global en la escena: el nivel se " +
+                             "va a ver con el perfil por defecto del proyecto y saldrá claro.");
+        else
+            Debug.Log($"[Biblioteca] Posproceso: {n} Volume global con Volumen_Biblioteca " +
+                      "(exposición -0.45 EV, contraste 26, viñeta 0.45).");
+    }
+
+    // ---------------------------------------------------------------- muros interiores
+    static void ConstruirMurosInteriores(Transform root, Mats mats)
+    {
+        var padre = new GameObject("Muros_Interiores").transform;
+        padre.SetParent(root, false);
+
+        MuroX(padre, ZVestibulo, (-HX, -20f), (-17f, -3f), (3f, 17f), (20f, HX));
+        MuroX(padre, ZSalas, (-HX, -26f), (-22f, -16f), (-13f, -7f), (-4f, 0.8f), (2.2f, 3.8f), (5.2f, 6f));
+
+        MuroZ(padre, -20f, (ZSalas, HZ));
+        MuroZ(padre, -10f, (ZSalas, HZ));
+        MuroZ(padre, 0f, (ZSalas, HZ));
+        MuroZ(padre, 3f, (ZSalas, HZ));
+        MuroX(padre, 18f, (0f, 0.8f), (2.2f, 3.8f), (5.2f, 6f));
+
+        MuroX(padre, ZLectura, (6f, 10f), (14f, HX));
+        MuroZ(padre, 6f, (ZLectura, 8f), (11f, 16f), (19f, HZ));
+
+        MuroZ(padre, XHemeroteca, (ZVestibulo, -10f), (-6f, 1f), (4f, ZLectura));
+
+        // los pilares de la nave: estructura de verdad y algo más que corta la vista
+        var pilares = new GameObject("Pilares").transform;
+        pilares.SetParent(root, false);
+        foreach (float z in new[] { -13f, -8.5f, -4f, 0.5f, 5f })
+        foreach (float x in new[] { -5.6f, 5.6f })
+            Prefab(pilares, PfPilar, new Vector3(x, 0f, z), new Vector3(0.52f, Alto, 0.52f));
+    }
+
+    /// <summary>Muro de paneles del kit paralelo al eje X. Cada tramo es (desde, hasta) en x.</summary>
+    static void MuroX(Transform padre, float z, params (float a, float b)[] tramos)
+    {
+        foreach (var (a, b) in tramos)
+            Tramo(padre, a, b, (c, largo) => Prefab(padre, PfMuro, new Vector3(c, 0f, z),
+                new Vector3(0.14f, Alto, largo), 90f));
+    }
+
+    /// <summary>Muro de paneles del kit paralelo al eje Z. Cada tramo es (desde, hasta) en z.</summary>
+    static void MuroZ(Transform padre, float x, params (float a, float b)[] tramos)
+    {
+        foreach (var (a, b) in tramos)
+            Tramo(padre, a, b, (c, largo) => Prefab(padre, PfMuro, new Vector3(x, 0f, c),
+                new Vector3(0.14f, Alto, largo), 0f));
+    }
+
+    /// <summary>Parte un tramo en paneles de 2 m y deja el sobrante como un panel más corto.</summary>
+    static void Tramo(Transform padre, float a, float b, System.Action<float, float> poner)
+    {
+        float largoTotal = b - a;
+        if (largoTotal <= 0.01f) return;
+        int enteros = Mathf.FloorToInt(largoTotal / Modulo);
+        for (int i = 0; i < enteros; i++)
+            poner(a + Modulo * (i + 0.5f), Modulo);
+        float resto = largoTotal - enteros * Modulo;
+        if (resto > 0.05f)
+            poner(b - resto * 0.5f, resto);
+    }
+
+    // ---------------------------------------------------------------- acervo
+    /// <summary>
+    /// 12 hileras norte–sur de <c>Estante.prefab</c>, 6 por bloque, con la nave central en medio.
+    /// Los pasillos corren a lo largo de z: metido en uno ves hasta el fondo, pero no ves nada a
+    /// los lados. Cada hilera está partida por el cruce para que haya por dónde salir.
+    /// </summary>
+    static void ConstruirAcervo(Transform root, Mats mats)
+    {
+        var padre = new GameObject("Acervo").transform;
+        padre.SetParent(root, false);
+
+        float zSurA = ZVestibulo + 1f;
+        float zSurB = ZCruceA;
+        float zNorA = ZCruceB;
+        float zNorB = ZLectura - 1f;
+
+        int n = 0;
+        for (int bloque = 0; bloque < 2; bloque++)
+        {
+            float signo = bloque == 0 ? -1f : 1f;
+            float x0 = signo * (MedioNave + FondoEstante * 0.5f + 0.6f);
+
+            for (int i = 0; i < HilerasPorBloque; i++)
             {
+                float x = x0 + signo * i * PasoHilera;
                 n++;
-                float centro = (a + b) * 0.5f;
-                float largo = b - a;
-                Caja(padre, $"Estante_{n:00}", new Vector3(centro, 1.1f, z), new Vector3(largo, 2.2f, 0.7f), mats.estante);
-                // los lomos: dos planchas delgadas a los lados, sin collider (solo se ven)
-                foreach (float lado in new[] { -1f, 1f })
-                    Caja(padre, $"Libros_{n:00}", new Vector3(centro, 1.2f, z + lado * 0.37f),
-                        new Vector3(largo - 0.3f, 1.7f, 0.06f), mats.libros, conCollider: false);
+                Hilera(padre, n, 'a', x, zSurA, zSurB);
+                Hilera(padre, n, 'b', x, zNorA, zNorB);
             }
         }
+        Debug.Log($"[Biblioteca] Acervo: {n * 2} tramos de hilera con Estante.prefab.");
     }
 
-    // ---------------------------------------------------------------- sala de lectura
-    static void ConstruirSalaDeLectura(Transform root, Mats mats)
+    /// <summary>Una hilera son varios Estante.prefab pegados (cada uno mide 0.9 de ancho).</summary>
+    static void Hilera(Transform padre, int n, char tramo, float x, float za, float zb)
     {
-        var padre = new GameObject("Sala_Lectura").transform;
+        const float AnchoEstante = 0.9f;
+        int cuantos = Mathf.Max(1, Mathf.RoundToInt((zb - za) / AnchoEstante));
+        float paso = (zb - za) / cuantos;
+
+        var hilera = new GameObject($"Hilera_{n:00}{tramo}").transform;
+        hilera.SetParent(padre, false);
+
+        for (int i = 0; i < cuantos; i++)
+        {
+            float z = za + paso * (i + 0.5f);
+            // el estante mide 0.40 de fondo; se ensancha a FondoEstante para que corte de verdad
+            Prefab(hilera, PfEstante, new Vector3(x, 0f, z),
+                new Vector3(FondoEstante, 1.95f, paso), i % 2 == 0 ? 0f : 180f);
+        }
+    }
+
+    // ---------------------------------------------------------------- hemeroteca
+    static void ConstruirHemeroteca(Transform root, Mats mats)
+    {
+        var padre = new GameObject("Hemeroteca").transform;
         padre.SetParent(root, false);
 
-        int n = 0;
-        foreach (float z in new[] { -6.5f, -3.5f })
-        foreach (float x in new[] { -9f, 0f, 9f })
+        float x = (-HX + XHemeroteca) * 0.5f;
+
+        // estantería baja pegada al muro oeste: no corta la vista, pero sí el paso
+        foreach (float z in new[] { -11.5f, -10.6f, -9.7f, -4.5f, -3.6f, 2.5f, 3.4f })
+            Prefab(padre, PfEstante, new Vector3(-HX + 1f, 0f, z), new Vector3(1.4f, 1.3f, 0.9f));
+
+        foreach (float z in new[] { -8f, 0f })
         {
-            n++;
-            Caja(padre, $"Mesa_{n:00}", new Vector3(x, 0.38f, z), new Vector3(3.2f, 0.76f, 1.3f), mats.mesa);
-            foreach (float lado in new[] { -1.1f, 1.1f })
-                Caja(padre, $"Silla_{n:00}", new Vector3(x + lado, 0.22f, z), new Vector3(0.45f, 0.44f, 0.45f), mats.mesa);
+            Prefab(padre, PfMesa, new Vector3(x + 1f, 0f, z), new Vector3(1.8f, 0.78f, 0.8f));
+            Prefab(padre, PfSillaOf, new Vector3(x + 1f, 0f, z - 1.1f), new Vector3(0.6f, 0.96f, 0.6f));
+            Prefab(padre, PfLibro, new Vector3(x + 1f, 0.79f, z), new Vector3(0.26f, 0.05f, 0.2f), 20f);
         }
+    }
+
+    // ---------------------------------------------------------------- lectura
+    static void ConstruirLectura(Transform root, Mats mats)
+    {
+        var padre = new GameObject("Lectura").transform;
+        padre.SetParent(root, false);
+
+        foreach (float z in new[] { 8.5f, 11.5f })
+        foreach (float x in new[] { -24f, -15f, -6f })
+        {
+            Prefab(padre, PfMesa, new Vector3(x, 0f, z), new Vector3(4f, 0.78f, 1.4f));
+            Prefab(padre, PfLampOff, new Vector3(x - 1.4f, 0.79f, z), new Vector3(0.5f, 0.1f, 0.26f));
+            Prefab(padre, PfLibro, new Vector3(x + 0.9f, 0.79f, z + 0.2f), new Vector3(0.26f, 0.05f, 0.2f), 12f);
+            foreach (float lado in new[] { -1.15f, 1.15f })
+            foreach (float d in new[] { -1f, 1f })
+                Prefab(padre, PfSillaPal, new Vector3(x + d, 0f, z + lado),
+                    new Vector3(0.44f, 0.88f, 0.42f), lado < 0f ? 0f : 180f);
+        }
+    }
+
+    // ---------------------------------------------------------------- salas del norte
+    static void ConstruirSalasNorte(Transform root, Mats mats)
+    {
+        var padre = new GameObject("Salas_Norte").transform;
+        padre.SetParent(root, false);
+
+        // archivo: estantería compacta, el rincón más lejano del nivel
+        foreach (float z in new[] { 16f, 18.5f, 21f })
+        for (int i = 0; i < 9; i++)
+            Prefab(padre, PfEstante, new Vector3(-29f + i * 0.95f, 0f, z),
+                new Vector3(0.95f, 1.95f, 0.5f));
+
+        // salas de trabajo A y B: mesa y seis sillas, para silencio
+        foreach (var (nombre, cx) in new[] { ("A", -15f), ("B", -5f) })
+        {
+            Prefab(padre, PfMesa, new Vector3(cx, 0f, 18.5f), new Vector3(3.2f, 0.78f, 1.6f));
+            foreach (float lado in new[] { -1.3f, 1.3f })
+            foreach (float d in new[] { -1.1f, 0f, 1.1f })
+                Prefab(padre, PfSillaOf, new Vector3(cx + d, 0f, 18.5f + lado),
+                    new Vector3(0.6f, 0.96f, 0.6f), lado < 0f ? 0f : 180f);
+        }
+
+        // cubículos 1-4: escritorio y silla, una sola salida cada uno
+        int c = 0;
+        foreach (float z in new[] { 16f, 20f })
+        foreach (float x in new[] { 1.5f, 4.5f })
+        {
+            c++;
+            Prefab(padre, PfMesa, new Vector3(x, 0f, z + 1f), new Vector3(2f, 0.78f, 0.7f));
+            Prefab(padre, PfEquipo, new Vector3(x, 0.78f, z + 1.05f), new Vector3(0.66f, 0.34f, 0.38f), 180f);
+            Prefab(padre, PfSillaOf, new Vector3(x, 0f, z), new Vector3(0.6f, 0.96f, 0.6f), 180f);
+        }
+    }
+
+    // ---------------------------------------------------------------- sala de cómputo
+    /// <summary>
+    /// Con el mobiliario de AulasUTEZ, igual que el laboratorio del CEDIM: mesa corrida, el
+    /// equipo encima, teclado y silla de oficina. Las mamparas entre puestos cortan la vista a
+    /// ras de mesa.
+    /// </summary>
+    static void ConstruirComputo(Transform root, Mats mats)
+    {
+        var padre = new GameObject("Computo").transform;
+        padre.SetParent(root, false);
+
+        foreach (float z in new[] { 9f, 12.5f, 16f, 19.5f })
+        for (int i = 0; i < 6; i++)
+        {
+            float x = 9f + i * 3.4f;
+            Prefab(padre, PfMesa, new Vector3(x, 0f, z), new Vector3(3.2f, 0.78f, 0.9f));
+            Prefab(padre, PfPC, new Vector3(x, 0.78f, z + 0.12f), new Vector3(0.95f, 0.72f, 0.5f), 180f);
+            Prefab(padre, PfTeclado, new Vector3(x, 0.79f, z - 0.25f), new Vector3(0.44f, 0.04f, 0.18f), 180f);
+            Prefab(padre, PfSillaOf, new Vector3(x, 0f, z - 1.05f), new Vector3(0.62f, 0.97f, 0.62f), 180f);
+            if (i < 5)
+                Prefab(padre, PfMampara, new Vector3(x + 1.7f, 0.78f, z), new Vector3(0.05f, 0.5f, 0.85f));
+        }
+
+        // el mostrador del encargado, junto al acceso sur
+        Prefab(padre, PfMostrador, new Vector3(8.6f, 0f, 7.6f), new Vector3(0.7f, 1.09f, 2.4f));
+        Prefab(padre, PfSillaOf, new Vector3(9.9f, 0f, 7.6f), new Vector3(0.62f, 0.97f, 0.62f), -90f);
+        Prefab(padre, PfExtintor, new Vector3(29.3f, 0.9f, 10f), new Vector3(0.25f, 0.6f, 0.25f), -90f);
     }
 
     // ---------------------------------------------------------------- vestíbulo y salida
@@ -328,15 +806,37 @@ public static class Dev_SetupBiblioteca
         var padre = new GameObject("Vestibulo").transform;
         padre.SetParent(root, false);
 
-        Caja(padre, "Mostrador", new Vector3(8f, 0.55f, -10.5f), new Vector3(6.5f, 1.1f, 1.2f), mats.mesa);
+        // recepción: mostradores del kit en L
+        for (int i = 0; i < 5; i++)
+            Prefab(padre, PfMostrador, new Vector3(-12f + i * 1.92f, 0f, -16.5f), new Vector3(1.92f, 1.09f, 0.7f));
+        for (int i = 0; i < 2; i++)
+            Prefab(padre, PfMostrador, new Vector3(-12.9f, 0f, -17.8f - i * 1.92f), new Vector3(0.7f, 1.09f, 1.92f));
+        Prefab(padre, PfEquipo, new Vector3(-10.5f, 1.1f, -16.5f), new Vector3(0.7f, 0.36f, 0.4f), 180f);
+
+        // los casilleros decorativos del vestíbulo (los de esconderse van en Escondites)
+        for (int i = 0; i < 6; i++)
+            Prefab(padre, PfLockerDeco, new Vector3(-28.5f, 0f, -20.5f + i * 0.95f),
+                new Vector3(0.9f, 1.8f, 0.95f), 90f);
+
+        // la salita: bancas del pasillo y una mesa baja
+        foreach (var (pos, yaw) in new[]
+                 {
+                     (new Vector3(10f, 0f, -20f), 0f),
+                     (new Vector3(10f, 0f, -15.5f), 180f),
+                     (new Vector3(16.5f, 0f, -17.8f), 90f),
+                 })
+            Prefab(padre, PfBanca, pos, new Vector3(4.2f, 0.46f, 0.5f), yaw);
+        Prefab(padre, PfMesa, new Vector3(10f, 0f, -17.8f), new Vector3(2.4f, 0.5f, 1.2f));
+        Prefab(padre, PfLibro, new Vector3(10.3f, 0.51f, -17.6f), new Vector3(0.26f, 0.05f, 0.2f), 35f);
 
         // la puerta de servicio: vuelve a la explanada. Mira hacia adentro del edificio (+Z),
         // así el jugador la usa desde el vestíbulo.
         var portal = new GameObject("Salida_Servicio").transform;
         portal.SetParent(padre, false);
-        portal.localPosition = new Vector3(-2f, 1.2f, -Largo * 0.5f + 0.1f);
+        portal.localPosition = new Vector3(-8f, 1.2f, -HZ + 0.1f);
         portal.localRotation = Quaternion.identity;
         Caja(portal, "Puerta", Vector3.zero, new Vector3(2.4f, 2.4f, 0.18f), mats.puerta);
+        Prefab(portal, PfExitSign, new Vector3(-8f, 2.5f, -HZ + 0.6f), new Vector3(1.05f, 0.4f, 0.06f));
 
         var letrero = new GameObject("Letrero").AddComponent<TextMesh>();
         letrero.transform.SetParent(portal, false);
@@ -365,16 +865,14 @@ public static class Dev_SetupBiblioteca
         var luz = luzGo.AddComponent<Light>();
         luz.type = LightType.Point;
         luz.color = new Color(0.75f, 0.89f, 0.82f);
-        luz.intensity = 2.4f;
-        luz.range = 5f;
+        luz.intensity = 1.1f;
+        luz.range = 3.4f;
         luz.shadows = LightShadows.None;
 
         // La reja tapa el paso hasta que las 3 lámparas están encendidas. Va como HIJA del portal
         // a propósito: el Interactor hace GetComponentInParent<IInteractable>() sobre lo que golpea
-        // el rayo, así que mirando la reja se lee el aviso de la puerta ("El archivo sigue a
-        // oscuras: enciende las lámparas..."). Colgada de otro padre, el jugador se quedaría sin
-        // ninguna explicación. La puerta ADEMÁS pregunta Campana.SalidaLista, así que el edificio
-        // no se puede dar por evacuado antes de tiempo.
+        // el rayo, así que mirando la reja se lee el aviso de la puerta. La puerta ADEMÁS pregunta
+        // Campana.SalidaLista, así que el edificio no se puede dar por evacuado antes de tiempo.
         var reja = GameObject.CreatePrimitive(PrimitiveType.Cube);
         reja.name = "Reja_Servicio";
         reja.transform.SetParent(portal, false);
@@ -384,25 +882,17 @@ public static class Dev_SetupBiblioteca
         return reja;
     }
 
-    // ---------------------------------------------------------------- archivo y lámparas
-    static void ConstruirArchivo(Transform root, Mats mats, GameObject reja)
+    // ---------------------------------------------------------------- las 3 lámparas
+    static void ConstruirLamparas(Transform root, Mats mats, GameObject reja)
     {
-        var padre = new GameObject("Archivo").transform;
+        var padre = new GameObject("Lamparas_Emergencia").transform;
         padre.SetParent(root, false);
-
-        // armarios del archivo: más cosas que cortan la luz al fondo
-        int n = 0;
-        foreach (float x in new[] { -14f, -7f, 7f, 14f })
-        {
-            n++;
-            Caja(padre, $"Armario_{n:00}", new Vector3(x, 1.05f, ZArchivo + 2.2f), new Vector3(3.4f, 2.1f, 0.8f), mats.estante);
-        }
 
         (string nombre, Vector3 pos)[] lamparas =
         {
-            ("lámpara del ala oeste", new Vector3(-12f, 0f, 10f)),
-            ("lámpara del fondo", new Vector3(0f, 0f, 12f)),
-            ("lámpara del ala este", new Vector3(12f, 0f, 10f)),
+            ("lámpara del archivo", new Vector3(-22f, 0f, 19.5f)),
+            ("lámpara de la hemeroteca", new Vector3(-27f, 0f, -1f)),
+            ("lámpara de la sala de cómputo", new Vector3(27f, 0f, 20f)),
         };
 
         var activar = new GameObject[0];
@@ -412,7 +902,8 @@ public static class Dev_SetupBiblioteca
             CrearLampara(padre, $"Lampara_Emergencia_{i + 1:00}", lamparas[i].nombre, lamparas[i].pos,
                 mats, desbloquear, activar);
 
-        Debug.Log($"[Biblioteca] {lamparas.Length} lámparas de emergencia en el archivo.");
+        Debug.Log($"[Biblioteca] {lamparas.Length} lámparas de emergencia: archivo (NO), " +
+                  "hemeroteca (O) y sala de cómputo (NE).");
     }
 
     static void CrearLampara(Transform padre, string nombreObjeto, string nombre, Vector3 suelo,
@@ -432,8 +923,8 @@ public static class Dev_SetupBiblioteca
         var luz = luzGo.AddComponent<Light>();
         luz.type = LightType.Point;
         luz.color = new Color(1f, 0.96f, 0.88f);
-        luz.intensity = 2.6f;
-        luz.range = 11f;
+        luz.intensity = 2.8f;
+        luz.range = 13f;
         luz.shadows = LightShadows.Soft;
         luz.enabled = false;        // la enciende LamparaEmergencia
 
@@ -453,17 +944,21 @@ public static class Dev_SetupBiblioteca
 
         var padre = new GameObject("Escondites").transform;
         padre.SetParent(root, false);
-        // una zona por edificio: así SealedLockerDirector (si alguien lo agrega) reparte por aquí.
-        // Este nivel no lo lleva a propósito: al Velador le da igual el casillero, le atrae la luz.
         padre.gameObject.AddComponent<BuildingHideZone>();
 
+        // 9, y cuatro de ellos DENTRO de las salas cerradas: sin eso, entrar por la lámpara del
+        // archivo o la de cómputo con el Velador cerca no tiene salida.
         (Vector3 pos, float yaw)[] sitios =
         {
-            (new Vector3(-15.8f, 0f, -4f), 90f),
-            (new Vector3(15.8f, 0f, -4f), -90f),
-            (new Vector3(-15.8f, 0f, 6f), 90f),
-            (new Vector3(15.8f, 0f, 6f), -90f),
-            (new Vector3(-6f, 0f, -11.5f), 0f),
+            (new Vector3(-26f, 0f, -18f), 90f),      // vestíbulo, muro oeste
+            (new Vector3(28.5f, 0f, -8f), -90f),     // acervo este, muro
+            (new Vector3(-28f, 0f, -6f), 90f),       // hemeroteca
+            (new Vector3(-28.5f, 0f, 10f), 90f),     // lectura, muro oeste
+            (new Vector3(-24.5f, 0f, 15f), 0f),      // archivo            (sala cerrada)
+            (new Vector3(-12.5f, 0f, 20.5f), 180f),  // sala de trabajo A  (sala cerrada)
+            (new Vector3(-2.5f, 0f, 20.5f), 180f),   // sala de trabajo B  (sala cerrada)
+            (new Vector3(28.5f, 0f, 18f), -90f),     // sala de cómputo    (sala cerrada)
+            (new Vector3(28.5f, 0f, 8.5f), -90f),    // sala de cómputo, junto al acceso sur
         };
 
         foreach (var (pos, yaw) in sitios)
@@ -473,6 +968,8 @@ public static class Dev_SetupBiblioteca
             Bounds b = BoundsDe(go);
             go.transform.position += new Vector3(pos.x - b.center.x, pos.y - b.min.y, pos.z - b.center.z);
         }
+
+        Debug.Log($"[Biblioteca] {sitios.Length} casilleros, 4 de ellos dentro de salas cerradas.");
     }
 
     // ---------------------------------------------------------------- el Velador
@@ -483,22 +980,27 @@ public static class Dev_SetupBiblioteca
 
         var velador = new GameObject("El_Velador");
         SceneManager.MoveGameObjectToScene(velador, s);
-        velador.transform.SetPositionAndRotation(new Vector3(0f, 0.05f, 9f), Quaternion.Euler(0f, 180f, 0f));
+        velador.transform.SetPositionAndRotation(new Vector3(0f, 0.05f, 0f), Quaternion.Euler(0f, 180f, 0f));
 
-        // la ronda: el pasillo central y los dos laterales, que es por donde se puede caminar
         var rondas = new GameObject("Rondas_Velador").transform;
         rondas.SetParent(root, false);
         Vector3[] puntos =
         {
-            new Vector3(0f, 0f, -10.5f),
-            new Vector3(-14f, 0f, -8f),
-            new Vector3(-14f, 0f, 2f),
-            new Vector3(-13f, 0f, 10f),
-            new Vector3(0f, 0f, 11.5f),
-            new Vector3(13f, 0f, 10f),
-            new Vector3(14f, 0f, 2f),
-            new Vector3(14f, 0f, -8f),
-            new Vector3(0f, 0f, 1.5f),
+            new Vector3(8f, 0f, -18f),
+            new Vector3(-6f, 0f, -19f),
+            new Vector3(0f, 0f, -16f),
+            new Vector3(0f, 0f, -10f),
+            new Vector3(27f, 0f, -8f),
+            new Vector3(0f, 0f, -3.5f),
+            new Vector3(-27f, 0f, -1f),
+            new Vector3(0f, 0f, 3f),
+            new Vector3(-20f, 0f, 10f),
+            new Vector3(-25f, 0f, 17f),
+            new Vector3(-15f, 0f, 16.5f),
+            new Vector3(-5f, 0f, 16.5f),
+            new Vector3(0f, 0f, 10f),
+            new Vector3(12f, 0f, 11f),
+            new Vector3(26f, 0f, 19f),
         };
         var transforms = new Transform[puntos.Length];
         for (int i = 0; i < puntos.Length; i++)
@@ -527,8 +1029,6 @@ public static class Dev_SetupBiblioteca
         cuerpo.height = 2.1f;
         cuerpo.radius = agente.radius;
 
-        // el modelo: el mismo Monstruo.prefab del Espectro. CriaturaProcedural se anima sola con
-        // lo que se mueve el transform y aguanta `cerebro` vacío (no es un EnemyBrain).
         Transform figura = null;
         var modelo = AssetDatabase.LoadAssetAtPath<GameObject>(MonstruoPrefab);
         if (modelo != null)
@@ -551,11 +1051,13 @@ public static class Dev_SetupBiblioteca
     {
         GameObject jugador = Buscar(s, "Player");
         if (jugador != null)
-            jugador.transform.SetPositionAndRotation(new Vector3(3f, 0.12f, -11.2f), Quaternion.identity);
+            jugador.transform.SetPositionAndRotation(new Vector3(8f, 0.12f, -20f), Quaternion.identity);
 
         GameObject checkpoint = Buscar(s, "Checkpoint_PC");
         if (checkpoint != null)
-            checkpoint.transform.SetPositionAndRotation(new Vector3(6f, 0.1f, -12f), Quaternion.Euler(0f, 180f, 0f));
+            checkpoint.transform.SetPositionAndRotation(new Vector3(13f, 0.1f, -20.5f), Quaternion.Euler(0f, 180f, 0f));
+
+        AjustarLinterna();
 
         var boot = Object.FindAnyObjectByType<LevelBootstrap>(FindObjectsInactive.Include);
         if (boot != null)
@@ -564,8 +1066,6 @@ public static class Dev_SetupBiblioteca
             so.FindProperty("levelId").stringValue = NivelId;
             so.FindProperty("clearRunProgressOnThisLevel").boolValue = false;
             so.FindProperty("restoreRunItems").boolValue = true;
-            // el Velador no es un EnemyBrain: el perfil de dificultad no le aplica, pero el nivel
-            // se queda en Easy para no tocar nada si algún día entra otro enemigo
             SerializedProperty dif = so.FindProperty("startDifficulty");
             dif.enumValueIndex = System.Array.IndexOf(dif.enumNames, "Easy");
             so.ApplyModifiedPropertiesWithoutUndo();
@@ -577,10 +1077,39 @@ public static class Dev_SetupBiblioteca
         if (hud != null)
             hud.SetLines(TemaUI.NombreNivel(NivelId), new[]
             {
-                "1. Enciende las 3 lámparas de emergencia del archivo",
+                "1. Enciende las 3 lámparas de emergencia: archivo, hemeroteca y sala de cómputo",
                 "2. Con la linterna encendida, el Velador va directo por ti: apágala (F)",
                 "3. Sal por la puerta de servicio del vestíbulo",
             });
+    }
+
+    /// <summary>
+    /// La biblioteca es mucho más grande que un aula y está más oscura, así que la linterna de
+    /// serie (2.2 de intensidad, 18 m, cono de 55°) se quedaba corta.
+    ///
+    /// <b>Esto SOLO toca la instancia de esta escena</b>, con SerializedObject sobre el
+    /// FlashlightController del Player que vive en Level_Biblioteca. Los demás niveles tienen su
+    /// propia copia del Player y no se enteran: no se modifica ningún prefab ni el script.
+    /// </summary>
+    static void AjustarLinterna()
+    {
+        var linterna = Object.FindAnyObjectByType<FlashlightController>(FindObjectsInactive.Include);
+        if (linterna == null)
+        {
+            Debug.LogWarning("[Biblioteca] No encontré el FlashlightController: la linterna se " +
+                             "queda con los valores de serie y el nivel va a estar muy oscuro.");
+            return;
+        }
+
+        var so = new SerializedObject(linterna);
+        so.FindProperty("onIntensity").floatValue = 5.5f;   // de serie: 2.2
+        so.FindProperty("range").floatValue = 30f;          // de serie: 18
+        so.FindProperty("spotAngle").floatValue = 74f;      // de serie: 55
+        so.ApplyModifiedPropertiesWithoutUndo();
+
+        Debug.Log("[Biblioteca] Linterna de ESTA escena: intensidad 5.5, alcance 30 m, cono 74° " +
+                  "(de serie 2.2 / 18 / 55). Es una modificación de la instancia: los otros " +
+                  "niveles no cambian.");
     }
 
     // ---------------------------------------------------------------- NavMesh
@@ -590,8 +1119,6 @@ public static class Dev_SetupBiblioteca
         if (root == null)
             return;
 
-        // el techo y la reja son cajas: horneando con ellas puestas, el plano del mapa saldría
-        // flotando y la salida quedaría sin NavMesh
         var fuera = new List<GameObject>();
         foreach (string n in new[] { "Techo", "Reja_Servicio" })
         {
@@ -608,6 +1135,13 @@ public static class Dev_SetupBiblioteca
         superficie.useGeometry = NavMeshCollectGeometry.PhysicsColliders;
         try { superficie.BuildNavMesh(); }
         finally { foreach (GameObject g in fuera) g.SetActive(true); }
+
+        var datos = superficie.navMeshData;
+        if (datos == null)
+            Debug.LogError("[Biblioteca] El NavMesh no se horneó: el Velador no se va a mover.");
+        else
+            Debug.Log($"[Biblioteca] NavMesh horneado, caja de {datos.sourceBounds.size.x:0.#} × " +
+                      $"{datos.sourceBounds.size.z:0.#} m.");
     }
 
     /// <summary>
@@ -637,6 +1171,41 @@ public static class Dev_SetupBiblioteca
             Collider c = go.GetComponent<Collider>();
             if (c != null) Object.DestroyImmediate(c);
         }
+        return go;
+    }
+
+    /// <summary>
+    /// Coloca uno de los prefabs del kit, escalado a <paramref name="tam"/> y apoyado en el suelo
+    /// de <paramref name="pos"/>. Mismo criterio que usa el CEDIM: el tamaño que se pide son las
+    /// medidas finales en metros, no un factor de escala.
+    ///
+    /// <paramref name="tam"/> va en los ejes DEL PREFAB, no en los del mundo: se mide sin rotar y
+    /// se rota después. Medir ya rotado era un error —con yaw 90 los ejes x y z se intercambian y
+    /// el panel salía estirado a lo largo y aplastado a lo ancho—, y así fue como los muros
+    /// interiores taparon los huecos de las puertas y dejaron el vestíbulo incomunicado.
+    /// </summary>
+    static GameObject Prefab(Transform padre, string ruta, Vector3 pos, Vector3 tam, float yaw = 0f)
+    {
+        var pf = AssetDatabase.LoadAssetAtPath<GameObject>(ruta);
+        if (pf == null)
+        {
+            Debug.LogWarning($"[Biblioteca] No existe {ruta}: ese elemento no se coloca.");
+            return null;
+        }
+
+        var go = (GameObject)PrefabUtility.InstantiatePrefab(pf, padre);
+        go.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
+
+        Bounds b = BoundsDe(go);
+        Vector3 e = go.transform.localScale;
+        if (b.size.x > 0.001f) e.x *= tam.x / b.size.x;
+        if (b.size.y > 0.001f) e.y *= tam.y / b.size.y;
+        if (b.size.z > 0.001f) e.z *= tam.z / b.size.z;
+        go.transform.localScale = e;
+
+        go.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+        b = BoundsDe(go);
+        go.transform.position += new Vector3(pos.x - b.center.x, pos.y - b.min.y, pos.z - b.center.z);
         return go;
     }
 
@@ -691,7 +1260,7 @@ public static class Dev_SetupBiblioteca
     {
         if (SceneView.lastActiveSceneView == null)
             return;
-        SceneView.lastActiveSceneView.LookAt(new Vector3(0f, 1.8f, -11f), Quaternion.Euler(6f, 0f, 0f), 26f);
+        SceneView.lastActiveSceneView.LookAt(new Vector3(0f, 2f, -18f), Quaternion.Euler(8f, 0f, 0f), 34f);
         SceneView.lastActiveSceneView.Repaint();
     }
 }

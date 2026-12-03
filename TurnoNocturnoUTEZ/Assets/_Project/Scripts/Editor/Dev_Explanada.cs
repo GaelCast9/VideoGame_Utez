@@ -36,9 +36,13 @@ public static class Dev_Explanada
     {
         new PuertaNueva { nombreObjeto = "Portal_Auditorio", nombre = "Auditorio", escena = "Level_Auditorio", letrero = "AUDITORIO", entrar = "E — Entrar al Auditorio", z = 46f },
         new PuertaNueva { nombreObjeto = "Portal_Poolrooms", nombre = "Poolrooms", escena = "Level_Poolrooms", letrero = "POOLROOMS", entrar = "E — Bajar a las cisternas (Poolrooms)", z = 56f },
-        // (2026-12-02) la Biblioteca. La z sigue el hueco de la malla después de las Poolrooms (46, 56, 66);
-        // si al correr esto sale "AVISO: sin NavMesh frente a Portal_Biblioteca", ajusta la z aquí.
-        new PuertaNueva { nombreObjeto = "Portal_Biblioteca", nombre = "Biblioteca", escena = "Level_Biblioteca", letrero = "BIBLIOTECA", entrar = "E — Entrar a la Biblioteca", z = 66f },
+        // (2026-12-02) la Biblioteca. Primero fue z = 66, siguiendo el hueco después de las
+        // Poolrooms (46, 56, 66): el NavMesh llegaba, pero salías del edificio a 45 m del tablero
+        // y de la puerta de Docencia 3, en la esquina norte y a oscuras, y parecía un error.
+        // Ahora va al tramo libre más al sur de la malla: ésta arranca en z = 39 (antes de eso no
+        // hay reja, y en 37-38 estorba Gem_Cuerpo), así que 40 es lo más cerca que se puede poner
+        // sin tocar la geometría de la explanada. Queda la primera de las tres: 40, 46 y 56.
+        new PuertaNueva { nombreObjeto = "Portal_Biblioteca", nombre = "Biblioteca", escena = "Level_Biblioteca", letrero = "BIBLIOTECA", entrar = "E — Entrar a la Biblioteca", z = 40f },
     };
 
     const float XMalla = 22.82f;   // la malla del este está en x = 23.0 (N3_Malla_Este_*)

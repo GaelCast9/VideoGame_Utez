@@ -3,14 +3,22 @@
 El 5.º edificio de la campaña. Plan y auditoría previa en
 [`37-auditoria-logica-y-nuevo-edificio.md`](37-auditoria-logica-y-nuevo-edificio.md).
 
+> **2.ª planta (2026-12-02, por la tarde).** La primera versión era un cuarto de 34 × 26 m con
+> tres filas de estantes y se jugaba sin encender la linterna. Está rehecha: 60 × 44 m con nueve
+> zonas, construida con el kit del campus en vez de cajas de colores, y con luz de luna por las
+> ventanas. La puerta en la explanada pasó de `z = 66` a `z = 40`. Los §2, §4, §5 y §6 son de esta
+> versión; la mecánica del §1 no cambió.
+
 | | |
 | --- | --- |
 | Escena | `Level_Biblioteca` |
+| Planta | 60 × 44 m, un solo piso, 3.05 m de alto (el módulo de `AulasUTEZ/Wall`) |
 | `id` de campaña | `biblioteca` (**no cambiar**: va en las partidas guardadas) |
 | Se abre | al evacuar el Auditorio |
 | Monstruo | el **Velador** — le atrae la luz |
-| Misión | encender las **3 lámparas de emergencia** del archivo |
+| Misión | encender las **3 lámparas de emergencia**: archivo, hemeroteca y sala de cómputo |
 | Salida | la puerta de servicio del vestíbulo, detrás de una reja |
+| Puerta en la explanada | `Portal_Biblioteca` en `(22.8, 0.5, 40)` — la primera de las tres de la malla del este |
 | Autor | Víctor (VictorBrito13) |
 
 ---
@@ -46,31 +54,101 @@ usa la linterna y la batería como recurso, y se lee en tres segundos sin tutori
 
 ## 2. La planta
 
-34 × 26 m, 4 m de alto. Tres corredores de norte a sur (el central y los dos laterales) y tres
-filas de estanterías que los cortan en celdas.
+60 × 44 m, 3.05 m de alto. **La altura es la del módulo del campus** (`AulasUTEZ/Wall` mide 3.05):
+todo el edificio está hecho con ese kit, así que cambiarla descuadra los muros, los pilares y los
+cancelas.
 
 ```
-       x=-17                    x=0                     x=17
-  z=13  ┌────────────────────────────────────────────────┐
-        │  lám.01         A R C H I V O        lám.03    │   lám.02 al fondo (0, 12)
-        │        ▄▄▄▄   ▄▄▄▄          ▄▄▄▄   ▄▄▄▄        │   armarios (z = 8.2)
-  z=6   │ ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄ │
-        │      ███████  │       │  ███████               │   fila z = 4
-        │      ███████  │pasillo│  ███████               │   fila z = 1.5
-  z=-1  │      ███████  │central│  ███████               │   fila z = -1
-        │ ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄ │
-        │   ▭▭▭      ▭▭▭      ▭▭▭    S A L A             │   mesas (z = -3.5 y -6.5)
-  z=-8  │   ▭▭▭      ▭▭▭      ▭▭▭    D E   L E C T U R A │
-        │ ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄ │
-  z=-13 └──[servicio]──── V E S T Í B U L O ──[mostrador]┘   el jugador entra aquí (3, -11.2)
+        x=-30               x=-6  x=0  x=6                     x=30
+ z=22   ┌──────────┬────────┬────────┬─────────────────────────┐
+        │ ARCHIVO  │ Trab.A │ Trab.B │ Cub │                   │
+        │ lám.01   │        │        │ 1-4 │   SALA DE         │
+ z=14   ├──────────┴────────┴────────┴─────┤   CÓMPUTO         │
+        │        L E C T U R A             │   lám.03          │
+ z=6    ├───┬──────────────────────────────┴───────────────────┤
+        │ H │  ░░ ░░ ░░ ░░ ░░ ░░ │nave│ ░░ ░░ ░░ ░░ ░░ ░░      │
+        │ E │                    │ cen│                        │
+        │ M │ ─ ─ ─ cruce z = -5 .. -2 ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─   │
+        │lám│  ░░ ░░ ░░ ░░ ░░ ░░ │tral│ ░░ ░░ ░░ ░░ ░░ ░░      │
+        │02 │        A C E R V O (12 hileras N–S)              │
+ z=-14  ├───┴──────────────────────────────────────────────────┤
+        │ casill. │  RECEPCIÓN  │      SALITA (bancas)         │
+ z=-22  └──[servicio x=-8]──────────────[el jugador entra x=8]──┘
 ```
 
-- **Pasillo central:** x de −3.5 a 3.5. **Laterales:** 6 m a cada lado (x < −11 y x > 11).
-- **Casilleros:** 5, en los corredores laterales y el vestíbulo.
-- **Lámparas:** de pie, la cabeza a 1.38 m (se alcanzan de frente, sin mirar al techo).
-- **Reja de servicio:** tapa la puerta hasta que las 3 están encendidas.
+### Las nueve zonas
 
----
+| Zona | Dónde | Qué lleva |
+| --- | --- | --- |
+| Vestíbulo | z −22 … −14 | el jugador entra en `(8, 0.12, −20)`; la puerta de servicio está en `x = −8` |
+| Recepción | x −14 … −3 | 7 `Mostrador` en L, un `Equipo` |
+| Salita | x 8 … 18 | 3 `Bench` del pasillo y una mesa baja |
+| Acervo | z −14 … 6, x −24 … 30 | **12 hileras N–S**, 6 por bloque |
+| Hemeroteca | x −30 … −24 | franja del muro oeste · **lám.02** |
+| Lectura | z 6 … 14, x −30 … 6 | 6 mesas largas con 4 `SillaPaleta` cada una |
+| Salas de trabajo A y B | z 14 … 22, x −20 … 0 | mesa y 6 `SillaOficina`, cerradas |
+| Cubículos 1–4 | z 14 … 22, x 0 … 6 | escritorio y silla, una sola salida |
+| Sala de cómputo | z 6 … 22, x 6 … 30 | 24 puestos · **lám.03** · dos accesos |
+| Archivo | z 14 … 22, x −30 … −20 | estantería compacta · **lám.01** |
+
+### El acervo
+
+- Hileras **norte–sur**, no este–oeste: los pasillos corren a lo largo de z, así que metido en uno
+  ves hasta el fondo pero no ves nada a los lados.
+- **12 hileras** de `AulasUTEZ/Estante.prefab`. Paso de **3.1 m**: 0.9 de fondo + **2.2 de pasillo**.
+- Nave central de 10 m (`x = −5 … 5`), con `PilarVino` cada 4.5 m.
+- Cada hilera está **partida** por el cruce en `z = −5 … −2`. Es deliberado: sin ese corte, meterse
+  a un pasillo con el Velador en la boca es muerte segura y el nivel se vuelve injusto.
+- Estantes a **1.95 m**: por encima de la vista, cortan la línea de vista de verdad.
+
+### Las 3 lámparas
+
+En triángulo amplio con la salida al centro-sur: **archivo (NO)**, **hemeroteca (O)** y
+**sala de cómputo (NE)**. Las tres obligan a cruzar el acervo, y como cada una encendida le da al
+Velador una zona más donde rondar, la vuelta se va cerrando sin importar el orden.
+
+### Los casilleros
+
+**9**, y cuatro de ellos **dentro de las salas cerradas** (archivo, trabajo A, trabajo B y cómputo).
+Sin eso, entrar por la lámpara del archivo o la de cómputo con el Velador cerca no tiene salida.
+
+### La luz
+
+Lo que hacía que la primera versión se jugara sin linterna **no eran las luces**: era que la escena
+hereda de `Level_01` el `Global Volume` con `SampleSceneProfile`, el perfil de la plantilla de
+Unity, cuyo Tonemapping levanta los negros. `LimpiarEscenaBase` borra la raíz `Terror` (la capa de
+`Dev_TemaTerror`), así que el nivel se quedaba sin grade propio.
+
+| | |
+| --- | --- |
+| Posproceso | `Art/Terror/Volumen_Biblioteca.asset` — exposición **−0.45 EV**, contraste 26, viñeta 0.45 |
+| Directional | **apagada**: en un interior de noche no pinta nada y era lo que dibujaba la silueta de cada estante desde la puerta |
+| `Luces_Tenues` | 6 puntos a `0.1`, rango 5, **solo** sobre vestíbulo, nave y lectura |
+| Luna | 12 ventanas (`WallWin`) con su haz azulado por dentro + 4 claraboyas sobre la nave |
+| Niebla | exp² a `0.028` |
+| Con sombra | **4** de 24 luces: más que eso y URP avisa por el atlas |
+
+El acervo, la hemeroteca y las salas cerradas **no llevan ninguna luz de sala**: ahí es donde hay
+que encender la linterna, y encenderla es lo que trae al Velador.
+
+**La linterna de este nivel va subida**: `onIntensity 5.5`, `range 30`, `spotAngle 74` (de serie
+2.2 / 18 / 55). Se aplica con `SerializedObject` **sobre la instancia del Player de esta escena**
+(`Dev_SetupBiblioteca.AjustarLinterna`): no se toca el prefab ni el script, así que los otros
+niveles no cambian.
+
+### El kit, no cajas de colores
+
+| Elemento | Qué se usa |
+| --- | --- |
+| Piso | `Mat_UTEZ_FloorTile`, la loseta cada 0.5 m |
+| Techo | `Mat_UTEZ_CeilingTile` |
+| Muros | `AulasUTEZ/Wall` y `WallWin`, en paneles de 2 m (104 en el perímetro, 79 interiores) |
+| Estantes | `AulasUTEZ/Estante` |
+| Mobiliario | `Mesa`, `PC`, `Equipo`, `SillaOficina`, `SillaPaleta`, `MamparaMesa`, `Mostrador`, `Locker`, `PilarVino`, `Claraboya`, `LampOff` |
+| Props | `Props/Teclado`, `Props/Libro`, `PasilloUTEZ/Bench`, `ExitSign`, `Extinguisher` |
+
+Los materiales de suelo, techo y muro del nivel son **copias** de los del campus con la repetición
+ajustada al tamaño de la sala; embaldosar 60 × 44 con el prefab de loseta serían ~10 000 objetos.
 
 ## 3. Qué se escribió
 
@@ -97,8 +175,12 @@ filas de estanterías que los cortan en celdas.
 
 **No se tocó:** `SaveSystem`, `RunProgress`, `LevelBootstrap`, `MapaNivel`, `PlanoNivel`,
 `PauseMenuController` (salvo un comentario), `EnemyBrain`, `DifficultyDirector`, `Inventory`,
-`FlashlightController`, `PlayerMotor`, `MisionAuditorio`, `PoolValve`, ni ninguna escena de otro
-compañero.
+`PlayerMotor`, `MisionAuditorio`, `PoolValve`, ni ninguna escena de otro compañero.
+
+**`FlashlightController` tampoco se toca como script ni como prefab.** El nivel sube la linterna
+escribiendo `onIntensity`, `range` y `spotAngle` en la **instancia del Player de esta escena**, con
+`SerializedObject`. Cada nivel tiene su propia copia del Player, así que Docencia 4, el Auditorio,
+las Poolrooms y el CEDIM siguen con 2.2 / 18 / 55.
 
 ### Decisiones de implementación que conviene conocer
 
@@ -147,14 +229,22 @@ Docencia 4, construye la Biblioteca, coloca el Velador, hornea el NavMesh con el
 desactivados, apaga el occlusion culling heredado y registra la escena en Build Settings.
 
 El paso 2 llama a `Dev_Explanada.Armar()`, que clona la puerta de Docencia 3 en la malla del este
-(z = 66) con su letrero, su luz y su cierre por corriente, y le crea el punto de llegada sobre el
-NavMesh.
+(**z = 40**) con su letrero, su luz y su cierre por corriente, y le crea el punto de llegada sobre
+el NavMesh.
+
+**Por qué z = 40.** Primero fue 66, siguiendo el hueco después de las Poolrooms (46, 56, 66). El
+NavMesh llegaba, pero salías del edificio a 45 m del tablero y de la puerta de Docencia 3, en la
+esquina norte y a oscuras: parecía un error del juego. La malla del este **arranca en z = 39** (al
+sur de eso no hay reja, y en 37–38 estorba `Gem_Cuerpo`), así que 40 es lo más cerca que se puede
+poner sin tocar la geometría de la explanada. La fila queda, de sur a norte: Docencia 3 (21.6),
+CEDIM (28), **Biblioteca (40)**, Auditorio (46), Poolrooms (56). De la llegada al tablero hay
+**16 m** caminando.
 
 ### Lo que hay que revisar en la consola después
 
 | Mensaje | Qué significa |
 | --- | --- |
-| `AVISO: sin NavMesh frente a Portal_Biblioteca` | la z = 66 cae fuera del andador: ajústala en `Dev_Explanada.Nuevas`. Si no, al volver del edificio el jugador aparece en el inicio del nivel y no frente a su puerta |
+| `AVISO: sin NavMesh frente a Portal_Biblioteca` | la z cae fuera del andador: ajústala en `Dev_Explanada.Nuevas`. Si no, al volver del edificio el jugador aparece en el inicio del nivel y no frente a su puerta |
 | `[Velador] Estaba fuera del NavMesh: lo pego a …` | se corrigió solo, no pasa nada |
 | `[Velador] No hay NavMesh cerca` | el horneado falló: el monstruo no se va a mover |
 | `No existe …/Monstruo.prefab` | corre `Tools → TurnoNocturno → Monstruo → 1` |
@@ -182,7 +272,8 @@ no se puede fusionar en git. Que nadie más esté editando la explanada en ese m
 7. Ve a la puerta de servicio con 0/3 lámparas: el aviso debe decir qué falta (mirando la reja
    también). Enciende las 3 **sin salirte de delante de la puerta** y comprueba que la reja
    desaparece y la puerta ya deja salir.
-8. Al salir: tarjeta "EDIFICIO EVACUADO · n DE 5" y vuelves a la explanada **frente a su puerta**.
+8. Al salir: tarjeta "EDIFICIO EVACUADO · n DE 5" y vuelves a la explanada **frente a su puerta**,
+   en `(20.6, −0.5, 40)`, con el tablero a 16 m.
 
 Partida completa desde el menú (lo que de verdad hay que probar antes de entregar):
 
@@ -197,14 +288,35 @@ Partida completa desde el menú (lo que de verdad hay que probar antes de entreg
 
 ## 6. Qué falta y qué hay que ajustar jugando
 
-Esto está sin probar en el editor: se escribió sin Unity abierto. Los scripts están revisados y
-sin errores de sintaxis, pero **nada de esto se ha jugado todavía**.
+### Lo que sí está comprobado
+
+Corriendo el paso 1 desde el editor, sin errores de consola:
+
+| | |
+| --- | --- |
+| NavMesh | 1690 triángulos |
+| Lámparas | **3/3** alcanzables desde el inicio, con `PathComplete` |
+| Rondas del Velador | **15/15** waypoints alcanzables |
+| Casilleros | **9/9** sobre NavMesh |
+| Linterna | 5.5 / 30 m / 74° en la instancia de esta escena |
+| Luces | 24 encendidas, 4 con sombra |
+
+Y tras el paso 2: `Portal_Biblioteca` en `(22.8, 0.5, 40)`, su llegada sobre NavMesh y 16 m
+caminando hasta el tablero.
+
+### Lo que no
+
+**El brillo final no está validado desde el editor.** `Camera.Render()` no renderiza las luces
+spot que se crean en el mismo frame, así que las capturas hechas por script salen negras aunque la
+escena no lo esté: para juzgar la luz **hay que entrar en Play**.
 
 | # | Qué | Dónde |
 | --- | --- | --- |
-| 1 | **El número a ajustar primero: la luz ambiente.** `Luces_Tenues` está a `intensity = 0.32`. Si se puede jugar el nivel entero sin encender la linterna, la mecánica no existe: bájala. Si no se ve nada y es frustrante, súbela | `Dev_SetupBiblioteca.LuzTenue` |
-| 2 | `alcanceLuz = 24` y `velocidadAtraido = 4.15`: si no da tiempo a reaccionar, baja la velocidad antes que el alcance (el alcance es lo que hace legible la regla) | Inspector del Velador |
-| 3 | La `z = 66` de la puerta en la explanada está elegida siguiendo el hueco de las otras dos (46 y 56), **sin ver la escena**. Verificar | `Dev_Explanada.Nuevas` |
-| 4 | Arte: todo es geometría de cajas, como el Auditorio en su primera versión. Texturas, props y un letrero de "BIBLIOTECA" en la fachada | `Dev_SetupBiblioteca` |
-| 5 | El nivel no tiene `SealedLockerDirector` a propósito (al Velador le dan igual los casilleros). Si alguna vez entra un `EnemyBrain` aquí, hay que agregarlo | — |
-| 6 | Si la campaña queda demasiado larga para la demostración, está la variante de §2.7 de la auditoría 37: un campo `obligatorio` en `Campana.Edificio` deja la Biblioteca como edificio extra y el portón sigue pidiendo 4 | `Systems/Campana.cs` |
+| 1 | **El primer sitio donde tocar el brillo ya no son las luces, es el grade.** Subir o bajar `postExposure` (hoy `−0.45`) antes que nada | `Volumen_Biblioteca.asset` / `Dev_SetupBiblioteca.AjustarPostproceso` |
+| 2 | Si aun así se juega sin linterna, bajar `Luces_Tenues` (hoy `0.1`) o quitar focos de luna | `Dev_SetupBiblioteca` |
+| 3 | `alcanceLuz = 24` y `velocidadAtraido = 4.15`: si no da tiempo a reaccionar, baja la velocidad antes que el alcance (el alcance es lo que hace legible la regla) | Inspector del Velador |
+| 4 | `CriaturaProcedural.LateUpdate` lanza `NullReferenceException` cada frame con el visual del Velador. No afecta al NavMesh ni a la mecánica, pero ensucia la consola y hay que mirarlo | `Enemy/CriaturaProcedural.cs:392` |
+| 5 | La escena sigue en **binario** (salió así por copiarse de `Level_01`). Conviene pasarla a texto mientras nadie más la ha tocado (E14 de la auditoría 37) | — |
+| 6 | Falta un letrero de "BIBLIOTECA" en la fachada y props sueltos (libros tirados, carritos, sillas fuera de sitio) | `Dev_SetupBiblioteca` |
+| 7 | El nivel no tiene `SealedLockerDirector` a propósito (al Velador le dan igual los casilleros). Si alguna vez entra un `EnemyBrain` aquí, hay que agregarlo | — |
+| 8 | Si la campaña queda demasiado larga para la demostración, está la variante de §2.7 de la auditoría 37: un campo `obligatorio` en `Campana.Edificio` deja la Biblioteca como edificio extra y el portón sigue pidiendo 4 | `Systems/Campana.cs` |
