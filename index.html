@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turno Nocturno: UTEZ</title>
+<meta name="description" content="Videojuego de terror en primera persona en el campus de la UTEZ. Proyecto escolar hecho en Unity 6.">
+<meta property="og:title" content="Turno Nocturno: UTEZ">
+<meta property="og:description" content="Te quedaste dormido en Docencia 4. Algo ronda los pasillos. Evacúa los edificios del campus y cruza el portón.">
+<meta property="og:image" content="web/img/menu.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fondo: #08090b;
+    --panel: #111317;
+    --borde: #23262c;
+    --hueso: #dbd1ba;
+    --tenue: #9e978a;
+    --vino: #781217;
+    --vino-claro: #a82126;
+    --fluor: #eddb6b;
+    --verde: #4fd66a;
+    --rojo: #e0453a;
+    --blanco: #c8dcff;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--hueso);
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-size: 19px;
+    line-height: 1.5;
+  }
+  a { color: var(--fluor); }
+  h1, h2, h3 { font-family: "Special Elite", "Courier New", monospace; font-weight: 400; margin: 0; }
+  .ancho { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  .raya { width: 120px; height: 2px; background: linear-gradient(90deg, var(--fluor) 0 40px, var(--vino) 40px); margin: 14px 0 0; }
+  .encabezado { color: var(--fluor); letter-spacing: 0.14em; font-size: 14px; font-weight: 600; text-transform: uppercase; }
+
+  /* portada */
+  .portada {
+    min-height: 92vh;
+    display: flex;
+    align-items: center;
+    background:
+      linear-gradient(90deg, rgba(8,9,11,.96) 0%, rgba(8,9,11,.82) 42%, rgba(8,9,11,.15) 100%),
+      url("web/img/menu.jpg") center / cover no-repeat;
+    border-bottom: 1px solid var(--borde);
+  }
+  .portada h1 { font-size: clamp(54px, 9vw, 104px); line-height: 0.95; color: var(--hueso); text-shadow: 0 3px 18px #000; }
+  .portada .utez { font-family: "Special Elite", monospace; color: var(--vino-claro); font-size: clamp(26px, 4vw, 40px); letter-spacing: 0.5em; margin-top: 6px; }
+  .portada p.lema { font-style: italic; color: var(--tenue); font-size: 22px; max-width: 560px; margin: 18px 0 30px; }
+  .botones { display: flex; flex-wrap: wrap; gap: 12px; }
+  .boton {
+    display: inline-block;
+    padding: 14px 26px;
+    background: var(--panel);
+    border-left: 4px solid var(--vino-claro);
+    color: var(--hueso);
+    text-decoration: none;
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+  .boton.principal { background: var(--vino); border-left-color: var(--fluor); }
+  .boton:hover { filter: brightness(1.25); }
+  .nota { color: var(--tenue); font-size: 15px; margin-top: 12px; }
+
+  section { padding: 70px 0; border-bottom: 1px solid var(--borde); }
+  section h2 { font-size: clamp(32px, 5vw, 44px); }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .dos img { width: 100%; border: 1px solid var(--borde); display: block; }
+
+  /* galería */
+  .galeria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; }
+  .galeria figure { margin: 0; background: var(--panel); border: 1px solid var(--borde); }
+  .galeria img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+  .galeria figcaption { padding: 8px 12px; color: var(--tenue); font-size: 16px; }
+
+  /* campaña */
+  .ruta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 28px 0 18px; }
+  .paso { background: var(--panel); border: 1px solid var(--borde); padding: 16px 18px; }
+  .paso b { display: block; font-family: "Special Elite", monospace; font-weight: 400; font-size: 22px; color: var(--hueso); }
+  .paso span { color: var(--tenue); font-size: 17px; }
+  .edificios { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .edificio { background: var(--panel); border: 1px solid var(--borde); border-top: 3px solid var(--verde); padding: 14px; }
+  .edificio.cerrado { border-top-color: var(--rojo); }
+  .edificio h3 { font-size: 20px; }
+  .edificio .quien { color: var(--fluor); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .edificio p { margin: 8px 0 0; font-size: 16px; color: var(--tenue); }
+  .leyenda { color: var(--tenue); font-size: 16px; margin-top: 12px; }
+  .punto { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin: 0 4px 0 12px; }
+
+  /* controles */
+  table { width: 100%; border-collapse: collapse; margin-top: 24px; font-size: 18px; }
+  th { text-align: left; color: var(--fluor); font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--vino); }
+  td { padding: 7px 10px; border-bottom: 1px solid var(--borde); }
+  td.tecla { color: var(--fluor); font-weight: 600; }
+
+  /* descarga */
+  .pasos-descarga { counter-reset: n; list-style: none; padding: 0; margin: 20px 0; }
+  .pasos-descarga li { counter-increment: n; padding: 6px 0 6px 44px; position: relative; }
+  .pasos-descarga li::before { content: counter(n); position: absolute; left: 0; top: 4px; width: 30px; height: 30px; background: var(--vino); color: var(--hueso); text-align: center; line-height: 30px; font-weight: 600; }
+  .requisitos { background: var(--panel); border: 1px solid var(--borde); padding: 18px 22px; }
+  .requisitos dt { color: var(--fluor); font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 8px; }
+  .requisitos dd { margin: 0; }
+
+  /* equipo */
+  .equipo { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 24px; }
+  .persona { background: var(--panel); border: 1px solid var(--borde); padding: 16px; }
+  .persona b { font-size: 21px; display: block; }
+  .persona a { font-size: 15px; }
+  .persona p { margin: 8px 0 0; font-size: 16px; color: var(--tenue); }
+
+  footer { padding: 34px 0 50px; color: var(--tenue); font-size: 15px; }
+
+  @media (max-width: 900px) {
+    .dos, .ruta { grid-template-columns: 1fr; }
+    .galeria { grid-template-columns: 1fr 1fr; }
+    .edificios, .equipo { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    body { font-size: 18px; }
+    .galeria, .edificios, .equipo { grid-template-columns: 1fr; }
+    .portada { background: linear-gradient(rgba(8,9,11,.84), rgba(8,9,11,.9)), url("web/img/menu.jpg") center / cover no-repeat; }
+    table { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="portada">
+  <div class="ancho">
+    <div class="encabezado">UTEZ · Docencia 4 · Turno de noche</div>
+    <h1>TURNO<br>NOCTURNO</h1>
+    <div class="utez">UTEZ</div>
+    <p class="lema">Te quedaste dormido en Docencia 4. Cuando despiertas, el campus está a oscuras, las salidas cerradas… y algo ronda los pasillos.</p>
+    <div class="botones">
+      <a class="boton principal" href="https://github.com/GaelCast9/VideoGame_Utez/releases/latest">Descargar para Windows</a>
+      <a class="boton" href="#como-jugar">Cómo jugar</a>
+      <a class="boton" href="https://github.com/GaelCast9/VideoGame_Utez">Código en GitHub</a>
+    </div>
+    <p class="nota">Gratis · Windows 10 y 11 (64 bits) · Terror en primera persona · Un jugador · Proyecto escolar</p>
+  </div>
+</header>
+
+<main>
+
+<section id="historia">
+  <div class="ancho dos">
+    <div>
+      <div class="encabezado">Viernes · fin de cuatrimestre · 23:47</div>
+      <h2>No estás solo</h2>
+      <div class="raya"></div>
+      <p>Elías se quedó dormido estudiando en Docencia 4. Despierta casi a medianoche: no queda nadie, las salidas están cerradas con llave y algo distorsionado recorre los pasillos.</p>
+      <p>No puedes pelear. Te oye caminar, correr y abrir puertas, y te ve si estás frente a él. Escóndete en los casilleros, lánzale algo lejos para distraerlo, cuida la batería de la linterna y muévete agachado.</p>
+      <p>Para salir del campus, cada edificio tiene que reportar su evacuación. El portón no abre hasta que todos lo hagan.</p>
+    </div>
+    <img src="web/img/pasillo.jpg" alt="El pasillo de Docencia 4 a oscuras, con la entidad al fondo" loading="lazy">
+  </div>
+</section>
+
+<section id="capturas">
+  <div class="ancho">
+    <div class="encabezado">Capturas del juego</div>
+    <h2>El campus de noche</h2>
+    <div class="raya"></div>
+    <div class="galeria">
+      <figure><img src="web/img/apagon.jpg" alt="Docencia 4 durante el apagón, con luces de emergencia rojas" loading="lazy"><figcaption>Nivel 2 — el apagón</figcaption></figure>
+      <figure><img src="web/img/explanada.jpg" alt="La explanada con el tablero de evacuación y las puertas de los edificios" loading="lazy"><figcaption>La explanada: el tablero y las puertas</figcaption></figure>
+      <figure><img src="web/img/puertas.jpg" alt="Puertas de los edificios con luz verde y roja" loading="lazy"><figcaption>Verde abierta, roja cerrada</figcaption></figure>
+      <figure><img src="web/img/mapa.jpg" alt="El plano de evacuación del edificio, con el objetivo marcado" loading="lazy"><figcaption>El plano de evacuación (M)</figcaption></figure>
+      <figure><img src="web/img/biblioteca.jpg" alt="La biblioteca a oscuras" loading="lazy"><figcaption>La Biblioteca: un Velador</figcaption></figure>
+      <figure><img src="web/img/introduccion.jpg" alt="La introducción del nivel 1" loading="lazy"><figcaption>Cada nivel te dice qué hacer</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="campana">
+  <div class="ancho">
+    <div class="encabezado">La campaña</div>
+    <h2>Evacúa el campus</h2>
+    <div class="raya"></div>
+    <div class="ruta">
+      <div class="paso"><b>1 · Docencia 4</b><span>Consigue la llave del laboratorio de la planta alta y sal por la puerta lateral.</span></div>
+      <div class="paso"><b>2 · Apagón</b><span>Se fue la luz. Busca el fusible en la bodega del ala de Soporte.</span></div>
+      <div class="paso"><b>3 · La explanada</b><span>El lobby del campus: desde aquí entras a cada edificio y al terminarlo vuelves frente a su puerta.</span></div>
+    </div>
+    <div class="edificios">
+      <div class="edificio"><div class="quien">Lalo</div><h3>Docencia 3</h3><p>El Vigilante avanza mientras no lo miras.</p></div>
+      <div class="edificio"><div class="quien">Josué</div><h3>Auditorio</h3><p>Recoge 3 piezas mientras el Espectro patrulla la cancha.</p></div>
+      <div class="edificio cerrado"><div class="quien">Lalo</div><h3>CEDIM</h3><p>El Operador solo se mueve por los tramos con corriente.</p></div>
+      <div class="edificio cerrado"><div class="quien">Víctor</div><h3>Biblioteca</h3><p>Tres Veladores atraídos por la luz; enciende las lámparas de emergencia.</p></div>
+      <div class="edificio cerrado"><div class="quien">PanAdir</div><h3>Poolrooms</h3><p>Una araña gigante camina por lo seco, las paredes y el techo.</p></div>
+    </div>
+    <p class="leyenda">Las puertas se abren conforme avanzas:<span class="punto" style="background:var(--verde)"></span>abierta<span class="punto" style="background:var(--rojo)"></span>cerrada<span class="punto" style="background:var(--blanco)"></span>evacuada. Con todos los edificios evacuados, mete el fusible en el gabinete y cruza el portón.</p>
+  </div>
+</section>
+
+<section id="como-jugar">
+  <div class="ancho">
+    <div class="encabezado">Cómo jugar</div>
+    <h2>Controles</h2>
+    <div class="raya"></div>
+    <table>
+      <thead><tr><th>Acción</th><th>Teclado y mouse</th><th>Control</th></tr></thead>
+      <tbody>
+        <tr><td>Moverte</td><td class="tecla">W A S D</td><td>Stick izquierdo</td></tr>
+        <tr><td>Correr (te cansas y haces ruido)</td><td class="tecla">Shift</td><td>L3 o LT</td></tr>
+        <tr><td>Agacharte (casi sin ruido)</td><td class="tecla">Ctrl o C</td><td>B</td></tr>
+        <tr><td>Recoger, abrir, esconderte</td><td class="tecla">E</td><td>A</td></tr>
+        <tr><td>Linterna (gasta batería)</td><td class="tecla">F</td><td>Y</td></tr>
+        <tr><td>Lanzar lo que llevas (distrae)</td><td class="tecla">Clic derecho</td><td>RT</td></tr>
+        <tr><td>Cambiar lo que llevas en la mano</td><td class="tecla">1 a 4 o la rueda</td><td>LB / RB</td></tr>
+        <tr><td>Inventario</td><td class="tecla">Tab o I</td><td>Select</td></tr>
+        <tr><td>Mapa del edificio</td><td class="tecla">M</td><td>Cruceta arriba</td></tr>
+        <tr><td>Pausa</td><td class="tecla">Esc</td><td>Start</td></tr>
+        <tr><td>Mostrar u ocultar los FPS</td><td class="tecla">F3</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <p class="nota">Tu objetivo siempre está arriba a la izquierda. Los objetos que brillan se pueden recoger. Escondido no te ven, pero si te vieron meterte, van directo a ese escondite.</p>
+  </div>
+</section>
+
+<section id="descargar">
+  <div class="ancho dos">
+    <div>
+      <div class="encabezado">Descargar</div>
+      <h2>Instalar y jugar</h2>
+      <div class="raya"></div>
+      <ol class="pasos-descarga">
+        <li>Descarga el <b>.zip</b> de la <a href="https://github.com/GaelCast9/VideoGame_Utez/releases/latest">última versión</a>.</li>
+        <li>Descomprímelo en cualquier carpeta (no hace falta instalar nada).</li>
+        <li>Abre <b>TurnoNocturnoUTEZ.exe</b>. Si Windows muestra “Windows protegió tu PC”, elige <i>Más información → Ejecutar de todas formas</i>: el juego no está firmado porque es un proyecto escolar.</li>
+        <li>La primera vez elige la calidad según tu tarjeta de video. Se cambia en <i>Opciones → Gráficos</i>.</li>
+      </ol>
+      <a class="boton principal" href="https://github.com/GaelCast9/VideoGame_Utez/releases/latest">Descargar para Windows</a>
+    </div>
+    <dl class="requisitos">
+      <dt>Sistema</dt><dd>Windows 10 u 11, 64 bits</dd>
+      <dt>Gráficos</dt><dd>Tarjeta con DirectX 12; cinco niveles de calidad, de Muy bajo a Ultra</dd>
+      <dt>Espacio</dt><dd>Unos 350 MB</dd>
+      <dt>Recomendado</dt><dd>Audífonos y la luz apagada</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="equipo">
+  <div class="ancho">
+    <div class="encabezado">El equipo</div>
+    <h2>Quién lo hizo</h2>
+    <div class="raya"></div>
+    <div class="equipo">
+      <div class="persona"><b>Gael</b><a href="https://github.com/GaelCast9">@GaelCast9</a><p>Docencia 4, el apagón, la explanada, la IA, los sistemas, la interfaz y la campaña.</p></div>
+      <div class="persona"><b>Lalo</b><a href="https://github.com/LaloAleman18">@LaloAleman18</a><p>Docencia 3 y el Vigilante; el CEDIM y el Operador.</p></div>
+      <div class="persona"><b>Josué</b><a href="https://github.com/Josue-rg">@Josue-rg</a><p>El Auditorio: la cancha, las gradas y el mini auditorio.</p></div>
+      <div class="persona"><b>Víctor</b><a href="https://github.com/VictorBrito13">@VictorBrito13</a><p>La Biblioteca, los Veladores y las lámparas de emergencia.</p></div>
+      <div class="persona"><b>PanAdir</b><p>Las Poolrooms y la Araña gigante.</p></div>
+    </div>
+    <p class="nota">Hecho en Unity 6 (URP) y Blender. Documentación técnica, GDD y guía de defensa en <a href="Documentacion%20juego/">la documentación del proyecto</a>.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="ancho">Turno Nocturno: UTEZ · Proyecto escolar · Universidad Tecnológica Emiliano Zapata · 2026</div>
+</footer>
+
+</body>
+</html>
