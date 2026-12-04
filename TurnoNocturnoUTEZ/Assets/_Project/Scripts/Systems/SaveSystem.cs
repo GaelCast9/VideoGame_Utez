@@ -70,7 +70,8 @@ public static class SaveSystem
 
     public static void SaveCheckpoint(Transform player, Inventory inventory, FlashlightController flashlight, PlayerMotor motor)
     {
-        if (player == null)
+        // (2026-12-03) el modo presentación no toca la partida guardada de nadie
+        if (player == null || Presentacion.Activa)
             return;
 
         var progreso = RunProgress.Ensure();

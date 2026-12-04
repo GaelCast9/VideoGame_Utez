@@ -579,6 +579,14 @@ public class EnemyBrain : MonoBehaviour
         if (_caught)
             return;
 
+        // (2026-12-03) modo presentación: no atrapa; vuelve a su ronda (Presentacion.cs)
+        if (Presentacion.Activa)
+        {
+            SetState(State.Wander);
+            _agent.ResetPath();
+            return;
+        }
+
         _caught = true;
         SetState(State.Catch);
         _agent.isStopped = true;

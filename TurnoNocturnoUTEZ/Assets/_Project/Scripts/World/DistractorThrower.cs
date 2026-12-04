@@ -63,6 +63,9 @@ public class DistractorThrower : MonoBehaviour
         TryThrow();
     }
 
+    /// <summary>(2026-12-03) Lanza lo que haya, como el clic derecho (lo usa el modo presentación).</summary>
+    public void Lanzar() => TryThrow();
+
     DistractorProjectile ChooseProjectile()
     {
         if (projectileVariants != null && projectileVariants.Length > 0)

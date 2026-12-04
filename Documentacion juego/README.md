@@ -31,6 +31,7 @@ Carpeta maestra del proyecto (Unity + C# + Blender).
 | **La explanada como lobby**: las puertas a Docencia 3, el Auditorio, el CEDIM y las Poolrooms, y cómo se conectan | [`02-tecnico/34-explanada-lobby.md`](02-tecnico/34-explanada-lobby.md) |
 | **Los edificios del equipo**: Poolrooms (`32`), Docencia 3 (`33`), CEDIM (`35`) y Auditorio (`36`) | `02-tecnico/32`, `33`, `35`, `36` |
 | **Biblioteca UTEZ y el Velador** (5.º edificio): la planta de 60 × 44, los tres Veladores por zona y los libros de los estantes | [`02-tecnico/38-nivel-biblioteca.md`](02-tecnico/38-nivel-biblioteca.md) · [`02-tecnico/39-asset-de-libros.md`](02-tecnico/39-asset-de-libros.md) |
+| **El video del juego**: el modo presentación (recorre todos los niveles solo) y cómo grabarlo a MP4 | [`02-tecnico/40-presentacion-y-video.md`](02-tecnico/40-presentacion-y-video.md) |
 | **Estado del proyecto y siguientes pasos** (qué falta para la entrega, quién y para cuándo) | [`03-produccion/03-estado-y-siguientes-pasos.md`](03-produccion/03-estado-y-siguientes-pasos.md) |
 | **Nivel Poolrooms UTEZ y Jefe Araña**: complejo no lineal de 6 alas, 3 válvulas hidráulicas, IA en suelo seco/paredes/techo y kit de Blender | [`02-tecnico/32-nivel-poolrooms.md`](02-tecnico/32-nivel-poolrooms.md) · [`05-arte/blender/poolrooms/LEEME.md`](05-arte/blender/poolrooms/LEEME.md) |
 | Repartir la defensa entre el equipo | [`03-produccion/01-roles-audio-animacion.md`](03-produccion/01-roles-audio-animacion.md) (final) |

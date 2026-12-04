@@ -50,8 +50,13 @@ public class MapaNivel : MonoBehaviour
     {
         Keyboard kb = Keyboard.current;
         bool tecla = (kb != null && kb.mKey.wasPressedThisFrame) || Mando.Mapa;
-        if (!tecla)
-            return;
+        if (tecla)
+            Alternar();
+    }
+
+    /// <summary>Abre o cierra el plano, como la tecla M (también lo usa el modo presentación).</summary>
+    public void Alternar()
+    {
         if (!Abierto && !SePuede())
             return;
 

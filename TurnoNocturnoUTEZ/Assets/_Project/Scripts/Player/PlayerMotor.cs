@@ -37,6 +37,15 @@ public class PlayerMotor : MonoBehaviour
         CurrentStamina = Mathf.Clamp(value, 0f, maxStamina);
     }
 
+    /// <summary>
+    /// (2026-12-03) El modo presentación (<see cref="Presentacion"/>) camina por el jugador: si hay
+    /// guion, la velocidad (en el mundo, m/s) sale de aquí y no del teclado. Los pasos, las manos y
+    /// el ruido que oye el monstruo funcionan igual que al jugar.
+    /// </summary>
+    public Vector3? Guion { get; set; }
+    public bool GuionCorriendo { get; set; }
+    public bool GuionAgachado { get; set; }
+
     CharacterController _controller;
     Vector3 _verticalVelocity;
     float _cameraStandLocalY = 1.6f;
@@ -69,7 +78,8 @@ public class PlayerMotor : MonoBehaviour
     {
         Keyboard keyboard = Keyboard.current;
         IsCrouching = (keyboard != null && (keyboard.leftCtrlKey.isPressed || keyboard.cKey.isPressed))
-                      || (!InventarioUI.IsOpen && Mando.Agachar);
+                      || (!InventarioUI.IsOpen && Mando.Agachar)
+                      || (Guion.HasValue && GuionAgachado);
     }
 
     void ApplyCrouchHeight()
@@ -96,6 +106,12 @@ public class PlayerMotor : MonoBehaviour
 
     void HandleMoveAndStamina()
     {
+        if (Guion.HasValue)
+        {
+            MoverPorGuion(Guion.Value);
+            return;
+        }
+
         // con el inventario abierto el jugador se queda quieto (el tiempo sigue corriendo)
         Keyboard keyboard = InventarioUI.IsOpen ? null : Keyboard.current;
         Vector2 input = Vector2.zero;
@@ -127,6 +143,18 @@ public class PlayerMotor : MonoBehaviour
         float speed = IsCrouching ? crouchSpeed : (IsSprinting ? sprintSpeed : walkSpeed);
         Vector3 move = (transform.right * input.x + transform.forward * input.y) * speed;
         _controller.Move(move * Time.deltaTime);
+    }
+
+    void MoverPorGuion(Vector3 velocidad)
+    {
+        velocidad.y = 0f;
+        IsMoving = velocidad.sqrMagnitude > 0.01f;
+        IsSprinting = IsMoving && GuionCorriendo && !IsCrouching;
+        if (IsSprinting)
+            CurrentStamina = Mathf.Max(0f, CurrentStamina - staminaDrainPerSecond * Time.deltaTime);
+        else
+            CurrentStamina = Mathf.Min(maxStamina, CurrentStamina + staminaRegenPerSecond * Time.deltaTime);
+        _controller.Move(velocidad * Time.deltaTime);
     }
 
     void ApplyGravityAndMove()

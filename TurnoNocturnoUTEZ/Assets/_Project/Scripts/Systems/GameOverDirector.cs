@@ -15,6 +15,10 @@ public class GameOverDirector : MonoBehaviour
 
     public static void TriggerGameOver(string reason)
     {
+        // (2026-12-03) en el modo presentación nadie pierde: el video sigue su guion
+        if (Presentacion.Activa)
+            return;
+
         if (_instance == null)
         {
             GameObject go = new GameObject("GameOverDirector");
