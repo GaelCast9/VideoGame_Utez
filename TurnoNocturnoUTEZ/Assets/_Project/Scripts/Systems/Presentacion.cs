@@ -885,7 +885,14 @@ public class Presentacion : MonoBehaviour
             }
             else if (_reloj - quieto > 1.6f)
             {
-                // atorado (un mueble que no está en la NavMesh): se brinca a la esquina
+                // atorado (un mueble que no está en la NavMesh). En el último tramo ya está
+                // cerca: se queda ahí. Antes, se brinca a la esquina, pero solo si está a la misma
+                // altura (no subirse a una mesa ni caer de un piso a otro).
+                if (ultimo || Mathf.Abs(c[i].y - p.y) > 0.4f)
+                {
+                    Debug.LogWarning($"[Presentacion] Atorado cerca de {p}: se queda ahí.");
+                    break;
+                }
                 Debug.LogWarning($"[Presentacion] Atorado cerca de {p}: paso a {c[i]}.");
                 Mover(c[i]);
                 i++;
@@ -893,6 +900,8 @@ public class Presentacion : MonoBehaviour
             }
             else if (_reloj - quieto > 0.5f)
             {
+                if (ultimo)
+                    break;       // ya llegó hasta donde se puede (una mesa enfrente)
                 // de lado, para despegarse de la orilla
                 Vector3 lado = Vector3.Cross(Vector3.up, d.normalized) * ((int)(_reloj * 2f) % 2 == 0 ? 1f : -1f);
                 _motor.Guion = (d.normalized * 0.4f + lado) * velocidad;
