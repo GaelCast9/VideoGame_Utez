@@ -2,6 +2,10 @@
 
 Carpeta maestra del proyecto (Unity + C# + Blender).
 
+
+> **Página del juego:** https://gaelcast9.github.io/VideoGame_Utez/ (GitHub Pages, `index.html` y `web/` en la raíz del repo).
+> **Descarga del `.exe`:** la última [Release](https://github.com/GaelCast9/VideoGame_Utez/releases/latest) (`TurnoNocturnoUTEZ_Windows.zip`). Para publicar una nueva: compilar, comprimir sin la carpeta `_BackUpThisFolder_ButDontShipItWithYourGame` y `gh release create vAAAA.MM.DD TurnoNocturnoUTEZ_Windows.zip --latest` (ver `02-tecnico/30-build-exe.md`).
+
 ## Empieza aquí
 
 1. **Plan de desarrollo (fases):** [`03-produccion/02-plan-maestro-fases.md`](03-produccion/02-plan-maestro-fases.md) ← **hoja de ruta**

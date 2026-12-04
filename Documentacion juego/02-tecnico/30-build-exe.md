@@ -49,6 +49,8 @@ Antes de correrlo, revisar que en esos archivos no haya un cambio propio.
 
 ## Qué se comparte
 
+**Desde el 2026-12-03 el `.exe` se publica como Release de GitHub**: https://github.com/GaelCast9/VideoGame_Utez/releases/latest. Se llama siempre `TurnoNocturnoUTEZ_Windows.zip`, así el botón de la página (https://gaelcast9.github.io/VideoGame_Utez/) y el enlace `releases/latest/download/TurnoNocturnoUTEZ_Windows.zip` no cambian. La primera Release es `v2026.12.03` (314 MB descomprimido, 207 MB el zip), con los cinco edificios.
+
 Toda la carpeta `Builds/Windows/` comprimida en un `.zip`, **menos**
 `TurnoNocturnoUTEZ_BackUpThisFolder_ButDontShipItWithYourGame` (son símbolos de depuración y
 Unity pide no distribuirlos). Para jugar se necesitan:
